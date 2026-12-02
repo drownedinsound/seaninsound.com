@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><title>November 2026 in context</title></head><body>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=League+Gothic&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* Layout: black and lilac bands with a left chapter rail, one slanted cut, giant numerals, SVG charts built in script. */
+:root{
+  --black:#121211; --ink:#050505; --paper:#F1E8F3; --pink:#E95470; --lilac:#F1E8F3;
+  --display:'League Gothic','Arial Narrow',Impact,sans-serif;
+  --body:'Playfair Display',Georgia,'Times New Roman',serif;
+  --label:'Helvetica Neue',Arial,sans-serif;
+  --rail:176px; --max:1040px; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--black);color:var(--paper);font-family:var(--body);font-size:18px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--black);z-index:40}
+img,svg{max-width:100%}
+a{color:inherit}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{position:relative;padding-block:72px}
+.band.black{background:var(--black);color:var(--paper)}
+.band.lilac{background:var(--lilac);color:var(--ink);margin-top:-36px;padding-top:108px;clip-path:polygon(0 36px,100% 0,100% 100%,0 100%)}
+.band.black.after{margin-top:-36px;padding-top:108px;clip-path:polygon(0 36px,100% 0,100% 100%,0 100%)}
+.inner{max-width:var(--max);margin:0 auto;min-width:0}
+.main{padding-left:calc(var(--rail) + 32px)}
+@media (max-width:1000px){.main{padding-left:0}}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance}
+h2{font-size:clamp(40px,6vw,64px);line-height:1.05;margin-bottom:12px}
+h3{font-size:30px;line-height:1.1;margin:0 0 6px}
+.label{font-family:var(--label);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+.pink{color:var(--pink)}
+.lilac .pink{color:#b8284a}
+p{margin:0 0 14px;max-width:66ch}
+.lede{font-size:21px;max-width:60ch}
+/* rail */
+.rail{position:fixed;left:max(16px,env(safe-area-inset-left,0px));top:96px;width:var(--rail);z-index:30;font-family:var(--label)}
+.rail a{display:block;text-decoration:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;padding:8px 0 8px 12px;border-left:2px solid var(--paper);color:var(--paper);background:var(--black)}
+.rail a.on{border-left-color:var(--pink);color:var(--pink)}
+.rail .brand{font-family:var(--display);font-size:26px;letter-spacing:.02em;text-transform:none;margin-bottom:10px;color:var(--paper);border:0;padding-left:0;background:none}
+@media (max-width:1000px){
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);left:0;width:auto;display:flex;gap:4px;overflow-x:auto;background:var(--black);padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));z-index:41}
+  .rail a{white-space:nowrap;border-left:0;border-bottom:2px solid var(--paper);padding:6px 8px}
+  .rail a.on{border-bottom-color:var(--pink)}
+  .rail .brand{display:none}
+}
+/* hero */
+.hero{padding-top:calc(env(safe-area-inset-top,0px) + 56px);padding-bottom:96px}
+.stat{position:relative;font-family:var(--display);line-height:.82;font-size:clamp(150px,30vw,340px);letter-spacing:.01em;color:var(--paper);display:inline-block;margin:0 0 8px}
+.stat::before{content:attr(data-t);position:absolute;left:.03em;top:.03em;color:var(--pink);z-index:0}
+.stat span{position:relative;z-index:1}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1;margin:6px 0 18px;max-width:14ch}
+.ellipse{position:relative;display:inline-block;white-space:nowrap}
+.ellipse svg{position:absolute;left:-6%;top:-14%;width:112%;height:128%;pointer-events:none;overflow:visible}
+.ellipse path{fill:none;stroke:var(--pink);stroke-width:3;stroke-linecap:round}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.chip{border:1px solid var(--pink);padding:10px 14px;min-width:0}
+.chip b{display:block;font-family:var(--display);font-weight:400;font-size:36px;line-height:1;color:var(--pink)}
+.chip span{font-family:var(--label);font-size:13px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+/* scorecard */
+.score{margin-top:40px;border-top:1px solid var(--paper)}
+.srow{display:grid;grid-template-columns:210px 130px 1fr;gap:6px 18px;padding:12px 0;border-bottom:1px solid var(--paper);align-items:start}
+.srow .sn{font-family:var(--display);font-size:28px;line-height:1.05}
+.pill{font-family:var(--label);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:7px 10px;border:2px solid var(--paper);text-align:center}
+.pill.yes{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+@media (max-width:700px){.srow{grid-template-columns:1fr auto}.srow .sd{grid-column:1/-1}}
+/* controls */
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.seg button{font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border:2px solid currentColor;background:transparent;color:inherit;padding:10px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:var(--ink)}
+.seg button:focus-visible,summary:focus-visible,.bar:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.switch{display:inline-flex;align-items:center;gap:10px;font-family:var(--label);font-weight:700;font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;margin:6px 18px 6px 0}
+.switch input{width:20px;height:20px;accent-color:var(--pink)}
+/* baseline rows */
+.rows{display:grid;gap:18px;margin:10px 0}
+.brow{display:grid;grid-template-columns:150px 1fr auto;gap:8px 20px;align-items:center;border-top:1px solid var(--ink);padding-top:14px}
+.brow .name{font-family:var(--display);font-size:30px;line-height:1}
+.brow .vals{min-width:0}
+.track{height:20px;background:transparent;border:1px solid var(--ink);position:relative;margin:4px 0}
+.fill{position:absolute;left:0;top:0;bottom:0;transition:width .45s ease}
+.fill.base{background:var(--ink)} .fill.now{background:var(--pink)}
+.vlab{font-family:var(--label);font-size:13px;font-weight:700;letter-spacing:.04em}
+.mult{font-family:var(--display);font-size:64px;line-height:.9;text-align:right;min-width:3ch}
+.mult small{display:block;font-family:var(--label);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:inherit}
+@media (max-width:640px){.brow{grid-template-columns:1fr auto}.brow .name{grid-column:1/-1}}
+.note{border-left:3px solid var(--pink);padding:4px 0 4px 14px;margin:20px 0;max-width:66ch}
+/* charts */
+.chart{width:100%;margin:10px 0 4px;min-width:0}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{font-family:var(--label);font-size:12px;font-weight:700;letter-spacing:.04em}
+.black .chart text{fill:var(--paper)} .lilac .chart text{fill:var(--ink)}
+.bar{cursor:pointer;outline-offset:2px}
+.axis line{stroke:currentColor;opacity:.35}
+.tip{position:fixed;z-index:60;pointer-events:none;background:var(--pink);color:var(--ink);font-family:var(--label);font-size:14px;line-height:1.35;padding:8px 10px;max-width:260px;display:none}
+.tip b{display:block;font-family:var(--display);font-weight:400;font-size:22px;line-height:1}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-family:var(--label);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:6px 0 4px}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:6px;vertical-align:-2px}
+.peaks{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}
+.peak{border:1px solid var(--paper);padding:12px 14px}
+.peak.now{border-color:var(--pink)}
+.peak b{font-family:var(--display);font-weight:400;font-size:34px;line-height:1;display:block}
+.peak.now b{color:var(--pink)}
+.peak span{font-size:16px}
+/* ratio bars */
+.ratio{display:grid;grid-template-columns:150px 1fr 90px;gap:10px 16px;align-items:center;margin:10px 0}
+.ratio .rt{height:26px;border:1px solid var(--ink);position:relative}
+.ratio .rf{position:absolute;inset:0 auto 0 0;background:var(--pink)}
+.ratio .rn{font-family:var(--display);font-size:34px;line-height:1;text-align:right}
+@media (max-width:640px){.ratio{grid-template-columns:1fr 70px}.ratio .rl{grid-column:1/-1}}
+/* tables + details */
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px;line-height:1.4}
+th{font-family:var(--label);font-size:12px;letter-spacing:.1em;text-transform:uppercase;text-align:left;padding:8px 10px;border-bottom:2px solid currentColor}
+td{padding:9px 10px;border-bottom:1px solid currentColor;vertical-align:top}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:700}
+details{border-top:1px solid currentColor;padding:12px 0}
+details:last-of-type{border-bottom:1px solid currentColor}
+summary{cursor:pointer;font-family:var(--display);font-size:30px;line-height:1.15;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--pink)}
+details[open] summary::after{content:"\2212"}
+details p{margin-top:10px}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px;margin-top:14px}
+.panel{border:1px solid var(--pink);padding:16px 18px;min-width:0}
+.panel .big{font-family:var(--display);font-size:64px;line-height:.9;color:var(--pink)}
+.lilac .panel .big{color:#b8284a}
+.pbar{height:22px;border:1px solid currentColor;position:relative;margin:10px 0 6px}
+.pbar i{position:absolute;inset:0 auto 0 0;background:var(--pink)}
+footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+
+<nav class="rail" aria-label="Chapters">
+  <a class="brand" href="#top">DiS, Nov 2026</a>
+  <a href="#baseline">Baseline</a><a href="#youtube">YouTube</a><a href="#gap">The gap</a><a href="#apps">Podcast apps</a><a href="#audience">Audience</a><a href="#web">Website</a><a href="#unknown">Context</a><a href="#sources">Sources</a>
+</nav>
+
+<main id="top">
+<section class="band black hero wrap"><div class="inner main">
+  <p class="label pink">Drowned in Sound / numbers read 1 December 2026</p>
+  <div class="stat" data-t="115K"><span id="heroNum" data-to="115" data-suffix="K">115K</span></div>
+  <h1>November was our biggest YouTube month ever</h1>
+  <p class="lede">It was also the first led by <span class="ellipse">long conversations<svg viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M8 34 C 20 8, 130 2, 200 6 C 270 10, 296 24, 288 38 C 278 56, 150 58, 80 54 C 28 52, 6 44, 14 28"/></svg></span>, and not one viral Short, and nothing was paid for, so every view here is organic.</p>
+  <div class="chips">
+    <div class="chip"><b>+41%</b><span>on our previous best month</span></div>
+    <div class="chip"><b>3.4x</b><span>an average organic 2026 month</span></div>
+    <div class="chip"><b>22</b><span>Shorts, our most in a month</span></div>
+    <div class="chip"><b>0</b><span>paid promotion</span></div>
+  </div>
+<div class="score" id="score">
+    <p class="label pink" style="margin-top:22px">November's wins</p>
+    <div class="srow"><div class="sn">YouTube</div><div class="pill yes">Record</div><div class="sd">115.2K views, 41% above our previous best month (82.0K, December 2025), led by the James Acaster and Rou Reynolds conversations and all of it organic.</div></div>
+    <div class="srow"><div class="sn">Apple Podcasts</div><div class="pill yes">Record</div><div class="sd">About 2,450 plays, the best month on record, 19% above November 2025.</div></div>
+    <div class="srow"><div class="sn">Spotify</div><div class="pill yes">Record</div><div class="sd">1,711 streams, 2.5x the previous best month (681) and 16x October.</div></div>
+    <div class="srow"><div class="sn">Podbean</div><div class="pill yes">Record</div><div class="sd">6,102 downloads, our biggest month since the feed started in June 2025, and about double a typical 2026 month.</div></div>
+    <div class="srow"><div class="sn">Brand Instagram</div><div class="pill yes">Record</div><div class="sd">610K views, the highest of the 13 months read, and 2.1x October (286K).</div></div>
+    <div class="srow"><div class="sn">Brand TikTok</div><div class="pill yes">Strong</div><div class="sd">85.1K views, our second-best month and 2.3x a typical month (36K).</div></div>
+    <div class="srow"><div class="sn">Community forum</div><div class="pill yes">Record signups</div><div class="sd">136 signups, four times any other month, and 2.60M page views, our second-best month.</div></div>
+    <p class="label pink" style="margin-top:26px">Against the 12-month goals in the scope document</p>
+    <div class="chips">
+      <div class="chip"><b>6.1K</b><span>podcast downloads a month. Goal 6 to 8K: in range</span></div>
+      <div class="chip"><b>115K</b><span>YouTube views a month. Goal 100 to 160K: in range</span></div>
+      <div class="chip"><b>2.7K</b><span>YouTube subscribers. Goal 5,000: 54% of the way</span></div>
+      <div class="chip"><b>6.1K+</b><span>organic long-form watch hours against 4,000 needed for the Partner Programme (applied 28 Nov)</span></div>
+    </div>
+    <p class="vlab" style="max-width:none;margin-top:14px">Context, learnings and the things that did not peak are in the last chapter.</p>
+  </div>
+</div></section>
+
+<section id="baseline" class="band lilac wrap"><div class="inner main">
+  <p class="label pink">Pick your baseline</p>
+  <h2>The multiple depends on who you compare with</h2>
+  <p>This starts from an average 2026 month, a fair yardstick. October is the flattering baseline for the podcast apps, because we hadn't put out a new Drowned in Sound episode for eight weeks, though YouTube's October (48.7K) was already above its 2026 organic average (33.8K). Switch baselines and watch the numbers move.</p>
+  <div class="seg" role="group" aria-label="Baseline" id="baseSeg"></div>
+  <div class="rows" id="baseRows" aria-live="polite"></div>
+  <p class="note" id="baseNote"></p>
+  <p class="vlab" style="max-width:none">Apple is its own live count to 29 Nov (about 2,450 for November, worked out from its +601% on October) and Spotify runs to 28 Nov, so both finish a little higher. Podbean's months from December to October are read from its chart to about the nearest 50.</p>
+</div></section>
+
+<section id="youtube" class="band black after wrap"><div class="inner main">
+  <p class="label pink">YouTube across the year</p>
+  <h2>Two Sofia Isella peaks, then two conversations</h2>
+  <p>Our biggest organic months before this were December 2025 and September 2026, both lifted by one 28-second Sofia Isella Short from Reading. March looks like a peak as well, but 69% of its views were paid for. In November the James Acaster and Rou Reynolds conversations led, and nothing was paid.</p>
+  <label class="switch"><input type="checkbox" id="swRemove"> Take out Acaster and Rou Reynolds</label>
+  <label class="switch"><input type="checkbox" id="swPub" checked> Show videos published</label>
+  <div class="chart" id="ytChart"></div>
+  <div class="legend" id="ytLegend"></div>
+  <p class="note" id="ytNote"></p>
+  <div class="peaks">
+    <div class="peak"><b>Dec 2025, 82K</b><span>Sofia Isella Reading '25 Short, about 65K of it. All organic.</span></div>
+    <div class="peak"><b>Mar 2026, 82K</b><span>Only 25K was organic. About 56K (69%) was paid-attributed, so this is not an organic peak.</span></div>
+    <div class="peak"><b>Sep 2026, 56K</b><span>The same Short again, about 43K. All organic.</span></div>
+    <div class="peak now"><b>Nov 2026, 115K</b><span>Acaster at least 38K, Rou Reynolds at least 29K. The Short added only about 8K.</span></div>
+  </div>
+  <p class="vlab" style="margin-top:14px;max-width:none">Months come from the YouTube Studio export to 27 Nov, with November read live. The video behind each month comes from the chart export, which undercounts, so those figures are minimums.</p>
+  <p class="note">We spent about &pound;830 on the channel across the year (Promote ads plus one Demand Gen campaign), and nothing in November. Studio still credits about 100K views from January to April to ads, which is one of the open questions at the end.</p>
+  <h3 style="margin-top:30px">How the November conversations sit among smaller channels</h3>
+  <p>Six small music and interview channels, read from their public YouTube pages on 28 November. Drowned in Sound has 2.7K subscribers. In its last 28 days two videos reached 40.8K (James Acaster) and 33.1K (Rou Reynolds) views.</p>
+  <div class="tbl"><table aria-label="Smaller YouTube channels compared"><thead><tr><th>Channel</th><th>Subscribers</th><th>Most videos get</th><th>The best got</th></tr></thead><tbody>
+    <tr><td>Drowned in Sound</td><td class="n">2.7K</td><td>150 to 500</td><td>40.8K (Acaster, 28 days)</td></tr>
+    <tr><td>101 Part Time Jobs (Giles Bidder)</td><td class="n">5.5K</td><td>100 to 500</td><td>4.9K (The Avalanches)</td></tr>
+    <tr><td>Rich Parents Productions</td><td class="n">3.9K</td><td>500 to 4K</td><td>10K</td></tr>
+    <tr><td>iona bielby (Stargazer)</td><td class="n">7.6K</td><td>1K to 25K</td><td>120K (Finn Wolfhard)</td></tr>
+    <tr><td>Common Revolt</td><td class="n">29.9K</td><td>3K to 60K</td><td>153K (Hayley Williams)</td></tr>
+    <tr><td>pint-sized punk zine</td><td class="n">328</td><td>50 to 700</td><td>6.5K (Lambrini Girls)</td></tr>
+  </tbody></table></div>
+  <p class="vlab" style="max-width:none">Other channels' views are lifetime counts on videos of different ages, so read this as a pattern and not a league table. Ours is the middle half of our 32 long videos from November 2025 to October 2026 (median 212 views). Every channel here has a breakout, usually its biggest guest or story, which is exactly what James Acaster was for us. 101 Part Time Jobs has about twice our subscribers, and the Acaster video got about eight times the views of its best.</p>
+</div></section>
+
+<section id="gap" class="band lilac wrap"><div class="inner main">
+  <p class="label pink">Publishing</p>
+  <h2>November followed an eight-week silence</h2>
+  <p>No Drowned in Sound episode went out between 8 September and 2 November. October had only the two How Music Can Save the World launch episodes. Each circle is an episode, sized by downloads since about July 2025.</p>
+  <div class="chart" id="gapChart"></div>
+  <div class="legend"><span><i style="background:var(--ink)"></i>Drowned in Sound</span><span><i style="background:var(--pink)"></i>How Music Can Save the World</span></div>
+  <p class="note">So October was quiet partly because nothing new was out, and we can't yet say how much of November came from the big guests and how much from simply publishing again.</p>
+  <div class="split">
+    <div class="panel"><div class="big">6</div><p>episodes in November, 4 Drowned in Sound and 2 How Music Can Save the World.</p></div>
+    <div class="panel"><div class="big">28</div><p>YouTube videos in November, 22 of them Shorts. The previous most Shorts in a month was 12.</p></div>
+    <div class="panel"><div class="big">1,833</div><p>downloads for Rou Reynolds in 26 days, and 1,008 for Acaster in 11. A typical summer episode has 590 to 930 after months online.</p></div>
+  </div>
+  <h3 style="margin-top:30px">Publishing cadence, platform by platform</h3>
+  <p>How much went out each month, with darker cells for the busiest month in each row. Most platforms went quiet between spring and late summer, and the views followed.</p>
+  <div class="tbl" id="cadence"></div>
+  <p class="vlab" style="max-width:none">YouTube counts are from Studio (Shorts are 180 seconds or less), podcast counts are every episode in the Podbean feed, newsletter counts are Ghost posts sent, and Instagram counts are feed posts and reels on the brand account from Meta (crossposts and collaborations included, Stories and November to December 2025 not). Instagram months with 10 or more posts averaged about 350K views against about 145K for the rest. TikTok counts every brand post by the month it was created, and its views also come from older posts: January's 97K came from 8 new posts and November's 85K from 31.</p>
+</div></section>
+
+<section id="apps" class="band black after wrap"><div class="inner main">
+  <p class="label pink">Podcast apps across the year</p>
+  <h2>Our biggest months in the apps, by different margins</h2>
+  <div class="seg" role="group" aria-label="Platform" id="appSeg"></div>
+  <div class="chart" id="appChart"></div>
+  <p class="note" id="appNote"></p>
+  <p class="vlab" style="max-width:none">Podbean counts every download of the whole feed, including How Music Can Save the World. Apple counts opted-in devices only. Apple and Spotify plays overlap with Podbean downloads, so the three are never added together.</p>
+</div></section>
+
+<section id="audience" class="band lilac wrap"><div class="inner main">
+  <p class="label pink">Attention against audience</p>
+  <h2>The conversations travelled. Next job: turn attention into audience.</h2>
+  <p>New subscribers or followers for every 1,000 views in November.</p>
+  <div id="ratioBox"></div>
+  <div class="split">
+    <div class="panel"><div class="big">94%</div><p>of YouTube viewers were new to the channel.</p></div>
+    <div class="panel"><div class="big">84%</div><p>of brand Instagram views came from people who do not follow us.</p></div>
+    <div class="panel"><div class="big">+60</div><p>newsletter subscribers in 30 days (+0.9%), in a month with 115K YouTube views: about 0.5 per 1,000 views. The list sits at about 7,050, with 38 to 40% opens and 1% clicks.</p></div>
+  </div>
+  <h3 style="margin-top:30px">Who is watching and what one conversation did</h3>
+  <div class="split">
+    <div class="panel"><div class="big">76%</div><p>of YouTube long-interview viewers are aged 25 to 44, 49% are in the UK (US 13%), about 83% are men, and they peak between 17:00 and 21:00 GMT. 78% of them were new to the channel.</p></div>
+    <div class="panel"><div class="big">360K</div><p>views of James Acaster clips across Instagram, TikTok and YouTube Shorts, against about 40K views and plays of the full conversation. The Instagram reel (17 Nov) alone had 141K and a carousel 59K.</p></div>
+    <div class="panel"><div class="big">+960</div><p>net new brand Instagram followers in the 28 days to 27 Nov. One big-name reel brought more follows in two days than the other four weeks put together, apart from the Rou Reynolds week.</p></div>
+  </div>
+  <h3 style="margin-top:30px">Social views in November</h3>
+  <div class="split">
+    <div class="panel"><div class="big">610K</div><p>brand Instagram views in November, the highest of the 13 months read. June was next at 515K, and the other months ran from 20K to 306K.</p></div>
+    <div class="panel"><div class="big">310K</div><p>views on Sean's Instagram in the last 30 days, 140K of them from the Acaster reel, which is a shared post (it shows on the brand account too, so it is counted once).</p></div>
+    <div class="panel"><div class="big">85K</div><p>brand TikTok views in November (Studio), our second-best month. January had 97K. December to October averaged 36K a month.</p></div>
+    <div class="panel"><div class="big">9.6K</div><p>views on Sean's TikTok in the last 28 days, about 5 times the 28 days before (1.9K).</p></div>
+  </div>
+  <h3 style="margin-top:30px">Brand Instagram, month by month</h3>
+  <div class="chart" id="igChart"></div>
+  <p class="vlab" style="max-width:none">Views from Meta Business Suite for each calendar month, November 2025 to October 2026, and November from Metricool (610K). Views are Instagram only.</p>
+  <p class="vlab" style="max-width:none;margin-top:10px">Two Instagram accounts and two TikTok accounts are shown separately and never added, because shared posts and cross-posts appear in both.</p>
+  <p class="note">Turning borrowed attention into subscribers and readers is the open job for December.</p>
+</div></section>
+
+<section id="web" class="band black after wrap"><div class="inner main">
+  <p class="label pink">Website and forum</p>
+  <h2>A busy forum, a magazine bump, and traffic to read carefully</h2>
+  <div class="split">
+    <div class="panel"><div class="big">67.9K</div><p>visitors to drownedinsound.org in 30 days (Ghost). Daily visitors stepped up from about 1.3K to about 3K from around 8 November, the day after the SHOWNOTES magazine launched.</p></div>
+    <div class="panel"><div class="big">2.60M</div><p>forum page views in November, the second highest month of the year after August (2.70M) and 57% above last November (1.65M).</p></div>
+  </div>
+  <div class="split">
+    <div class="panel"><div class="big">136</div><p>forum signups in November, 39% of the year's 345 and four times the next best month (34 in August), with no rise in spam.</p>
+      <div class="pbar" aria-hidden="true"><i style="width:39%"></i></div><span class="vlab">136 of 345, Dec 2025 to Nov 2026</span></div>
+    <div class="panel"><div class="big">14</div><p>first-time forum posters in November (Discourse "new contributors"), the highest of the 13 months. Other months ran 3 to 10.</p></div>
+  </div>
+  <h3 style="margin-top:34px">The forum, month by month</h3>
+  <p>Exact monthly totals from the Discourse admin reports, November 2025 to November 2026.</p>
+  <div class="seg" role="group" aria-label="Forum measure" id="fSeg"></div>
+  <div class="chart" id="fChart"></div>
+  <p class="note" id="fNote"></p>
+  <h3 style="margin-top:34px">Google Analytics, drownedinsound.com (includes the forum)</h3>
+  <p>Analytics counted <b>488K active users</b> in November, but the count swings from month to month and most of it is Singapore, so November isn't a bump here. From December to August it counted 2.81M users, 79% of them in Singapore, so that traffic isn't new.</p>
+  <div class="seg" role="group" aria-label="Analytics measure" id="gaSeg"></div>
+  <div class="chart" id="gaChart"></div>
+  <div class="legend"><span><i style="background:var(--pink)"></i>Singapore</span><span><i style="background:var(--paper)"></i>All other countries</span></div>
+  <p class="note" id="gaNote"></p>
+  <div class="split">
+    <div class="panel"><div class="big">95%</div><p>of November users were in Singapore (462,188). Sean's view is that this is VPN exit traffic.</p></div>
+    <div class="panel"><div class="big">5.1K</div><p>UK users in November. That is mid-range: monthly UK users ran from 4.5K to 5.3K between December and July and in October. Engaged sessions (95.9K) were at the low end of the range. The engaged readership did not surge.</p></div>
+  </div>
+  <h3 style="margin-top:30px">UK users by month, drownedinsound.com</h3>
+  <div class="chart" id="ukChart"></div>
+  <p class="vlab" style="max-width:none">Active users from the United Kingdom, from the Analytics country report for each calendar month. August and September are not shown because the UK fell outside the top ten countries in the report and was not read.</p>
+  <h3 style="margin-top:30px">Search, links and AI mentions (Ahrefs)</h3>
+  <p>An outside view of the two sites from Ahrefs, read on the free plan on 2 December 2026. Search traffic figures are Ahrefs estimates from where pages rank on Google, so they cover search only.</p>
+  <div class="split">
+    <div class="panel"><div class="big">2.6K</div><p>sites link to drownedinsound.org (61.8K backlinks, Domain Rating 60). The older .com has 5.2K linking sites, 321K backlinks and a Domain Rating of 67.</p></div>
+    <div class="panel"><div class="big">287</div><p>AI answers that mention drownedinsound.org: 176 in Google AI Overviews, 73 in Perplexity, 18 in AI Mode, 13 in Gemini and 5 in ChatGPT. Ahrefs shows this up by 190 on the last 30 days.</p></div>
+    <div class="panel"><div class="big">556</div><p>search keywords where the .org ranks, 121 of them in the top three. Two thirds of its estimated search traffic is people searching for Drowned in Sound by name.</p></div>
+  </div>
+  <div class="split">
+    <div class="panel"><div class="big">97%</div><p>of the .org's estimated search traffic is UK (67%) and US (30%). The .com is 40% UK and 40% US.</p></div>
+    <div class="panel"><div class="big">28K</div><p>unique visitors to the .com in 30 days on Ahrefs' own bot-filtered analytics (48.6K visits, 1.1M page views, 23 pages a visit, 12 minutes a visit). Google Analytics counted 488K users in November, so most of its total is traffic that Ahrefs does not see.</p></div>
+  </div>
+  <p class="vlab" style="max-width:none;margin-top:10px">Ahrefs' dashboard also shows the .org's referring domains up 1.3K in 30 days. We have not checked that against its backlink chart, so it is not used here.</p>
+</div></section>
+
+<section id="unknown" class="band lilac wrap"><div class="inner main">
+  <p class="label pink">Context and learnings</p>
+  <h2>Where November was not the peak, and what we learn from it</h2>
+  <div class="score" id="context">
+    <div class="srow"><div class="sn">Brand TikTok</div><div class="pill">2nd</div><div class="sd">85.1K views, behind January's 97.4K.</div></div>
+    <div class="srow"><div class="sn">Forum page views</div><div class="pill">2nd</div><div class="sd">2.60M, 4% under August's 2.70M.</div></div>
+    <div class="srow"><div class="sn">Analytics, .com</div><div class="pill">Not a peak</div><div class="sd">488K users against 777K in September, and most of both is Singapore traffic with almost no engagement. UK users (5.1K) were mid-range.</div></div>
+    <div class="srow"><div class="sn">Newsletter</div><div class="pill">Steady</div><div class="sd">The list grew 0.9% (about 60) in 30 days, against about 35 a month over the year. November sends opened at 38 to 42%, under the year's 44% average.</div></div>
+    <div class="srow"><div class="sn">Podbean vs last year</div><div class="pill">+9%</div><div class="sd">November 2025 was already 5,619 downloads, so the lift on last November is smaller than on any 2026 month.</div></div>
+  </div>
+  <h3 style="margin-top:30px">Learnings</h3>
+  <p>Long-form is what worked on YouTube. The Acaster and Rou Reynolds videos made 96% of long-form views, 86% of them through Browse, while Shorts brought a third of the views and 13% of the new subscribers (+23 of +173). Over the last 90 days a long interview gained 2.26 subscribers per 1,000 views, a Short 0.63 and an artist-story clip 0.23, though topic-led clips about the industry converted at 17 to 60.</p>
+  <p>Guests and collaborations drive the reach (Sathnam Sanghera on George Michael, Rou Reynolds, James Acaster), and the months where we posted steadily did better than the quiet ones. Attention is arriving faster than it converts: the brand Instagram has no clickable link in captions, Sean's profile link got 49 taps in a month, and over twelve months the newsletter gained about 720 free members from Direct, 108 from Google, 37 from linktr.ee, 26 from LinkedIn and about 33 from Instagram, with no YouTube, TikTok or podcast source in the top 20. The working view is to keep going for reach and shares and trust that consistency brings the conversion.</p>
+  <h3 style="margin-top:30px">Open questions</h3>
+  <details><summary>Was it the guests or the cadence?</summary><p>October was quiet partly because nothing new went out, so we can't yet separate the pull of big guests from the pull of simply publishing. A fair test needs a few months of steady publishing.</p></details>
+  
+  
+  <details><summary>Why did forum signups peak in November?</summary><p>136 signups against 12 to 34 in every other month, with no rise in spam. The timing overlaps the Acaster and Rou Reynolds episodes, but nothing we have read connects them. Treat it as a small stat worth noting.</p></details>
+  <details><summary>Posting strategy: what can we learn from elsewhere?</summary><p>To do: look at how comparable shows and publishers post, with reach and shares as the first measure, and see what we can borrow.</p></details>
+  <details><summary>Is the Singapore and US website traffic real?</summary><p>To do: Analytics counts 2.2M Singapore users from December to August with almost no engagement, and Ghost shows 59% US visitors and 76% Direct. Sean reads the Singapore traffic as VPNs. Analytics is no longer installed on drownedinsound.org (it is on the to-do list), so we cannot check engagement on the Ghost site yet.</p></details>
+  <details><summary>Why does YouTube credit about 100K views to ads when known spend is about £830?</summary><p>Known Drowned in Sound spend is £286 on one Demand Gen campaign plus about £545 on Promote ads. The Anchoress campaigns (£366) are excluded. Among the campaigns still visible, Google Ads shows one burst of impressions in mid-April and none from January to March. The Promote ads account for about 29K of the 100K views Studio attributes to ads from January to April, so about 70K are unexplained. Viewers from YouTube ads also watched about a third as long (1:32 against 4:12).</p></details>
+  <details><summary>How is guest size measured?</summary><p>Two ways: the audience a guest delivered (Podbean downloads plus YouTube long-form views of their episodes) and their own reach (the largest of their YouTube, Instagram or TikTok follower counts). Sathnam Sanghera on George Michael (9 June) had 1,004 downloads, level with Acaster and ahead of everything else from June to September, and June was the second-best Instagram month (515K), though we have not verified a link.</p></details>
+</div></section>
+
+<section id="sources" class="band black after wrap"><div class="inner main">
+  <p class="label pink">Sources and windows</p>
+  <h2>Where every number came from</h2>
+  <div class="tbl"><table>
+    <tr><th>Number</th><th>Source</th><th>Window</th></tr>
+    <tr><td>YouTube views by month</td><td>YouTube Studio export (all sources), checked against live Studio</td><td>Calendar months to 27 Nov; Nov live</td></tr>
+    <tr><td>YouTube paid-attributed views</td><td>YouTube Studio all-sources export minus organic-only export</td><td>Calendar months to 27 Nov</td></tr>
+    <tr><td>Videos published</td><td>YouTube Studio table, Shorts are 180 seconds or less</td><td>To 28 Nov</td></tr>
+    <tr><td>Apple plays</td><td>Apple Podcasts Connect, opted-in devices (CSV to 27 Nov for earlier months; live Trends read for October and November)</td><td>Calendar months; November to 29 Nov</td></tr>
+    <tr><td>Spotify streams</td><td>Spotify for Creators CSV</td><td>To 28 Nov</td></tr>
+    <tr><td>Podbean downloads by month</td><td>Podbean stats overview, Last 24 months chart; Jul to Nov 2025 and Nov 2026 from chart tooltips, Dec to Oct read to about the nearest 50</td><td>Jul 2025 to Nov 2026</td></tr>
+    <tr><td>Podbean episodes</td><td>Podbean episode table</td><td>Downloads as read 28 Nov</td></tr>
+    <tr><td>Goals, who watches, format conversion, newsletter sources, ads research</td><td>The YouTube playbook Data tab (Studio exports, Ghost, Meta, Metricool, Edison Research)</td><td>As tagged there, mostly 28 Nov 2026</td></tr>
+    <tr><td>Brand Instagram</td><td>Meta Business Suite, Instagram views by calendar month; Metricool for November</td><td>Calendar months Nov 2025 to Oct 2026; Nov 1 to 30</td></tr>
+    <tr><td>Brand TikTok</td><td>TikTok Studio, account @drownedinsounduk, all views in each calendar month</td><td>Dec 2025 to Nov 2026</td></tr>
+    <tr><td>Sean's Instagram</td><td>Instagram professional dashboard</td><td>Last 30 days to 30 Nov</td></tr>
+    <tr><td>Sean's TikTok</td><td>TikTok Studio, account @drownedinsoundorg</td><td>Last 28 days to 29 Nov</td></tr>
+    <tr><td>Newsletter</td><td>Ghost analytics, Newsletters tab</td><td>Last 30 days and last 12 months (subscribers about 6.6K to 7.1K, sends read individually)</td></tr>
+    <tr><td>Website visitors</td><td>Ghost web traffic, drownedinsound.org</td><td>Last 30 days; history starts September</td></tr>
+    <tr><td>Google Analytics users and engagement</td><td>Analytics country report for drownedinsound.com, including the forum</td><td>Calendar months Sep, Oct, Nov 2026</td></tr>
+    <tr><td>Forum</td><td>Discourse admin reports (page views, signups, topics, posts)</td><td>Calendar months Nov 2025 to Nov 2026</td></tr>
+  </table></div>
+  <p>Windows differ between platforms, so compare each channel only with its own past. Units are views, downloads, plays and streams, and are never added together.</p>
+</div></section>
+<footer class="band black wrap"><div class="inner main">Drowned in Sound. Internal, not for publishing. Numbers read 1 December 2026.</div></footer>
+</main>
+<div class="tip" id="tip" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var PINK="#E95470",INK="#050505",PAPER="#F1E8F3",BLACK="#121211";
+var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var tip=document.getElementById("tip");
+function showTip(html,x,y){tip.innerHTML=html;tip.style.display="block";var w=tip.offsetWidth,h=tip.offsetHeight;var nx=Math.min(window.innerWidth-w-8,Math.max(8,x+14)),ny=y-h-12;if(ny<8)ny=y+16;tip.style.left=nx+"px";tip.style.top=ny+"px"}
+function hideTip(){tip.style.display="none"}
+function fmt(n){return n>=10000?(n/1000).toFixed(n>=100000?0:1)+"K":n.toLocaleString("en-GB")}
+function svgEl(n,a){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function bind(el,html){
+  el.addEventListener("pointermove",function(e){showTip(html,e.clientX,e.clientY)});
+  el.addEventListener("pointerleave",hideTip);
+  el.addEventListener("focus",function(){var r=el.getBoundingClientRect();showTip(html,r.left+r.width/2,r.top)});
+  el.addEventListener("blur",hideTip);
+}
+/* ---------- DATA ---------- */
+var D={
+ yt:{m:["Nov 25","Dec","Jan 26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],
+  v:[36384,81969,49558,53941,81671,40429,36963,18520,17215,35069,56190,48739,115200],
+  lf:[7,5,4,5,3,1,0,0,1,0,1,5,6],sh:[11,10,12,10,3,0,3,1,2,0,10,8,22],
+  removed:67547,
+  paid:[0,0,11820,22995,56501,8763,25,0,0,0,0,8,0],
+  names:["Sofia Isella Short","","","","Mostly paid views (69%)","","","","","","Sofia Isella Short again","","Acaster and Rou Reynolds"]},
+ apple:{m:["Oct 25","Nov","Dec","Jan 26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],v:[2061,2064,1463,1139,757,818,372,817,1692,1509,653,677,349,2446]},
+ pod:{m:["Jul 25","Aug","Sep","Oct","Nov","Dec","Jan 26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],v:[1120,1822,2511,4321,5619,3800,4250,3050,3450,2050,3350,4000,3100,2450,2050,1990,6102]},
+ spot:{m:["Oct 25","Nov","Dec","Jan 26","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],v:[681,592,353,442,223,269,119,216,608,280,177,209,107,1711]},
+ eps:[{"r": "2026-06-04", "s": "DiS", "d": 1007, "t": "Los Campesinos! Part! Two! On Class, Privilege, And The Economics Of Bands vs Solo Artists"}, {"r": "2026-06-09", "s": "DiS", "d": 1004, "t": "Sathnam Sanghera on George Michael"}, {"r": "2026-06-16", "s": "DiS", "d": 944, "t": "Geoff Barrow (Portishead) Made a Film with a Sleaford Mod and Every Penny Invada Had"}, {"r": "2026-06-23", "s": "DiS", "d": 824, "t": "How Gomez's Tom Gray Ended Up Taking On Spotify in Parliament - Part 1"}, {"r": "2026-07-01", "s": "DiS", "d": 707, "t": "Gomez's Tom Gray: How to Fight Spotify in Parliament - Part 2"}, {"r": "2026-07-07", "s": "DiS", "d": 931, "t": "Why Your Favourite Band's Fans Might Not Be Real"}, {"r": "2026-07-25", "s": "DiS", "d": 697, "t": "What can music fans expect from the PM Andy Burnham era? DiS meets Lord Brennan"}, {"r": "2026-08-02", "s": "DiS", "d": 591, "t": "From Paris Hilton to Andy Burnham: Sean & Helena's Lord Brennan Interview Debrief"}, {"r": "2026-08-15", "s": "DiS", "d": 636, "t": "Gig Yap: Robyn, My Chemical Romance, Matt Berninger and Los Campesinos!"}, {"r": "2026-08-26", "s": "DiS", "d": 692, "t": "Blood Red Shoes on their 7th LP"}, {"r": "2026-09-01", "s": "DiS", "d": 681, "t": "Meet The AI Rapper Beloved By The Far-Right - Part 1"}, {"r": "2026-09-08", "s": "DiS", "d": 695, "t": "Meet The AI Rapper Beloved By The Far-Right - Part 2"}, {"r": "2026-10-27", "s": "HMCSTW", "d": 436, "t": "Introducing... How Music Can Save The World"}, {"r": "2026-10-29", "s": "HMCSTW", "d": 668, "t": "Maggie Baird on How Music Can Save The World | Episode 1"}, {"r": "2026-11-02", "s": "DiS", "d": 1833, "t": "Enter Shikari exclusive: Rou Reynolds on why the band goes dormant on 31 December 2027"}, {"r": "2026-11-04", "s": "HMCSTW", "d": 551, "t": "How music plays a role in US elections | Emily White, #iVoted Concerts | HMCSTW Episode 2"}, {"r": "2026-11-11", "s": "DiS", "d": 525, "t": "How Do You Turn Rage Into A Strategy? | Janey Starling from Yakkie"}, {"r": "2026-11-17", "s": "DiS", "d": 1008, "t": "James Acaster: The Comedian, Podcaster, Traitor, Ghostbuster, and Drummer on his Music Career"}, {"r": "2026-11-18", "s": "HMCSTW", "d": 500, "t": "Hope Is a Verb: Heidi Lenffer on Touring, Climate and Clean Energy"}, {"r": "2026-11-24", "s": "DiS", "d": 455, "t": "Before you make your 2026 albums of the year list, listen to this."}]
+};
+/* ---------- HERO COUNT-UP (final text is already in the HTML) ---------- */
+(function(){var el=document.getElementById("heroNum");if(!el||reduce)return;var to=+el.dataset.to,suf=el.dataset.suffix||"",t0=null;
+ function step(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1)requestAnimationFrame(step);else el.textContent=to+suf}
+ requestAnimationFrame(step)})();
+/* ---------- BASELINE PICKER ---------- */
+var BASES=[
+ {k:"oct",l:"October 2026",note:"October is the flattering baseline. No new Drowned in Sound episode had gone out for eight weeks before it."},
+ {k:"nov25",l:"November 2025",note:"Last November is the fairest like-for-like. YouTube tripled and Spotify nearly tripled, while Apple is up 19% and Podbean 9%."},
+ {k:"avg",l:"2026 average",note:"Against an average 2026 month (January to October, YouTube organic views only), YouTube is about 3.4 times, Apple 2.8, Spotify 6.5 and Podbean 2.0."},
+ {k:"best",l:"Previous best month",note:"Against the previous best month, YouTube is 41% higher and Apple 19% higher. Spotify's old record was 681 streams in October 2025."}];
+var ROWS=[
+ {n:"YouTube views (organic)",now:115200,b:{oct:48731,nov25:36384,avg:33818,best:81969},f:{best:"Dec 2025"}},
+ {n:"Apple plays",now:2446,b:{oct:349,nov25:2064,avg:878,best:2064},f:{best:"Nov 2025"}},
+ {n:"Spotify streams",now:1711,b:{oct:107,nov25:592,avg:265,best:681},f:{best:"Oct 2025"}},
+ {n:"Podbean downloads",now:6102,b:{oct:1990,nov25:5619,avg:3050,best:5619},f:{best:"Nov 2025"}}];
+var base="avg";
+function renderBase(){
+ var seg=document.getElementById("baseSeg");seg.innerHTML="";
+ BASES.forEach(function(b){var btn=document.createElement("button");btn.type="button";btn.textContent=b.l;btn.setAttribute("aria-pressed",String(b.k===base));btn.onclick=function(){base=b.k;renderBase()};seg.appendChild(btn)});
+ var box=document.getElementById("baseRows");box.innerHTML="";
+ ROWS.forEach(function(r){var bv=r.b[base];var row=document.createElement("div");row.className="brow";
+  var m=bv?r.now/bv:null;
+  var label=bv?(m>=10?m.toFixed(0):m.toFixed(1))+"x":"n/a";
+  var sub=bv?(base==="best"&&r.f&&r.f.best?r.f.best:BASES.filter(function(x){return x.k===base})[0].l):"not read yet";
+  row.innerHTML='<div class="name">'+r.n+'</div><div class="vals"><div class="vlab">'+(bv?"Baseline "+fmt(bv)+" ("+sub+")":"Baseline not read yet")+'</div><div class="track"><div class="fill base" style="width:'+(bv?Math.max(2,bv/r.now*100):0)+'%"></div></div><div class="track"><div class="fill now" style="width:100%"></div></div><div class="vlab">November '+fmt(r.now)+'</div></div><div class="mult">'+label+'<small>'+(bv&&m<2?"("+Math.round((m-1)*100)+"% up)":"November vs baseline")+'</small></div>';
+  box.appendChild(row)});
+ document.getElementById("baseNote").textContent=BASES.filter(function(x){return x.k===base})[0].note;
+}
+renderBase();
+/* ---------- YOUTUBE CHART ---------- */
+var ytRemove=false,ytPub=true;
+function drawYT(){
+ var host=document.getElementById("ytChart");host.innerHTML="";
+ var W=Math.max(300,host.clientWidth),narrow=W<560;
+ var padL=46,padR=8,top=34,H1=narrow?200:260,gap=34,H2=ytPub?86:0,Hs=top+H1+(ytPub?gap+H2:0)+30;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+Hs,role:"img","aria-label":"YouTube views per month, November 2025 to November 2026"});
+ var n=D.yt.v.length,cw=(W-padL-padR)/n,bw=Math.min(54,cw*.72);
+ var ymax=120000;function y(v){return top+H1-v/ymax*H1}
+ [0,40000,80000,120000].forEach(function(t){svg.appendChild(svgEl("line",{x1:padL,x2:W-padR,y1:y(t),y2:y(t),stroke:PAPER,"stroke-opacity":".25"}));var tx=svgEl("text",{x:padL-6,y:y(t)+4,"text-anchor":"end"});tx.textContent=t?t/1000+"K":"0";svg.appendChild(tx)});
+ D.yt.v.forEach(function(v,i){
+  var x=padL+i*cw+(cw-bw)/2,last=i===n-1;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":D.yt.m[i]+": "+v.toLocaleString("en-GB")+" views, "+(D.yt.lf[i]+D.yt.sh[i])+" videos published"});
+  var vv=v,cut=0;
+  if(last&&ytRemove){vv=v-D.yt.removed;cut=D.yt.removed}
+  var pd=D.yt.paid[i]||0;var org=vv-(last?0:pd);
+  g.appendChild(svgEl("rect",{x:x,y:y(org),width:bw,height:y(0)-y(org),fill:last&&!ytRemove?PINK:PAPER}));
+  if(pd&&!last){g.appendChild(svgEl("rect",{x:x+1,y:y(vv),width:bw-2,height:y(org)-y(vv),fill:"none",stroke:PAPER,"stroke-width":2,"stroke-dasharray":"5 3"}))}
+  if(last&&cut){g.appendChild(svgEl("rect",{x:x+1,y:y(v),width:bw-2,height:y(vv)-y(v),fill:"none",stroke:PINK,"stroke-width":2,"stroke-dasharray":"6 4"}))}
+  var lab=svgEl("text",{x:x+bw/2,y:y(v)-6,"text-anchor":"middle"});lab.textContent=last&&ytRemove?"at most "+fmt(vv):fmt(v);if(last)lab.setAttribute("style","fill:"+PINK);
+  if(!narrow||last||i===1||i===4||i===10)svg.appendChild(lab);
+  svg.appendChild(g);
+  var mx=svgEl("text",{x:x+bw/2,y:Hs-8,"text-anchor":"middle"});mx.textContent=narrow?D.yt.m[i].charAt(0):D.yt.m[i];svg.appendChild(mx);
+  if(ytPub){var base0=top+H1+gap+H2,sc=H2/34,hl=D.yt.lf[i]*sc,hs=D.yt.sh[i]*sc;
+   g.appendChild(svgEl("rect",{x:x,y:base0-hl,width:bw,height:hl,fill:PAPER}));
+   g.appendChild(svgEl("rect",{x:x,y:base0-hl-hs,width:bw,height:hs,fill:last?PINK:"none",stroke:PAPER,"stroke-width":1.5}));}
+  var tt='<b>'+D.yt.m[i]+(i<2?" 2025":" 2026")+'</b>'+v.toLocaleString("en-GB")+' views'+(D.yt.paid[i]?' ('+D.yt.paid[i].toLocaleString("en-GB")+' paid-attributed)':'')+'<br>'+D.yt.lf[i]+' long-form, '+D.yt.sh[i]+' Shorts'+(D.yt.names[i]?'<br>'+D.yt.names[i]:'');
+  bind(g,tt);
+ });
+ if(ytPub){var t2=svgEl("text",{x:padL,y:top+H1+gap-10});t2.textContent="Videos published a month (Shorts hollow)";svg.appendChild(t2)}
+ host.appendChild(svg);
+ document.getElementById("ytLegend").innerHTML='<span><i style="background:'+PAPER+'"></i>Organic views</span><span><i style="border:2px dashed '+PAPER+'"></i>Paid-attributed views</span><span><i style="background:'+PINK+'"></i>November</span>'+(ytPub?'<span><i style="background:'+PAPER+'"></i>Long-form</span><span><i style="border:2px solid '+PAPER+'"></i>Shorts</span>':'');
+ document.getElementById("ytNote").textContent=ytRemove?"Take out the Acaster and Rou Reynolds views (at least 38K and 29K) and November is at most about 48K, level with October's 48.7K. The surge is those two conversations.":"November is 41% above the previous best organic month (December 2025, 82K) and 3.4 times an average organic 2026 month (34K).";
+}
+document.getElementById("swRemove").onchange=function(e){ytRemove=e.target.checked;drawYT()};
+document.getElementById("swPub").onchange=function(e){ytPub=e.target.checked;drawYT()};
+/* ---------- GAP TIMELINE ---------- */
+function drawGap(){
+ var host=document.getElementById("gapChart");host.innerHTML="";
+ var W=Math.max(300,host.clientWidth),narrow=W<560,H=narrow?190:210,padL=10,padR=10,base=H-52;
+ var t0=Date.UTC(2026,5,1),t1=Date.UTC(2026,10,30);function X(d){return padL+(Date.parse(d+"T12:00:00Z")-t0)/(t1-t0)*(W-padL-padR)}
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Episodes released June to November 2026"});
+ var gx0=X("2026-09-08"),gx1=X("2026-11-02");
+ svg.appendChild(svgEl("rect",{x:gx0,y:18,width:gx1-gx0,height:base-18,fill:"none",stroke:"#b8284a","stroke-width":2,"stroke-dasharray":"7 5"}));
+ var gt=svgEl("text",{x:(gx0+gx1)/2,y:42,"text-anchor":"middle"});gt.setAttribute("style","fill:#b8284a;font-size:"+(narrow?"12":"14")+"px");gt.textContent="55 days, no Drowned in Sound episode";svg.appendChild(gt);
+ svg.appendChild(svgEl("line",{x1:padL,x2:W-padR,y1:base,y2:base,stroke:INK,"stroke-width":2}));
+ ["2026-06-01","2026-07-01","2026-08-01","2026-09-01","2026-10-01","2026-11-01"].forEach(function(d,i){var x=X(d);svg.appendChild(svgEl("line",{x1:x,x2:x,y1:base,y2:base+8,stroke:INK}));var tx=svgEl("text",{x:x+4,y:base+26});tx.textContent=["Jun","Jul","Aug","Sep","Oct","Nov"][i];svg.appendChild(tx)});
+ D.eps.forEach(function(e){var r=5+Math.sqrt(e.d)*(narrow?.2:.27);var x=X(e.r);
+  var c=svgEl("circle",{cx:x,cy:base-r-3,r:r,fill:e.s==="HMCSTW"?PINK:INK,tabindex:"0",class:"bar",role:"img","aria-label":e.r+" "+e.t+", "+e.d+" downloads"});
+  svg.appendChild(c);bind(c,'<b>'+e.r.slice(8)+'/'+e.r.slice(5,7)+'</b>'+e.t.replace(/&/g,"&amp;")+'<br>'+e.d.toLocaleString("en-GB")+' downloads since about July 2025<br>'+(e.s==="HMCSTW"?"How Music Can Save the World":"Drowned in Sound"));
+ });
+ host.appendChild(svg);
+}
+/* ---------- APPS CHART ---------- */
+var app="pod";
+var AP={pod:{t:"Podbean downloads a month",note:"Podbean's November is 6,102 downloads, 9% above November 2025 (5,619), which was itself the first big month after the feed started in June 2025. Against the 2026 months it is about double the December to October average (about 3.05K)."},apple:{t:"Apple Podcasts plays a month",note:"Apple's November is the best month on record at about 2,450 plays, but only 19% above November 2025 (2,064)."},spot:{t:"Spotify streams a month",note:"Spotify's November is the best month on record: 1,711 streams, 2.9 times November 2025 (592)."}};
+function drawApp(){
+ var seg=document.getElementById("appSeg");seg.innerHTML="";
+ [["pod","Podbean (whole feed)"],["apple","Apple Podcasts"],["spot","Spotify"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.setAttribute("aria-pressed",String(app===p[0]));b.onclick=function(){app=p[0];drawApp()};seg.appendChild(b)});
+ var host=document.getElementById("appChart");host.innerHTML="";var d=D[app];
+ var W=Math.max(300,host.clientWidth),narrow=W<560,H=narrow?230:290,padL=46,padR=8,top=30,bot=30;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":AP[app].t});
+ var n=d.v.length,cw=(W-padL-padR)/n,bw=Math.min(46,cw*.72),mx=Math.max.apply(null,d.v),ymax=app==="pod"?7000:(app==="apple"?2500:2000);
+ function y(v){return top+(H-top-bot)*(1-v/ymax)}
+ (app==="pod"?[0,2000,4000,6000]:(app==="apple"?[0,1000,2000]:[0,500,1000,1500,2000])).forEach(function(t){svg.appendChild(svgEl("line",{x1:padL,x2:W-padR,y1:y(t),y2:y(t),stroke:PAPER,"stroke-opacity":".25"}));var tx=svgEl("text",{x:padL-6,y:y(t)+4,"text-anchor":"end"});tx.textContent=t.toLocaleString("en-GB");svg.appendChild(tx)});
+ d.v.forEach(function(v,i){var x=padL+i*cw+(cw-bw)/2,last=i===n-1;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":d.m[i]+": "+v.toLocaleString("en-GB")});
+  g.appendChild(svgEl("rect",{x:x,y:y(v),width:bw,height:y(0)-y(v),fill:last?PINK:PAPER}));svg.appendChild(g);
+  if(!narrow||last){var l=svgEl("text",{x:x+bw/2,y:y(v)-6,"text-anchor":"middle"});l.textContent=v.toLocaleString("en-GB");if(last)l.setAttribute("style","fill:"+PINK);svg.appendChild(l)}
+  var m=svgEl("text",{x:x+bw/2,y:H-8,"text-anchor":"middle"});m.textContent=narrow?d.m[i].charAt(0):d.m[i];svg.appendChild(m);
+  bind(g,'<b>'+d.m[i]+((app==="pod"?i<1:i<3)?" 2025":" 2026")+'</b>'+v.toLocaleString("en-GB")+(i===n-1&&app!=="pod"?"<br>part month":""));
+ });
+ host.appendChild(svg);document.getElementById("appNote").textContent=AP[app].note;
+}
+/* ---------- RATIO BARS ---------- */
+(function(){var R=[["YouTube",177,115200,"+177 subscribers"],["Brand Instagram",1101,610130,"1,101 followers gained"],["TikTok brand",160,85100,"160 followers gained"]];
+ var box=document.getElementById("ratioBox");R.forEach(function(r){var v=r[1]/r[2]*1000;var d=document.createElement("div");d.className="ratio";
+  d.innerHTML='<div class="rl"><b>'+r[0]+'</b><br><span class="vlab">'+r[3]+'</span></div><div class="rt" role="img" aria-label="'+v.toFixed(1)+' per thousand views"><div class="rf" style="width:'+(v/3*100)+'%"></div></div><div class="rn">'+v.toFixed(1)+'</div>';box.appendChild(d)});
+ var s=document.createElement("p");s.className="vlab";s.style.maxWidth="none";s.textContent="Bars run to 3 per 1,000 views. Follower gains are Metricool's balance for the month. TikTok views are Studio's count of all views in November.";box.appendChild(s)})();
+
+/* ---------- GOOGLE ANALYTICS ---------- */
+var GA={users:{t:"Active users",rows:[["Sep",777384,761489,"Brazil 95,033 and Argentina 20,099 followed Singapore"],["Oct",90386,70259,"UK 4,796 users"],["Nov",487811,462188,"UK 5,122 users"]],note:"Active users swing from 777K in September to 90K in October and 488K in November. Singapore is 98%, 78% and 95% of them."},
+ eng:{t:"Engaged sessions",rows:[["Sep",570086,455299,"Singapore engagement rate 59.9% in September"],["Oct",112066,267,"UK 97,879 engaged sessions"],["Nov",111052,641,"UK 95,889 engaged sessions"]],note:"Engaged sessions are steady at about 112K in October and 111K in November, and almost all from the UK. September, with Singapore engaging, was a different pattern."}};
+var gaM="users";
+function drawGA(){
+ var seg=document.getElementById("gaSeg");seg.innerHTML="";
+ [["users","Active users"],["eng","Engaged sessions"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.setAttribute("aria-pressed",String(gaM===p[0]));b.onclick=function(){gaM=p[0];drawGA()};seg.appendChild(b)});
+ var host=document.getElementById("gaChart");host.innerHTML="";var d=GA[gaM];
+ var W=Math.max(300,host.clientWidth),rowH=48,padL=44,padR=8,H=d.rows.length*rowH+16;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":d.t+" by month, Singapore against all other countries"});
+ var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]})),sw=W-padL-padR-70;
+ d.rows.forEach(function(r,i){var y=8+i*rowH,wt=r[1]/mx*sw,ws=r[2]/mx*sw;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":r[0]+" 2026: "+r[1].toLocaleString("en-GB")+" "+d.t.toLowerCase()+", "+r[2].toLocaleString("en-GB")+" from Singapore"});
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(1,wt),height:30,fill:PAPER}));
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,ws),height:30,fill:PINK}));
+  svg.appendChild(g);
+  var m=svgEl("text",{x:padL-8,y:y+20,"text-anchor":"end"});m.textContent=r[0];svg.appendChild(m);
+  var v=svgEl("text",{x:padL+Math.max(wt,ws)+8,y:y+20});v.textContent=fmt(r[1]);svg.appendChild(v);
+  bind(g,'<b>'+r[0]+' 2026</b>'+r[1].toLocaleString("en-GB")+' '+d.t.toLowerCase()+'<br>Singapore '+r[2].toLocaleString("en-GB")+' ('+(r[2]/r[1]*100).toFixed(1)+'%)<br>'+r[3]);
+ });
+ host.appendChild(svg);document.getElementById("gaNote").textContent=d.note;
+}
+/* ---------- FORUM ---------- */
+var FM=["Nov 25","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+var FD={pv:{t:"Page views",v:[1654377,1665559,1756924,1519666,1719990,1721221,2032885,1834011,1844555,2703007,2284852,2105648,2600558],note:"November is the second highest month, behind August (2.70M) and well above the 1.5M to 1.8M of winter and spring."},
+ su:{t:"Signups",v:[18,14,20,18,16,17,14,20,12,34,20,24,136],note:"Signups ran at 12 to 34 a month all year. November had 136."}};
+var fM="pv";
+function drawF(){
+ var seg=document.getElementById("fSeg");seg.innerHTML="";
+ [["pv","Page views"],["su","Signups"]].forEach(function(p){var b=document.createElement("button");b.type="button";b.textContent=p[1];b.setAttribute("aria-pressed",String(fM===p[0]));b.onclick=function(){fM=p[0];drawF()};seg.appendChild(b)});
+ var host=document.getElementById("fChart");host.innerHTML="";var d=FD[fM];
+ var W=Math.max(300,host.clientWidth),rowH=30,padL=56,H=d.v.length*rowH+8,mx=Math.max.apply(null,d.v),sw=W-padL-90;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Forum "+d.t.toLowerCase()+" by month"});
+ d.v.forEach(function(x,i){var y=4+i*rowH,w=x/mx*sw,last=i===d.v.length-1;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":FM[i]+": "+x.toLocaleString("en-GB")+" "+d.t.toLowerCase()});
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,w),height:22,fill:last?PINK:PAPER}));svg.appendChild(g);
+  var m=svgEl("text",{x:padL-8,y:y+16,"text-anchor":"end"});m.textContent=FM[i];svg.appendChild(m);
+  var v=svgEl("text",{x:padL+w+8,y:y+16});v.textContent=fmt(x);svg.appendChild(v);
+  bind(g,'<b>'+FM[i]+'</b>'+x.toLocaleString("en-GB")+' '+d.t.toLowerCase());
+ });
+ host.appendChild(svg);document.getElementById("fNote").textContent=d.note;
+}
+/* ---------- INSTAGRAM ---------- */
+var IGM=["Nov 25","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"],IGV=[91266,173811,167712,306336,295101,67885,221508,515166,174263,19844,172568,285853,610130];
+function drawIG(){
+ var host=document.getElementById("igChart");host.innerHTML="";
+ var W=Math.max(300,host.clientWidth),rowH=30,padL=56,H=IGV.length*rowH+8,mx=Math.max.apply(null,IGV),sw=W-padL-90;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"Brand Instagram views by month"});
+ IGV.forEach(function(x,i){var y=4+i*rowH,w=x/mx*sw,last=i===IGV.length-1;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":IGM[i]+": "+x.toLocaleString("en-GB")+" views"});
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,w),height:22,fill:last?PINK:INK}));svg.appendChild(g);
+  var m=svgEl("text",{x:padL-8,y:y+16,"text-anchor":"end"});m.textContent=IGM[i];svg.appendChild(m);
+  var v=svgEl("text",{x:padL+w+8,y:y+16});v.textContent=fmt(x);svg.appendChild(v);
+  bind(g,'<b>'+IGM[i]+'</b>'+x.toLocaleString("en-GB")+' views');
+ });
+ host.appendChild(svg);
+}
+/* ---------- UK ---------- */
+var UKM=["Dec 25","Jan","Feb","Mar","Apr","May","Jun","Jul","Oct","Nov"],UKV=[5279,5342,4510,4790,4766,5249,4504,4739,4796,5122];
+function drawUK(){
+ var host=document.getElementById("ukChart");host.innerHTML="";
+ var W=Math.max(300,host.clientWidth),rowH=30,padL=56,H=UKV.length*rowH+8,mx=Math.max.apply(null,UKV),sw=W-padL-90;
+ var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"UK users by month"});
+ UKV.forEach(function(x,i){var y=4+i*rowH,w=x/mx*sw,last=i===UKV.length-1;
+  var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":UKM[i]+": "+x.toLocaleString("en-GB")+" UK users"});
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,w),height:22,fill:last?PINK:PAPER}));svg.appendChild(g);
+  var m=svgEl("text",{x:padL-8,y:y+16,"text-anchor":"end"});m.textContent=UKM[i];svg.appendChild(m);
+  var v=svgEl("text",{x:padL+w+8,y:y+16});v.textContent=x.toLocaleString("en-GB");svg.appendChild(v);
+  bind(g,'<b>'+UKM[i]+'</b>'+x.toLocaleString("en-GB")+' UK users');
+ });host.appendChild(svg);
+}
+/* ---------- CADENCE ---------- */
+var CM=["Nov 25","Dec","Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov"];
+var CR=[["YouTube long-form",[7,5,4,5,3,1,0,0,1,0,1,5,6]],["YouTube Shorts",[11,10,12,10,3,0,3,1,2,0,10,8,22]],["Podcast episodes (all shows)",[5,4,6,4,4,2,4,4,3,3,2,2,6]],["Newsletter sends",[8,5,6,8,5,8,6,7,4,5,6,4,6]],["Instagram brand posts",[null,null,9,12,7,4,15,10,5,2,13,10,14]],["TikTok brand posts",[8,9,8,7,3,0,2,5,2,1,10,10,31]]];
+function drawCadence(){
+ var host=document.getElementById("cadence");if(!host)return;host.innerHTML="";
+ var t=document.createElement("table");t.setAttribute("aria-label","Posts published per month by platform");
+ var h="<thead><tr><th>Per month</th>"+CM.map(function(m){return"<th>"+m+"</th>"}).join("")+"</tr></thead><tbody>";
+ CR.forEach(function(r){var mx=Math.max.apply(null,r[1]);h+="<tr><td><b>"+r[0]+"</b></td>"+r[1].map(function(v){if(v===null)return'<td class="n" style="text-align:center">&ndash;</td>';var a=mx?v/mx:0;return'<td class="n" style="text-align:center;background:rgba(233,84,112,'+(0.08+a*0.85).toFixed(2)+')">'+v+"</td>"}).join("")+"</tr>"});
+ h+="</tbody>";t.innerHTML=h;host.appendChild(t);
+}
+/* ---------- SCROLL SPY ---------- */
+(function(){var links=[].slice.call(document.querySelectorAll(".rail a:not(.brand)"));var map={};links.forEach(function(a){map[a.getAttribute("href").slice(1)]=a});
+ if(!("IntersectionObserver" in window))return;
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove("on")});if(map[e.target.id])map[e.target.id].classList.add("on")}})},{rootMargin:"-30% 0px -60% 0px"});
+ Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})})();
+function all(){drawYT();drawGap();drawApp();drawGA();drawF();drawIG();drawUK();drawCadence()}
+all();var rt;window.addEventListener("resize",function(){clearTimeout(rt);rt=setTimeout(all,150)});
+})();
+</script>
+</body></html>
