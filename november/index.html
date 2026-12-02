@@ -107,6 +107,10 @@ p{margin:0 0 14px;max-width:66ch}
 .ratio .rf{position:absolute;inset:0 auto 0 0;background:var(--pink)}
 .ratio .rn{font-family:var(--display);font-size:34px;line-height:1;text-align:right}
 @media (max-width:640px){.ratio{grid-template-columns:1fr 70px}.ratio .rl{grid-column:1/-1}}
+/* to do */
+.todo{max-width:68ch;margin:18px 0 0;padding-left:1.4em;font-size:19px;line-height:1.5}
+.todo li{margin:0 0 16px;padding-left:6px}
+.todo b{font-family:var(--label);font-size:15px;letter-spacing:.04em;text-transform:uppercase}
 /* tables + details */
 .tbl{overflow-x:auto;margin:12px 0}
 table{border-collapse:collapse;width:100%;min-width:560px;font-size:16px;line-height:1.4}
@@ -132,7 +136,7 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
 
 <nav class="rail" aria-label="Chapters">
   <a class="brand" href="#top">DiS, Nov 2026</a>
-  <a href="#baseline">Baseline</a><a href="#youtube">YouTube</a><a href="#gap">The gap</a><a href="#apps">Podcast apps</a><a href="#audience">Audience</a><a href="#web">Website</a><a href="#unknown">Context</a><a href="#sources">Sources</a>
+  <a href="#baseline">Baseline</a><a href="#youtube">YouTube</a><a href="#gap">The gap</a><a href="#apps">Podcast apps</a><a href="#audience">Audience</a><a href="#web">Website</a><a href="#unknown">Context</a><a href="#sources">Sources</a><a href="#todo">To do</a>
 </nav>
 
 <main id="top">
@@ -163,7 +167,7 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
       <div class="chip"><b>2.7K</b><span>YouTube subscribers. Goal 5,000: 54% of the way</span></div>
       <div class="chip"><b>6.1K+</b><span>organic long-form watch hours against 4,000 needed for the Partner Programme (applied 28 Nov)</span></div>
     </div>
-    <p class="vlab" style="max-width:none;margin-top:14px">Context, learnings and the things that did not peak are in the last chapter.</p>
+    <p class="vlab" style="max-width:none;margin-top:14px">Context, learnings and the things that did not peak come near the end, with a to-do list to finish.</p>
   </div>
 </div></section>
 
@@ -209,7 +213,7 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
 
 <section id="gap" class="band lilac wrap"><div class="inner main">
   <p class="label pink">Publishing</p>
-  <h2>November followed an eight-week silence</h2>
+  <h2>Eight quiet weeks, then six episodes in November</h2>
   <p>No Drowned in Sound episode went out between 8 September and 2 November. October had only the two How Music Can Save the World launch episodes. Each circle is an episode, sized by downloads since about July 2025.</p>
   <div class="chart" id="gapChart"></div>
   <div class="legend"><span><i style="background:var(--ink)"></i>Drowned in Sound</span><span><i style="background:var(--pink)"></i>How Music Can Save the World</span></div>
@@ -266,7 +270,7 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
 
 <section id="web" class="band black after wrap"><div class="inner main">
   <p class="label pink">Website and forum</p>
-  <h2>A busy forum, a magazine bump, and traffic to read carefully</h2>
+  <h2>A busy forum, a magazine bump, and people finding us in search</h2>
   <div class="split">
     <div class="panel"><div class="big">67.9K</div><p>visitors to drownedinsound.org in 30 days (Ghost). Daily visitors stepped up from about 1.3K to about 3K from around 8 November, the day after the SHOWNOTES magazine launched.</p></div>
     <div class="panel"><div class="big">2.60M</div><p>forum page views in November, the second highest month of the year after August (2.70M) and 57% above last November (1.65M).</p></div>
@@ -281,19 +285,6 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
   <div class="seg" role="group" aria-label="Forum measure" id="fSeg"></div>
   <div class="chart" id="fChart"></div>
   <p class="note" id="fNote"></p>
-  <h3 style="margin-top:34px">Google Analytics, drownedinsound.com (includes the forum)</h3>
-  <p>Analytics counted <b>488K active users</b> in November, but the count swings from month to month and most of it is Singapore, so November isn't a bump here. From December to August it counted 2.81M users, 79% of them in Singapore, so that traffic isn't new.</p>
-  <div class="seg" role="group" aria-label="Analytics measure" id="gaSeg"></div>
-  <div class="chart" id="gaChart"></div>
-  <div class="legend"><span><i style="background:var(--pink)"></i>Singapore</span><span><i style="background:var(--paper)"></i>All other countries</span></div>
-  <p class="note" id="gaNote"></p>
-  <div class="split">
-    <div class="panel"><div class="big">95%</div><p>of November users were in Singapore (462,188). Sean's view is that this is VPN exit traffic.</p></div>
-    <div class="panel"><div class="big">5.1K</div><p>UK users in November. That is mid-range: monthly UK users ran from 4.5K to 5.3K between December and July and in October. Engaged sessions (95.9K) were at the low end of the range. The engaged readership did not surge.</p></div>
-  </div>
-  <h3 style="margin-top:30px">UK users by month, drownedinsound.com</h3>
-  <div class="chart" id="ukChart"></div>
-  <p class="vlab" style="max-width:none">Active users from the United Kingdom, from the Analytics country report for each calendar month. August and September are not shown because the UK fell outside the top ten countries in the report and was not read.</p>
   <h3 style="margin-top:30px">Search, links and AI mentions (Ahrefs)</h3>
   <p>An outside view of the two sites from Ahrefs, read on the free plan on 2 December 2026. Search traffic figures are Ahrefs estimates from where pages rank on Google, so they cover search only.</p>
   <div class="split">
@@ -318,19 +309,23 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
     <div class="srow"><div class="sn">Newsletter</div><div class="pill">Steady</div><div class="sd">The list grew 0.9% (about 60) in 30 days, against about 35 a month over the year. November sends opened at 38 to 42%, under the year's 44% average.</div></div>
     <div class="srow"><div class="sn">Podbean vs last year</div><div class="pill">+9%</div><div class="sd">November 2025 was already 5,619 downloads, so the lift on last November is smaller than on any 2026 month.</div></div>
   </div>
+  <h3 style="margin-top:34px">Google Analytics, drownedinsound.com (includes the forum)</h3>
+  <p>Analytics counted <b>488K active users</b> in November, but the count swings from month to month and most of it is Singapore, so November isn't a bump here. From December to August it counted 2.81M users, 79% of them in Singapore, so that traffic isn't new.</p>
+  <div class="seg" role="group" aria-label="Analytics measure" id="gaSeg"></div>
+  <div class="chart" id="gaChart"></div>
+  <div class="legend"><span><i style="background:var(--pink)"></i>Singapore</span><span><i style="background:var(--ink)"></i>All other countries</span></div>
+  <p class="note" id="gaNote"></p>
+  <div class="split">
+    <div class="panel"><div class="big">95%</div><p>of November users were in Singapore (462,188). Sean's view is that this is VPN exit traffic.</p></div>
+    <div class="panel"><div class="big">5.1K</div><p>UK users in November. That is mid-range: monthly UK users ran from 4.5K to 5.3K between December and July and in October. Engaged sessions (95.9K) were at the low end of the range. The engaged readership did not surge.</p></div>
+  </div>
+  <h3 style="margin-top:30px">UK users by month, drownedinsound.com</h3>
+  <div class="chart" id="ukChart"></div>
+  <p class="vlab" style="max-width:none">Active users from the United Kingdom, from the Analytics country report for each calendar month. August and September are not shown because the UK fell outside the top ten countries in the report and was not read.</p>
   <h3 style="margin-top:30px">Learnings</h3>
   <p>Long-form is what worked on YouTube. The Acaster and Rou Reynolds videos made 96% of long-form views, 86% of them through Browse, while Shorts brought a third of the views and 13% of the new subscribers (+23 of +173). Over the last 90 days a long interview gained 2.26 subscribers per 1,000 views, a Short 0.63 and an artist-story clip 0.23, though topic-led clips about the industry converted at 17 to 60.</p>
   <p>Guests and collaborations drive the reach (Sathnam Sanghera on George Michael, Rou Reynolds, James Acaster), and the months where we posted steadily did better than the quiet ones. Attention is arriving faster than it converts: the brand Instagram has no clickable link in captions, Sean's profile link got 49 taps in a month, and over twelve months the newsletter gained about 720 free members from Direct, 108 from Google, 37 from linktr.ee, 26 from LinkedIn and about 33 from Instagram, with no YouTube, TikTok or podcast source in the top 20. The working view is to keep going for reach and shares and trust that consistency brings the conversion.</p>
-  <h3 style="margin-top:30px">Open questions</h3>
-  <details><summary>Was it the guests or the cadence?</summary><p>October was quiet partly because nothing new went out, so we can't yet separate the pull of big guests from the pull of simply publishing. A fair test needs a few months of steady publishing.</p></details>
-  
-  
-  <details><summary>Why did forum signups peak in November?</summary><p>136 signups against 12 to 34 in every other month, with no rise in spam. The timing overlaps the Acaster and Rou Reynolds episodes, but nothing we have read connects them. Treat it as a small stat worth noting.</p></details>
-  <details><summary>Posting strategy: what can we learn from elsewhere?</summary><p>To do: look at how comparable shows and publishers post, with reach and shares as the first measure, and see what we can borrow.</p></details>
-  <details><summary>Is the Singapore and US website traffic real?</summary><p>To do: Analytics counts 2.2M Singapore users from December to August with almost no engagement, and Ghost shows 59% US visitors and 76% Direct. Sean reads the Singapore traffic as VPNs. Analytics is no longer installed on drownedinsound.org (it is on the to-do list), so we cannot check engagement on the Ghost site yet.</p></details>
-  <details><summary>Why does YouTube credit about 100K views to ads when known spend is about £830?</summary><p>Known Drowned in Sound spend is £286 on one Demand Gen campaign plus about £545 on Promote ads. The Anchoress campaigns (£366) are excluded. Among the campaigns still visible, Google Ads shows one burst of impressions in mid-April and none from January to March. The Promote ads account for about 29K of the 100K views Studio attributes to ads from January to April, so about 70K are unexplained. Viewers from YouTube ads also watched about a third as long (1:32 against 4:12).</p></details>
-  <details><summary>How is guest size measured?</summary><p>Two ways: the audience a guest delivered (Podbean downloads plus YouTube long-form views of their episodes) and their own reach (the largest of their YouTube, Instagram or TikTok follower counts). Sathnam Sanghera on George Michael (9 June) had 1,004 downloads, level with Acaster and ahead of everything else from June to September, and June was the second-best Instagram month (515K), though we have not verified a link.</p></details>
-</div></section>
+  </div></section>
 
 <section id="sources" class="band black after wrap"><div class="inner main">
   <p class="label pink">Sources and windows</p>
@@ -355,6 +350,22 @@ footer{padding-block:48px;font-family:var(--label);font-size:13px;letter-spacing
     <tr><td>Forum</td><td>Discourse admin reports (page views, signups, topics, posts)</td><td>Calendar months Nov 2025 to Nov 2026</td></tr>
   </table></div>
   <p>Windows differ between platforms, so compare each channel only with its own past. Units are views, downloads, plays and streams, and are never added together.</p>
+  <p>Guest size is measured two ways: the audience a guest delivered (Podbean downloads plus YouTube long-form views of their episodes) and their own reach (the largest of their YouTube, Instagram or TikTok follower counts). Sathnam Sanghera on George Michael (9 June) had 1,004 downloads, level with Acaster and ahead of everything else from June to September, and June was the second-best Instagram month (515K), though we have not verified a link.</p>
+</div></section>
+
+<section id="todo" class="band lilac wrap"><div class="inner main">
+  <p class="label pink">What next</p>
+  <h2>To do</h2>
+  <ol class="todo">
+    <li><b>Put Google Analytics back on drownedinsound.org.</b> It was uninstalled by accident. Once it is back we can check how engaged the Ghost site's visitors are.</li>
+    <li><b>Find out whether the Singapore and US traffic is real.</b> Analytics counts 2.2M Singapore users from December to August with almost no engagement, and Ghost shows 59% US visitors and 76% Direct. Compare Analytics, Ghost and Ahrefs once Analytics is back.</li>
+    <li><b>Review our posting strategy.</b> Look at how comparable shows and publishers post, with reach and shares as the first measure, and see what we can borrow.</li>
+    <li><b>Test steady publishing for a few months.</b> October was quiet because nothing went out, so we cannot yet separate the pull of big guests from the pull of simply publishing.</li>
+    <li><b>Read the episode 100 promo email on Tue 8 Dec.</b> It has one link and a tracked link per platform, so Ghost will show where newsletter readers choose to listen. Compare it with the 1% average click rate.</li>
+    <li><b>Work out the ad views.</b> Studio credits about 100K views from January to April to ads. Known Drowned in Sound spend is &pound;286 on one Demand Gen campaign plus about &pound;545 on Promote ads, Google Ads shows nothing from January to March, and the Promote ads explain only about 29K of those views. Check the Studio Promotions tab by date, March first.</li>
+    <li><b>Check the Partner Programme in Studio's Earn tab</b> every Monday until review starts (applied 28 Nov, waiting on AdSense).</li>
+    <li><b>Fill the remaining gaps.</b> Sean's own Instagram and TikTok by month (from the mobile dashboard), UK Analytics users for August and September, Instagram posts for November and December 2025, and Ahrefs' reported +1.3K referring domains against its backlink chart.</li>
+  </ol>
 </div></section>
 <footer class="band black wrap"><div class="inner main">Drowned in Sound. Internal, not for publishing. Numbers read 1 December 2026.</div></footer>
 </main>
@@ -368,7 +379,7 @@ var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce
 var tip=document.getElementById("tip");
 function showTip(html,x,y){tip.innerHTML=html;tip.style.display="block";var w=tip.offsetWidth,h=tip.offsetHeight;var nx=Math.min(window.innerWidth-w-8,Math.max(8,x+14)),ny=y-h-12;if(ny<8)ny=y+16;tip.style.left=nx+"px";tip.style.top=ny+"px"}
 function hideTip(){tip.style.display="none"}
-function fmt(n){return n>=10000?(n/1000).toFixed(n>=100000?0:1)+"K":n.toLocaleString("en-GB")}
+function fmt(n){if(n>=1000000)return (n/1e6).toFixed(2)+"M";return n>=10000?(n/1000).toFixed(n>=100000?0:1)+"K":n.toLocaleString("en-GB")}
 function svgEl(n,a){var e=document.createElementNS("http://www.w3.org/2000/svg",n);for(var k in a)e.setAttribute(k,a[k]);return e}
 function bind(el,html){
   el.addEventListener("pointermove",function(e){showTip(html,e.clientX,e.clientY)});
@@ -423,7 +434,7 @@ var ytRemove=false,ytPub=true;
 function drawYT(){
  var host=document.getElementById("ytChart");host.innerHTML="";
  var W=Math.max(300,host.clientWidth),narrow=W<560;
- var padL=46,padR=8,top=34,H1=narrow?200:260,gap=34,H2=ytPub?86:0,Hs=top+H1+(ytPub?gap+H2:0)+30;
+ var padL=46,padR=8,top=34,H1=narrow?200:260,gap=40,H2=ytPub?150:0,Hs=top+H1+(ytPub?gap+H2:0)+30;
  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+Hs,role:"img","aria-label":"YouTube views per month, November 2025 to November 2026"});
  var n=D.yt.v.length,cw=(W-padL-padR)/n,bw=Math.min(54,cw*.72);
  var ymax=120000;function y(v){return top+H1-v/ymax*H1}
@@ -440,16 +451,16 @@ function drawYT(){
   var lab=svgEl("text",{x:x+bw/2,y:y(v)-6,"text-anchor":"middle"});lab.textContent=last&&ytRemove?"at most "+fmt(vv):fmt(v);if(last)lab.setAttribute("style","fill:"+PINK);
   if(!narrow||last||i===1||i===4||i===10)svg.appendChild(lab);
   svg.appendChild(g);
-  var mx=svgEl("text",{x:x+bw/2,y:Hs-8,"text-anchor":"middle"});mx.textContent=narrow?D.yt.m[i].charAt(0):D.yt.m[i];svg.appendChild(mx);
-  if(ytPub){var base0=top+H1+gap+H2,sc=H2/34,hl=D.yt.lf[i]*sc,hs=D.yt.sh[i]*sc;
-   g.appendChild(svgEl("rect",{x:x,y:base0-hl,width:bw,height:hl,fill:PAPER}));
-   g.appendChild(svgEl("rect",{x:x,y:base0-hl-hs,width:bw,height:hs,fill:last?PINK:"none",stroke:PAPER,"stroke-width":1.5}));}
+  var mx=svgEl("text",{x:x+bw/2,y:ytPub?top+H1+18:Hs-8,"text-anchor":"middle"});mx.textContent=narrow?D.yt.m[i].charAt(0):D.yt.m[i];svg.appendChild(mx);
+  if(ytPub){[[D.yt.lf,8,0],[D.yt.sh,24,1]].forEach(function(r){var rowTop=top+H1+gap+r[2]*76+22,bh=40,hh=r[0][i]/r[1]*bh;
+    g.appendChild(svgEl("rect",{x:x,y:rowTop+bh-hh,width:bw,height:Math.max(hh,r[0][i]?1:0),fill:last?PINK:PAPER}));
+    var nl=svgEl("text",{x:x+bw/2,y:rowTop+bh-hh-5,"text-anchor":"middle"});nl.textContent=r[0][i];if(last)nl.setAttribute("style","fill:"+PINK);svg.appendChild(nl);});}
   var tt='<b>'+D.yt.m[i]+(i<2?" 2025":" 2026")+'</b>'+v.toLocaleString("en-GB")+' views'+(D.yt.paid[i]?' ('+D.yt.paid[i].toLocaleString("en-GB")+' paid-attributed)':'')+'<br>'+D.yt.lf[i]+' long-form, '+D.yt.sh[i]+' Shorts'+(D.yt.names[i]?'<br>'+D.yt.names[i]:'');
   bind(g,tt);
  });
- if(ytPub){var t2=svgEl("text",{x:padL,y:top+H1+gap-10});t2.textContent="Videos published a month (Shorts hollow)";svg.appendChild(t2)}
+ if(ytPub){["Long-form videos published each month","Shorts published each month"].forEach(function(tl,k){var t2=svgEl("text",{x:padL,y:top+H1+gap+k*76+8});t2.textContent=tl;svg.appendChild(t2)})}
  host.appendChild(svg);
- document.getElementById("ytLegend").innerHTML='<span><i style="background:'+PAPER+'"></i>Organic views</span><span><i style="border:2px dashed '+PAPER+'"></i>Paid-attributed views</span><span><i style="background:'+PINK+'"></i>November</span>'+(ytPub?'<span><i style="background:'+PAPER+'"></i>Long-form</span><span><i style="border:2px solid '+PAPER+'"></i>Shorts</span>':'');
+ document.getElementById("ytLegend").innerHTML='<span><i style="background:'+PAPER+'"></i>Organic views</span><span><i style="border:2px dashed '+PAPER+'"></i>Paid-attributed views</span><span><i style="background:'+PINK+'"></i>November</span>'+(ytPub?'':'');
  document.getElementById("ytNote").textContent=ytRemove?"Take out the Acaster and Rou Reynolds views (at least 38K and 29K) and November is at most about 48K, level with October's 48.7K. The surge is those two conversations.":"November is 41% above the previous best organic month (December 2025, 82K) and 3.4 times an average organic 2026 month (34K).";
 }
 document.getElementById("swRemove").onchange=function(e){ytRemove=e.target.checked;drawYT()};
@@ -511,7 +522,7 @@ function drawGA(){
  var mx=Math.max.apply(null,d.rows.map(function(r){return r[1]})),sw=W-padL-padR-70;
  d.rows.forEach(function(r,i){var y=8+i*rowH,wt=r[1]/mx*sw,ws=r[2]/mx*sw;
   var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":r[0]+" 2026: "+r[1].toLocaleString("en-GB")+" "+d.t.toLowerCase()+", "+r[2].toLocaleString("en-GB")+" from Singapore"});
-  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(1,wt),height:30,fill:PAPER}));
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(1,wt),height:30,fill:host.closest(".band").classList.contains("lilac")?INK:PAPER}));
   g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,ws),height:30,fill:PINK}));
   svg.appendChild(g);
   var m=svgEl("text",{x:padL-8,y:y+20,"text-anchor":"end"});m.textContent=r[0];svg.appendChild(m);
@@ -563,7 +574,7 @@ function drawUK(){
  var svg=svgEl("svg",{viewBox:"0 0 "+W+" "+H,role:"img","aria-label":"UK users by month"});
  UKV.forEach(function(x,i){var y=4+i*rowH,w=x/mx*sw,last=i===UKV.length-1;
   var g=svgEl("g",{class:"bar",tabindex:"0",role:"img","aria-label":UKM[i]+": "+x.toLocaleString("en-GB")+" UK users"});
-  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,w),height:22,fill:last?PINK:PAPER}));svg.appendChild(g);
+  g.appendChild(svgEl("rect",{x:padL,y:y,width:Math.max(2,w),height:22,fill:last?PINK:INK}));svg.appendChild(g);
   var m=svgEl("text",{x:padL-8,y:y+16,"text-anchor":"end"});m.textContent=UKM[i];svg.appendChild(m);
   var v=svgEl("text",{x:padL+w+8,y:y+16});v.textContent=x.toLocaleString("en-GB");svg.appendChild(v);
   bind(g,'<b>'+UKM[i]+'</b>'+x.toLocaleString("en-GB")+' UK users');
