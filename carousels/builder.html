@@ -52,6 +52,7 @@ figcaption span{display:block;opacity:.75;font-size:11.5px}
 <label id="sclab">Text</label><textarea id="sc"></textarea>
 <label>Page colour for this slide</label><select id="spage"></select>
 <label>Logo colour for this slide</label><select id="slc"></select>
+<label>News layout (news slides)</label><select id="snl"></select>
 <label>Picture treatment for this slide</label><select id="sduo"></select>
 <label>Picture for this slide (click one below)</label><div class="lib" id="lib"></div>
 <div class="row2"><input type="file" id="up" accept="image/*" style="width:auto"><button class="btn" id="allpic">Use this picture on every slide</button></div>
@@ -91,7 +92,7 @@ const COVERS=[['type','Type only'],['polaroid','Polaroid'],['full','Full photo']
 const ALIGN=[['left','Left'],['center','Centred'],['justify','Justified']];
 const PAGES=[['pink','Pink'],['black','Black'],['paper','Paper'],['mix','Mix']];
 const BRANDS=[['dis','Drowned in Sound'],['sn','SHOWNOTES']];
-const TYPES=[['cover','Cover'],['hook','Big number or phrase'],['explain','Title and paragraph'],['list','Numbered list'],['quote','Photo quote'],['photo','Photo and caption'],['end','Closing question']];
+const TYPES=[['cover','Cover'],['hook','Big number or phrase'],['explain','Title and paragraph'],['list','Numbered list'],['quote','Photo quote'],['photo','Photo and caption'],['end','Closing question'],['news','News headline']];
 const SHOW=[['none','Not shown'],['cover','Cover only'],['coverend','Cover and last slide'],['end','Last slide only'],['all','Every slide']];
 const IMGS=Object.keys(IMGDATA);
 let uid=1;const mk=(type,o)=>Object.assign({id:uid++,type,t:'',c:'',page:'auto',img:''},o);
@@ -143,7 +144,7 @@ function zone(O,withMids){let a=60,b=1380;const mids=[];for(const r of O){if(r.r
   let iv=[[a,b]];if(withMids)for(const m of mids){const lo=m.y-24,hi=m.y+m.h+24;iv=iv.flatMap(([s,e])=>{if(hi<=s||lo>=e)return[[s,e]];const o=[];if(lo>s+96)o.push([s,lo]);if(hi<e-96)o.push([hi,e]);return o})}
   iv.sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]));return iv[0]||[a,b]}
 function build(i){const s=S.slides[i];CURDUO=s.duo||'';CURLC=s.lc||'';const n=S.slides.length,al=S.align,specl=[];
-  const photoSlide=s.type==='quote'||s.type==='photo'||(s.type==='cover'&&S.cover==='full');
+  const photoSlide=s.type==='quote'||s.type==='photo'||(s.type==='cover'&&S.cover==='full')||(s.type==='news'&&s.nl==='full');
   const P=photoSlide?pal('photo'):pal(s.page&&s.page!=='auto'?s.page:pageFor(i));CURBG=P.bg;const O=objects(i,n);const pic=s.img||S.img;
   const T=(t,cap,W,x,a)=>{const b=title(t,P,W||960,x==null?60:x,cap,a||al);if(b.spec)specl.push(b.spec);return b};
   const B=(t,W,x,a,sz)=>{const b=bodyb(t,P,W||960,x==null?60:x,a||(al==='left'?'left':al),sz);if(b.spec)specl.push(b.spec);return b};
@@ -160,6 +161,11 @@ function build(i){const s=S.slides[i];CURDUO=s.duo||'';CURLC=s.lc||'';const n=S.
   else if(s.type==='list'){const t_=T(s.t,200,960,60,al==='justify'?'left':al);const l_=listb(s.c,P,960,60);if(l_.spec)specl.push(l_.spec);inner=stack([t_,l_],ma,mb)}
   else if(s.type==='quote')inner=img(pic,0,0,1080,1440)+(CURDUO?'':scrim)+stack([T(s.t,150)],ma,mb);
   else if(s.type==='photo')inner=img(pic,0,0,1080,1440)+(CURDUO?'':scrim)+stack([T(s.t,200),B(s.c,960,60,ctr)],ma,mb);
+  else if(s.type==='news'){const nl=s.nl||'pol',kc=P.bg===BLK?PINK:BLK;
+    if(nl==='full')inner=img(pic,0,0,1080,1440)+(CURDUO?'':scrim)+stack([T(s.t,128),B(s.c,960,60,ctr)],ma+Math.round((mb-ma)*.5),mb);
+    else if(nl==='tag'){const t_=T(s.t,110,960,60,'center'),b_=B(s.c,960,60,'center');const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(400,Math.min(860,zb-za-48-tot-24));inner=img(pic,0,0,1080,ph)+`<div style="position:absolute;left:60px;top:${ph-40}px;height:80px;padding:0 24px;background:${PINK};color:${BLK};font:40px/80px F_ag;letter-spacing:.06em;z-index:3">NEWS</div>`+stack([t_,b_],ph+40,zb)}
+    else if(nl==='frame'){const t_=T(s.t,110,888,96,'center'),b_=B(s.c,888,96,'center');const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(300,Math.min(760,1392-96-48-tot-48-96));inner=`<div style="position:absolute;inset:24px;border:6px solid ${kc};z-index:3;pointer-events:none"></div>`+img(pic,60,60,960,ph)+stack([t_,b_],60+ph,1380)}
+    else{const t_=T(s.t,108),b_=B(s.c);const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(300,Math.min(760,zb-za-48-tot-24));inner=img(pic,60,za,960,ph)+stack([t_,b_],za+ph,zb)}}
   else if(s.type==='end')inner=stack([T(s.t,240),B(s.c,960,60,ctr)],ma,mb);
   inner+=objHtml(O,P,photoSlide);
   const bgc=photoSlide?BLK:P.bg;if(S.frame==='all'||(S.frame==='cover'&&(i===0||i===n-1)))inner+=`<div style="position:absolute;inset:0;border:19px solid ${bgc===PINK?BLK:PINK};z-index:8;pointer-events:none"></div>`;
@@ -184,14 +190,15 @@ function render(){
   document.getElementById('selname').textContent='Editing slide '+(S.sel+1)+' of '+S.slides.length;const stp=document.getElementById('strip');stp.innerHTML='';S.slides.forEach((_,k)=>{const b=document.createElement('button');b.textContent=k+1;b.title='Edit slide '+(k+1);if(k===S.sel)b.className='on';b.onclick=()=>go(k);stp.appendChild(b)});document.getElementById('prev').disabled=S.sel<1;document.getElementById('next').disabled=S.sel>=S.slides.length-1;
   document.getElementById('count').textContent=S.slides.length+' of '+MAXS+' slides used.'+(S.slides.length>=MAXS?' That is the limit.':'');
   document.getElementById('add').disabled=S.slides.length>=MAXS;
-  try{location.hash=btoa(unescape(encodeURIComponent(JSON.stringify({brand:S.brand,cover:S.cover,face:S.face,align:S.align,pages:S.pages,frame:S.frame,pborder:S.pborder,obj:S.obj,sel:S.sel,slides:S.slides.map(s=>({duo:s.duo||'',lc:s.lc||'',type:s.type,t:s.t,c:s.c,page:s.page,img:(s.img||'').startsWith('data:')?'':s.img}))}))))}catch(e){}}
-function syncEditor(){const s=S.slides[S.sel];document.getElementById('stype').value=s.type;document.getElementById('st').value=s.t;document.getElementById('sc').value=s.c;document.getElementById('spage').value=s.page;document.getElementById('sduo').value=s.duo||'';document.getElementById('slc').value=s.lc||'';document.getElementById('frsel').value=S.frame||'off';document.getElementById('pbsel').value=S.pborder||'off';document.getElementById('sclab').textContent=s.type==='list'?'List items (one per line, up to 6)':'Text'}
+  try{location.hash=btoa(unescape(encodeURIComponent(JSON.stringify({brand:S.brand,cover:S.cover,face:S.face,align:S.align,pages:S.pages,frame:S.frame,pborder:S.pborder,obj:S.obj,sel:S.sel,slides:S.slides.map(s=>({nl:s.nl||'pol',duo:s.duo||'',lc:s.lc||'',type:s.type,t:s.t,c:s.c,page:s.page,img:(s.img||'').startsWith('data:')?'':s.img}))}))))}catch(e){}}
+function syncEditor(){const s=S.slides[S.sel];document.getElementById('stype').value=s.type;document.getElementById('st').value=s.t;document.getElementById('sc').value=s.c;document.getElementById('spage').value=s.page;document.getElementById('sduo').value=s.duo||'';document.getElementById('snl').value=s.nl||'pol';document.getElementById('slc').value=s.lc||'';document.getElementById('frsel').value=S.frame||'off';document.getElementById('pbsel').value=S.pborder||'off';document.getElementById('sclab').textContent=s.type==='list'?'List items (one per line, up to 6)':'Text'}
 function seg(id,arr){const g=document.getElementById(id);arr.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{S[id]=v;if(id==='align'&&S.obj&&S.obj.logo&&!S.obj.logo.mv){S.obj.logo.c=v==='center'?1:0;if(typeof drawObjs==='function')drawObjs()}render()};g.appendChild(b)})}
 seg('brand',BRANDS);seg('cover',COVERS);seg('align',ALIGN);seg('pages',PAGES);
 const sel=(id,arr,cb)=>{const e=document.getElementById(id);arr.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;e.appendChild(o)});e.onchange=()=>cb(e.value)};
 const fs=document.getElementById('face');Object.entries(FACES).forEach(([k,f])=>{const o=document.createElement('option');o.value=k;o.textContent=f.n;fs.appendChild(o)});fs.onchange=()=>{S.face=fs.value;render()};
 sel('addtype',TYPES,()=>{});sel('stype',TYPES,v=>{S.slides[S.sel].type=v;render();syncEditor()});
 sel('slc',[['','Automatic'],['pink','Pink'],['black','Black'],['offwhite','Off-white']],v=>{S.slides[S.sel].lc=v;render()});
+sel('snl',[['pol','Polaroid'],['tag','Tag on the picture'],['frame','Thin frame'],['full','Full bleed']],v=>{S.slides[S.sel].nl=v;render()});
 sel('sduo',[['','Colour'],['pink','Pink duotone']],v=>{S.slides[S.sel].duo=v;render()});
 sel('pbsel',[['off','No keyline'],['thin','Thin keyline (magazine style)']],v=>{S.pborder=v;render()});
 sel('frsel',[['off','No frame'],['cover','Cover and last slide'],['all','Every slide']],v=>{S.frame=v;render()});
