@@ -28,7 +28,7 @@ figure.sel{border-color:#E95470}
 figcaption{font:12.5px/1.4 AT;margin-top:6px}figcaption b{font:400 18px F_ag;text-transform:uppercase;letter-spacing:.04em;display:block}
 figcaption span{display:block;opacity:.75;font-size:11.5px}
 .mini{display:flex;gap:3px;margin-top:6px;flex-wrap:wrap}.mini button{font:700 12px/1 AT;border:1.5px solid #010204;background:none;padding:5px 7px;cursor:pointer}
-.pk{margin-top:6px}.pk textarea{height:48px;font-size:12.5px}
+.altl{display:block;font:400 15px F_ag;text-transform:uppercase;letter-spacing:.04em;margin:8px 0 3px}.pk{margin-top:6px}.pk textarea{height:48px;font-size:12.5px}
 .card{margin-top:26px;max-width:900px;border:2px solid #010204;padding:14px 16px;background:#fff8}
 .card pre{font:13px/1.5 AT;white-space:pre-wrap}
 .saved div{display:flex;gap:6px;align-items:center;margin:4px 0;font-size:13px}
@@ -97,7 +97,7 @@ const SAMPLES={
  cd:()=>[mk('cover',{t:'Why are CDs\nselling again?',c:'Emma Wilkes on the CD resurgence'}),mk('hook',{t:'+16%',c:'US CD sales in the first half of 2026, growing faster than vinyl. Luminate midyear report.'}),mk('explain',{t:'It is\ncheaper',c:'A CD is far cheaper to buy than vinyl. It is also a cheaper piece of merch than a T-shirt or a hoodie.'}),mk('explain',{t:'K-pop taught\nus to collect',c:'Albums come in several versions, with photocards, posters and books, so fans buy more than one copy.'}),mk('quote',{t:'Do you remember\nthe pink CD book\nDad had?'}),mk('explain',{t:'The catch',c:'Half of Gen Z and millennial consumers do not own a CD player. Streaming is still growing too.'}),mk('end',{t:'What is in\nyour stack?',c:'Emma Wilkes, on drownedinsound.org'})],
  bc:()=>[mk('cover',{t:'Own the\nalbum you\nplayed?',c:'Bandcamp Friday ends at 07:59 UK time.'}),mk('hook',{t:'3,600\nto 6,200',c:'Spotify streams to match one album download, for an artist who puts their own music out. Our estimate.'}),mk('explain',{t:'Play an album\n20 times',c:'200 streams pay a self-releasing artist about 40p to 70p. Our estimate.'}),mk('quote',{t:'Keep streaming.\nBuy the one you\nplayed to death.'}),mk('end',{t:'Which album\ndid you wear\nout this year?',c:'Tell us below, then buy it on Bandcamp Friday.'})]};
 let S={brand:'dis',cover:'polaroid',face:'abd',align:'left',pages:'mix',img:IMGS[4]||IMGS[0],
- obj:{logo:{show:'coverend',c:1,r:4,size:1},credit:{show:'none',c:2,r:4,size:1,text:'@drownedinsound'},counter:{show:'none',c:2,r:0,size:1}},slides:SAMPLES.ep(),sel:0};
+ obj:{logo:{show:'coverend',c:0,r:4,size:1},credit:{show:'none',c:2,r:4,size:1,text:'@drownedinsound'},counter:{show:'none',c:2,r:0,size:1}},slides:SAMPLES.ep(),sel:0};
 const cv=document.createElement('canvas').getContext('2d');
 const nm=(a,k)=>(a.find(x=>x[0]===k)||[0,k])[1];
 function wid(txt,f,size){cv.font=size+'px '+f.css;const t=f.up?txt.toUpperCase():txt;return cv.measureText(t).width+f.tr*size*t.length+f.ws*size*(t.split(' ').length-1)}
@@ -128,12 +128,12 @@ function objects(i,n){const out=[];const dis=S.brand==='dis';
   for(const k of ['logo','credit','counter']){const o=S.obj[k];if(!visible(o.show,i,n))continue;let w,h,txt;
     if(k==='logo'){w=(dis?[72,96,140]:[200,260,340])[o.size];h=Math.round(dis?w*127/96:w*42/260)}
     else{const sz=[28,32,40][o.size];txt=k==='credit'?o.text:`${i+1}/${n}`;cv.font='700 '+sz+'px AT';w=Math.ceil(cv.measureText(txt).width)+4;h=sz+8}
-    const x=o.c===0?60:o.c===1?Math.round((1080-w)/2):1020-w;const y=o.r===0?60:o.r===4?1380-h:60+U*Math.round(o.r*(1320-h)/4/U);
+    const x=o.c===0?60:o.c===1?Math.round((1080-w)/2):1020-w;const y=o.r===0?(k==='counter'?Math.round((60-h)/2):60):o.r===4?1380-h:60+U*Math.round(o.r*(1320-h)/4/U);
     out.push({k,x,y,w,h,r:o.r,c:o.c,txt,sz:[28,32,40][o.size]})}
   return out}
 function objHtml(O,P,onPhoto){let s='';for(const r of O){if(r.k==='logo'){const dis=S.brand==='dis';const col=onPhoto?'offwhite':(P.bg===BLK?'pink':'black');const src=LOGODATA[(dis?'DiS-logo-':'SN-')+col+(dis?'-cropped':'')];s+=`<img src="${src}" style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;z-index:9">`}
   else s+=`<div style="position:absolute;left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;font:700 ${r.sz}px/${r.h}px AT;color:${onPhoto?PAP:P.body};white-space:nowrap;text-align:${r.c===2?'right':r.c===1?'center':'left'};z-index:9">${esc(r.txt)}</div>`}return s}
-function zone(O,withMids){let a=60,b=1380;const mids=[];for(const r of O){if(r.r===0)a=Math.max(a,r.y+r.h+24);else if(r.r===4)b=Math.min(b,r.y-24);else mids.push(r)}
+function zone(O,withMids){let a=60,b=1380;const mids=[];for(const r of O){if(r.r===0&&r.k==='counter')continue;if(r.r===0)a=Math.max(a,r.y+r.h+24);else if(r.r===4)b=Math.min(b,r.y-24);else mids.push(r)}
   let iv=[[a,b]];if(withMids)for(const m of mids){const lo=m.y-24,hi=m.y+m.h+24;iv=iv.flatMap(([s,e])=>{if(hi<=s||lo>=e)return[[s,e]];const o=[];if(lo>s+96)o.push([s,lo]);if(hi<e-96)o.push([hi,e]);return o})}
   iv.sort((x,y)=>(y[1]-y[0])-(x[1]-x[0]));return iv[0]||[a,b]}
 function build(i){const s=S.slides[i],n=S.slides.length,al=S.align,specl=[];
@@ -163,7 +163,7 @@ function recipeText(){const f=FACES[S.face];const o=S.obj;const posn=x=>`${['lef
 function go(k){if(k<0||k>=S.slides.length)return;S.sel=k;render();syncEditor();const f=document.querySelector('figure.sel');if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function render(){
   const root=document.getElementById('slides');
-  root.innerHTML=S.slides.map((s,i)=>{const b=build(i);return`<figure data-i="${i}" class="${i===S.sel?'sel':''}"><div class="frame" data-sel="${i}"><div class="c" style="background:${b.bg}">${b.inner}</div></div><figcaption><b>${b.name}</b>${b.spec.map(x=>`<span>${x}</span>`).join('')}</figcaption><div class="mini"><button data-mv="${i}:-1" title="Move earlier">&larr;</button><button data-mv="${i}:1" title="Move later">&rarr;</button><button data-dup="${i}">Copy</button><button data-del="${i}">Delete</button><button data-png="${i}">PNG</button></div><div class="pk"><textarea data-alt="${s.id}" placeholder="Alt text">${esc(ALT[s.id]!=null?ALT[s.id]:autoAlt(i))}</textarea></div></figure>`}).join('');
+  root.innerHTML=S.slides.map((s,i)=>{const b=build(i);return`<figure data-i="${i}" class="${i===S.sel?'sel':''}"><div class="frame" data-sel="${i}"><div class="c" style="background:${b.bg}">${b.inner}</div></div><figcaption><b>${b.name}</b>${b.spec.map(x=>`<span>${x}</span>`).join('')}</figcaption><div class="mini"><button data-mv="${i}:-1" title="Move earlier">&larr;</button><button data-mv="${i}:1" title="Move later">&rarr;</button><button data-dup="${i}">Copy</button><button data-del="${i}">Delete</button><button data-png="${i}">PNG</button></div><div class="pk"><label class="altl">Alt text for screen readers (edit if needed)</label><textarea data-alt="${s.id}" placeholder="Describe this slide for someone who cannot see it">${esc(ALT[s.id]!=null?ALT[s.id]:autoAlt(i))}</textarea></div></figure>`}).join('');
   root.querySelectorAll('[data-sel]').forEach(f=>f.onclick=()=>{S.sel=+f.dataset.sel;render();syncEditor()});
   root.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const[i,d]=b.dataset.mv.split(':').map(Number);const j=i+d;if(j<0||j>=S.slides.length)return;[S.slides[i],S.slides[j]]=[S.slides[j],S.slides[i]];S.sel=j;render();syncEditor()});
   root.querySelectorAll('[data-dup]').forEach(b=>b.onclick=()=>{const i=+b.dataset.dup;if(S.slides.length>=MAXS)return;S.slides.splice(i+1,0,Object.assign({},S.slides[i],{id:uid++}));S.sel=i+1;render();syncEditor()});
@@ -179,7 +179,7 @@ function render(){
   document.getElementById('add').disabled=S.slides.length>=MAXS;
   try{location.hash=btoa(unescape(encodeURIComponent(JSON.stringify({brand:S.brand,cover:S.cover,face:S.face,align:S.align,pages:S.pages,obj:S.obj,sel:S.sel,slides:S.slides.map(s=>({type:s.type,t:s.t,c:s.c,page:s.page,img:(s.img||'').startsWith('data:')?'':s.img}))}))))}catch(e){}}
 function syncEditor(){const s=S.slides[S.sel];document.getElementById('stype').value=s.type;document.getElementById('st').value=s.t;document.getElementById('sc').value=s.c;document.getElementById('spage').value=s.page;document.getElementById('sclab').textContent=s.type==='list'?'List items (one per line, up to 6)':'Text'}
-function seg(id,arr){const g=document.getElementById(id);arr.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{S[id]=v;render()};g.appendChild(b)})}
+function seg(id,arr){const g=document.getElementById(id);arr.forEach(([v,l])=>{const b=document.createElement('button');b.textContent=l;b.dataset.v=v;b.onclick=()=>{S[id]=v;if(id==='align'&&S.obj&&S.obj.logo&&!S.obj.logo.mv){S.obj.logo.c=v==='center'?1:0;if(typeof drawObjs==='function')drawObjs()}render()};g.appendChild(b)})}
 seg('brand',BRANDS);seg('cover',COVERS);seg('align',ALIGN);seg('pages',PAGES);
 const sel=(id,arr,cb)=>{const e=document.getElementById(id);arr.forEach(([v,l])=>{const o=document.createElement('option');o.value=v;o.textContent=l;e.appendChild(o)});e.onchange=()=>cb(e.value)};
 const fs=document.getElementById('face');Object.entries(FACES).forEach(([k,f])=>{const o=document.createElement('option');o.value=k;o.textContent=f.n;fs.appendChild(o)});fs.onchange=()=>{S.face=fs.value;render()};
@@ -196,7 +196,7 @@ function drawObjs(){const d=document.getElementById('objs');d.innerHTML='';[['lo
   w.innerHTML=`<b>${l}</b><div class="objrow"><div><label>Show on</label><select data-k="${k}" data-f="show">${SHOW.map(x=>`<option value="${x[0]}"${o.show===x[0]?' selected':''}>${x[1]}</option>`).join('')}</select><label>Size</label><select data-k="${k}" data-f="size">${['Small','Medium','Large'].map((x,i)=>`<option value="${i}"${o.size===i?' selected':''}>${x}</option>`).join('')}</select></div><div><label>Spot</label><div class="pos">${[0,1,2,3,4].map(r=>[0,1,2].map(c=>`<button data-k="${k}" data-r="${r}" data-c="${c}" class="${o.r===r&&o.c===c?'on':''}" title="${['left','centre','right'][c]}, row ${r+1}"></button>`).join('')).join('')}</div></div></div>${k==='credit'?`<label>Text</label><input type="text" data-k="credit" data-f="text" value="${esc(o.text)}">`:''}`;d.appendChild(w)});
   d.querySelectorAll('select').forEach(e=>e.onchange=()=>{const o=S.obj[e.dataset.k];o[e.dataset.f]=e.dataset.f==='size'?+e.value:e.value;drawObjs();render()});
   d.querySelectorAll('input[type=text]').forEach(e=>e.oninput=()=>{S.obj.credit.text=e.value;render()});
-  d.querySelectorAll('.pos button').forEach(b=>b.onclick=()=>{const o=S.obj[b.dataset.k];o.r=+b.dataset.r;o.c=+b.dataset.c;drawObjs();render()})}
+  d.querySelectorAll('.pos button').forEach(b=>b.onclick=()=>{const o=S.obj[b.dataset.k];o.r=+b.dataset.r;o.c=+b.dataset.c;o.mv=1;drawObjs();render()})}
 const setSample=k=>{S.slides=SAMPLES[k]();S.sel=0;Object.keys(ALT).forEach(x=>delete ALT[x]);render();syncEditor()};
 document.getElementById('s1').onclick=()=>setSample('cd');document.getElementById('s2').onclick=()=>setSample('bc');document.getElementById('s3').onclick=()=>setSample('ep');
 let SV=[];try{SV=JSON.parse(localStorage.getItem('recipes_v2')||'[]')}catch(e){}
