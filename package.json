@@ -1,0 +1,6 @@
+{
+  "name": "seaninsound.com",
+  "private": true,
+  "description": "Static site. The only dependency is for the carousel Like tally function.",
+  "dependencies": { "@netlify/blobs": "^8.1.2" }
+}
