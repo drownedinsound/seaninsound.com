@@ -52,6 +52,13 @@ pre{background:#1c1c1a;border:1px solid var(--pink);padding:18px;overflow:auto;f
 .shapes figure{margin:0;border:1px solid #444;padding:14px}
 .shapes svg{width:100%;height:110px;display:block}
 .shapes figcaption{font-size:15px;margin-top:8px}
+.spec{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:16px}
+.spec .sp{background:var(--black);border:1px solid #444;padding:22px}
+.spec .sp.pk{background:var(--pink)}
+.spec .ag{font-family:'Alt Gothic','Abril Fatface',sans-serif;font-weight:400;color:var(--pink);line-height:1.05}
+.spec .sp.pk .ag{color:var(--ink)}
+.spec .tx{font-size:16px;margin:10px 0 0}
+.spec .sp.pk .tx{color:var(--ink)}
 .do,.dont{padding:16px 20px;border-left:6px solid var(--pink);margin-top:14px}
 .dont{border-left-color:var(--paper)}
 .do b,.dont b{color:var(--pink);font-size:20px}
@@ -71,21 +78,19 @@ footer{margin-top:72px;border-top:1px dotted var(--pink);padding-top:18px;font-s
 <main>
 <img src="logos/DiS/DiS-logo-pink.png" alt="Drowned in Sound" style="width:300px;max-width:70%;display:block;margin:0 0 0 -22px">
 <h1>Brand kit</h1>
-<p class="lede">Drowned in Sound and SHOWNOTES: how both brands look, sound and behave, written for the web designer. Updated 2 November 2026. A first full draft, so anything unconfirmed says so.</p>
+<p class="lede">Drowned in Sound and SHOWNOTES: how both brands look, sound and behave, written for the web designer. Updated 4 December 2026.</p>
 <div class="dl">
-<a class="btn" href="DiS-and-SHOWNOTES-brand-kit.pdf">Download the PDF (14 pages)</a>
-<a class="btn alt" href="DiS-and-SHOWNOTES-brand-kit.zip">Download everything (zip)</a>
 <a class="btn alt" href="colour/tokens.css" download>tokens.css</a>
 <a class="btn alt" href="colour/brand.json" download>brand.json</a>
 </div>
 <nav aria-label="Sections"><ul>
-<li><a href="#who">Who we are</a></li><li><a href="#voice">Voice</a></li><li><a href="#logos">Logos</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#grid">Grid and shapes</a></li><li><a href="#cards">Social cards</a></li><li><a href="#video">Video</a></li><li><a href="#web">Web notes</a></li><li><a href="#dos">Do and don't</a></li>
+<li><a href="#who">Who we are</a></li><li><a href="#voice">Voice</a></li><li><a href="#logos">Logos</a></li><li><a href="#colour">Colour</a></li><li><a href="#type">Type</a></li><li><a href="#grid">Grid and shapes</a></li><li><a href="#layout">Layout and scale</a></li><li><a href="#cards">Social cards</a></li><li><a href="#video">Video</a></li><li><a href="#web">Web notes</a></li><li><a href="#dos">Do and don't</a></li>
 </ul></nav>
 
 <section id="who"><h2>Who we are</h2>
 <div class="two">
 <div><h3>Drowned in Sound</h3>
-<p>Started in 1998 as a website recommending music. Now a non-profit publication: a weekly newsletter, a podcast network and a community forum. It supports independent artists and brands, especially in the UK and Ireland.</p>
+<p>Started in October 2000 as a website recommending music. Now a non-profit publication: a weekly newsletter, a podcast network and a community forum. It supports independent artists and brands, especially in the UK and Ireland.</p>
 <p>It follows threads from music to systemic questions: fairness in the industry (pay, gender representation, access), platform power, and how music fans can use their collective power. It is a publication, not an activist organisation.</p>
 <p>Shows: The DiS Podcast, Sounds Like Change, How Music Can Save The World. Related: The Sounding, Association of Music Editors, Neptune Prize.</p></div>
 <div><h3>SHOWNOTES</h3>
@@ -114,7 +119,7 @@ footer{margin-top:72px;border-top:1px dotted var(--pink);padding-top:18px;font-s
 <figure><div class="box" style="background:#E95470"><img src="logos/DiS/DiS-logo-offwhite.png" alt="DiS logo, off-white" width="200"></div><figcaption><b>Off-white on pink or photographs</b><a href="logos/DiS/DiS-logo-offwhite.png" download>Download PNG</a></figcaption></figure>
 <figure><div class="box" style="background:#F1E8F3"><img src="logos/DiS/DiS-logo-black.png" alt="DiS logo, black" width="200"></div><figcaption><b>Black on light backgrounds</b><a href="logos/DiS/DiS-logo-black.png" download>Download PNG</a></figcaption></figure>
 </div>
-<p style="margin-top:14px">More in the zip: the logo on black, The DiS Podcast logo, a YouTube banner and The Sounding.</p>
+<p style="margin-top:14px">Other versions (the logo on black, The DiS Podcast logo, a YouTube banner and The Sounding) are available from Sean.</p>
 <h3>SHOWNOTES</h3>
 <p>A wide wordmark (6.2 to 1), so give it width: 240 to 300 px on a 1080 px asset. Keep clear space of at least the height of the "O" circle on every side. The original files are square with empty space around the wordmark; the "cropped" versions have it trimmed.</p>
 <div class="logos">
@@ -138,17 +143,18 @@ footer{margin-top:72px;border-top:1px dotted var(--pink);padding-top:18px;font-s
 <div class="note"><b>Older DiS rules, being retired:</b> the Instagram carousels used #0A0A0A, #FF2E95, Francois One headlines and 1080 x 1350. The new look replaces them. Use the new look for anything new.</div></section>
 
 <section id="type"><h2>Type</h2>
-<p>No font files are in the download, on purpose: the fonts are licensed. See <a href="type/FONTS.md">FONTS.md</a> for sources and licences. This page is set in Playfair Display, the free stand-in for Abril Text.</p>
+<p>Two families on a card, plus the logo: <b>Alternate Gothic No2</b> for every title, number, label and cue, and <b>Abril Text</b> for every sentence. All kit fonts are licensed for social, web, video and print. See <a href="type/FONTS.md">FONTS.md</a> for where the files live.</p>
 <table class="tbl"><tr><th>Role</th><th>Font</th><th>Use</th></tr>
 <tr><td>SHOWNOTES titles</td><td>Druk XX Cond Super</td><td>Card titles, map headings. Self-hosted on the live map site (web licence confirmed by the original designer).</td></tr>
 <tr><td>Body, subtitles and credits (SHOWNOTES and DiS, from 2 Nov 2026)</td><td>Abril Text (Regular, Italic, SemiBold Italic, Bold)</td><td>Everything not a title or label. Bold for video subtitles. Pink italic for credits and asides. Adobe Fonts web project "SHOWNOTES map".</td></tr>
-<tr><td>SHOWNOTES labels</td><td>Flash SB / LTC Flash</td><td>Section labels and numbers.</td></tr>
-<tr><td>Web stand-ins</td><td>Abril Fatface, Playfair Display</td><td>Google Fonts, until real files are cleared.</td></tr>
-<tr><td>DiS video headlines (new)</td><td>Alternate Gothic No2, capitals</td><td>Podcast video titles. Licence for web and video use to be confirmed.</td></tr>
+<tr><td>SHOWNOTES magazine labels</td><td>Flash SB / LTC Flash</td><td>FEATURE and OPINION tags in the magazine. Not used in carousels: a third family reads as a third voice.</td></tr>
+<tr><td>Magazine headline faces</td><td>BT Super Seventy, Becker Gothics, Megascope, Buxom, Emfatick and others</td><td>One face per magazine feature. Print only.</td></tr>
+<tr><td>DiS carousel and video titles</td><td>Alternate Gothic No2</td><td>Carousel headlines, numbers and labels. Capitals for podcast video titles.</td></tr>
+<tr><td>Website and mock-up options</td><td>League Gothic, Alternate Gothic No2, Playfair Display</td><td>League Gothic for headlines on drownedinsound.org, Alternate Gothic No2 for carousel and video titles, Playfair Display kept as an option for reading text beside Abril Text.</td></tr>
 <tr><td>DiS (old, retiring)</td><td>Francois One (capitals), Cardo</td><td>Old carousels only.</td></tr></table>
-<p style="margin-top:16px">Fallback for Druk on the web: League Gothic Condensed. Body text is never smaller than 16 px.</p>
-<div class="two" style="margin-top:14px"><div class="note" style="margin:0"><span style="font-family:'Abril Fatface';font-size:34px;color:var(--pink)">Bristol</span><br><i>17 venues, all free to pick up</i></div>
-<div class="note" style="margin:0"><b style="font-size:22px">Rou Reynolds on the year it fell apart</b><br><i style="color:var(--pink)">Playfair Display, the free stand-in for Abril Text, shown here</i></div></div></section>
+<p style="margin-top:16px">Fallback for Druk on the web: League Gothic Condensed. League Gothic and Alternate Gothic No2 are both kept as headline options. Body text is never smaller than 16 px.</p>
+<div class="two" style="margin-top:14px"><div class="note" style="margin:0"><span style="font-family:'Alt Gothic','Abril Fatface';font-size:44px;color:var(--pink)">Bristol</span><br><i>17 venues, all free to pick up</i></div>
+<div class="note" style="margin:0"><b style="font-size:22px">Rou Reynolds on the year it fell apart</b><br><i style="color:var(--pink)">Abril Text, shown here</i></div></div></section>
 
 <section id="grid"><h2>Grid, shapes and flat colour</h2>
 <p>Six columns. 60 px margins and 24 px gutters on a 1080 px asset (scale proportionally for web). Sizes move in multiples of 8. Everything aligns to column 1 at the left. One headline per layout.</p>
@@ -161,8 +167,58 @@ footer{margin-top:72px;border-top:1px dotted var(--pink);padding-top:18px;font-s
 <figure><svg viewBox="0 0 160 120" role="img" aria-label="circle run"><circle cx="30" cy="60" r="22" fill="#EE5D75"/><circle cx="62" cy="60" r="16" fill="#EE5D75"/><circle cx="88" cy="60" r="11" fill="#EE5D75"/><circle cx="108" cy="60" r="7" fill="#EE5D75"/><circle cx="122" cy="60" r="4" fill="#EE5D75"/></svg><figcaption><b>Circle run</b><br>A row of shrinking circles.</figcaption></figure>
 </div></section>
 
+<section id="layout"><h2>Layout, grid and type scale (carousels)</h2>
+<p class="lede">Agreed 4 Dec 2026 on the Bandcamp carousel. Full text: <a href="type/TYPE-SCALE-AND-HIERARCHY.md">TYPE-SCALE-AND-HIERARCHY.md</a>, sections 1 to 16.</p>
+<div class="spec">
+<div class="sp"><div class="ag" style="font-size:64px">Loved an album this year?</div><p class="tx">Alternate Gothic No2 headline over Abril Text body, on black.</p></div>
+<div class="sp pk"><div class="ag" style="font-size:64px">Keep streaming. Buy the one you played to death.</div><p class="tx">Full-bleed pink pages carry the ask, in ink.</p></div></div>
+<h3>The grid</h3>
+<p>1080 x 1440 card. 60 px margin. Six columns of 140 px with 24 px gutters, so spans are 140, 304, 468, 632, 796 and 960 px. Every size and gap is a multiple of 8. Text and shapes sit on column edges and bleed shapes run off the page. The logo is attribution: 96 px wide, top left. Content starts at y = 248 and ends at y = 1380.</p>
+<h3>The scale (ratio 1.5)</h3>
+<table class="tbl"><tr><th>Role</th><th>Font</th><th>Size</th><th>Leading</th><th>Tracking</th></tr>
+<tr><td>Hero number</td><td>Alternate Gothic No2</td><td>288 px</td><td>0.9</td><td>-0.02 em</td></tr>
+<tr><td>Headline and number</td><td>Alternate Gothic No2</td><td>144 px</td><td>152 px</td><td>0</td></tr>
+<tr><td>Subhead and row figures</td><td>Alternate Gothic No2</td><td>80 px</td><td>1.1</td><td>0</td></tr>
+<tr><td>Label and swipe cue (capitals)</td><td>Alternate Gothic No2</td><td>48 px</td><td>1.0</td><td>+0.06 em</td></tr>
+<tr><td>Body</td><td>Abril Text</td><td>40 px</td><td>1.45</td><td>0</td></tr>
+<tr><td>Note</td><td>Abril Text Italic</td><td>32 px</td><td>1.45</td><td>0</td></tr>
+<tr><td>Source</td><td>Abril Text Italic</td><td>24 px</td><td>1.4</td><td>0</td></tr></table>
+<p>A condensed face needs more size to carry the same weight: 144 px Alternate Gothic reads like 96 px Abril.</p>
+<h3>Hierarchy and spacing rules</h3>
+<ul>
+<li>One hero per card and at most four sizes. Squint test at 20 per cent before anything goes out.</li>
+<li>Two layouts only: statement slides anchor title and text to the bottom margin together; number slides put label and setup at the top and the hero at the bottom. Nothing floats.</li>
+<li>The gap under a headline is half its size: 72 px under 144 px. At least 40 px before a hero.</li>
+<li>Balanced line breaks, no orphan word, four lines at most.</li>
+<li>Pull Alternate Gothic left by 6 px (headline, number) or 12 px (hero) so it lines up with the logo and body.</li>
+<li>Capitals only on labels of four words or fewer. Sentence case everywhere else. No Title Case.</li>
+<li>Black pages show what is. Full-bleed pink pages carry the ask, with ink and paper text and the black logo.</li>
+<li>Cover: one symbol and a short line. A bare arrow bottom right on every slide, the word "Swipe" on the cover only.</li></ul>
+<h3>Copy rules for carousels</h3>
+<ul>
+<li>Story shape: lede, nut graf on slide 2, body in descending importance, kicker. Each slide adds one new thing and also works alone.</li>
+<li>Self-contained test: who, what (an album download, not a download), compared with what, which occasion (name Bandcamp Friday), how sure.</li>
+<li>Define terms where they first appear. Round modelled figures to two significant figures.</li>
+<li>Check the argument for false dichotomy, cherry-picking, apples to oranges and misleading precision.</li>
+<li>Write like the people: a question or scene first, contractions, one honest aside, end on a real question. Read it aloud and cut any line we would not say.</li>
+<li>Never put internal notes on anything public: no "to check", "TODO" or working notes. Evidence labels for readers (estimate, reported, source, date) are fine.</li></ul>
+<h3>What other carousels do</h3>
+<p>Read in full: expert.pitch, redonadida, yoursocialteam, marketingharry and cassie.schoonover. Read in part: capsule.world and mymind. These are practitioner accounts, so their claims are reported, not confirmed. Detail: <a href="type/TYPE-SCALE-AND-HIERARCHY.md">section 17</a>.</p>
+<ul>
+<li><b>Story shape:</b> hook, transition (what you gain, or why trust us), tease (one point a slide), climax, action.</li>
+<li><b>Cover:</b> a curiosity gap with stakes, and a promise the next slides pay off.</li>
+<li><b>Ending:</b> restate the idea in one line, one ask, and tie sharing to a person: "send this to a friend who...".</li>
+<li><b>Orientation:</b> numbered points or a counter, handle top left, swipe cue bottom right.</li>
+<li><b>One canvas:</b> keep a background, a line or a dot running across the swipe edge, with the subject fixed low and the words high.</li>
+<li><b>Contrast:</b> a split page with grey for wrong and the accent for right, one focal point in each half.</li>
+<li><b>Sizes:</b> practitioners say headline 80pt or more and body 30pt or more on 1080. Ours clears that. Sources only go down to 24 px.</li>
+<li><b>Canvas:</b> two practitioners call 1080 x 1440 the best size. Cover safe zone claimed: 180 px top and bottom, 50 left, 120 right (untested).</li>
+<li><b>Sources on the slide:</b> a credit on each slide earns trust ("I appreciate the sources. That is too rare on social media").</li>
+<li><b>Not adopted:</b> highlighter boxes (text never in a shape), comment-a-keyword funnels, handwritten display fonts.</li></ul>
+<div class="note"><b>The map is a reference too.</b> The stockists map uses the same pieces: dim pink roads on near-black, numbered pink circles with a black ring, and Druk headings. The glow on its pins is the one effect the kit allows, and only on maps.</div></section>
+
 <section id="cards"><h2>Social cards and the map</h2>
-<p>Feed card: 1080 x 1440 (3:4), exported at 2160 x 2880. Black background, pink logo top left, 60 px margins. One big headline in pink and one line of support in paper. Pink for what should be read first. A plain closing line, never a slogan. Story or Reel: 1080 x 1920 (9:16). Old DiS carousels: 1080 x 1350 (4:5).</p>
+<p>Feed card: 1080 x 1440 (3:4), exported at 2160 x 2880. Black background, pink logo top left (96 px wide, attribution only), 60 px margins. One big headline in pink and one line of support in paper. Pink for what should be read first. A plain closing line, never a slogan. Story or Reel: 1080 x 1920 (9:16). Old DiS carousels: 1080 x 1350 (4:5).</p>
 <div class="anat">
 <div class="card"><i style="left:14px;top:14px;width:60px;height:10px;background:#E95470"></i><i style="left:14px;top:40px;width:120px;height:34px;background:#EE5D75"></i><i style="left:14px;top:82px;width:80px;height:6px;background:#F1E8F3"></i><i style="left:14px;top:100px;right:14px;height:92px;border:1px solid #6b2b38;background:#1a0a0e"></i><i style="left:14px;top:204px;width:80px;height:46px;background:repeating-linear-gradient(#F1E8F3 0 3px,transparent 3px 11px)"></i><i style="right:14px;top:204px;width:80px;height:46px;background:repeating-linear-gradient(#F1E8F3 0 3px,transparent 3px 11px)"></i></div>
 <div style="flex:1;min-width:260px"><h3>Map card, top to bottom</h3><ul>
@@ -212,9 +268,9 @@ footer{margin-top:72px;border-top:1px dotted var(--pink);padding-top:18px;font-s
 <li>Put text inside a shape or on a tilted shape.</li><li>Use gradients, shadows, glows or outlines.</li>
 <li>Use grey text on dark backgrounds.</li><li>Set live text in Druk.</li>
 <li>Use em-dashes, "we're thrilled", "exciting news" or "stay tuned".</li></ul></div></div>
-<div class="note"><b>Still to confirm:</b> which pink wins on screen (this kit uses the logo pink); a licence for Alternate Gothic No2 that covers web and video; font licences for Abril Text, Flash SB and the headline faces on social and web; the real vector shapes from the print file; the logo open and close animation for video.</div></section>
+<div class="note"><b>Still to confirm:</b> which pink wins on screen (this kit uses the logo pink); the real vector shapes from the print file; the logo open and close animation for video.</div></section>
 
-<footer>Prepared for the web designer by Drowned in Sound.<br>No font files are included. See <a href="type/FONTS.md">FONTS.md</a>.</footer>
+<footer>Prepared for the web designer by Drowned in Sound.<br>See <a href="type/FONTS.md">FONTS.md</a> for the fonts.</footer>
 </main>
 </body>
 </html>

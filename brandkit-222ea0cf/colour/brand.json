@@ -1,6 +1,6 @@
 {
   "name": "SHOWNOTES",
-  "source": "Drowned in Sound and SHOWNOTES brand kit, 2 November 2026",
+  "source": "Drowned in Sound and SHOWNOTES brand kit, updated 4 December 2026",
   "colour": {
     "pink": {
       "hex": "#EE5D75",
@@ -78,10 +78,17 @@
         "Gikit trial (Post-Shownotes)"
       ]
     },
-    "stand-in-for-web": {
-      "display": "Abril Fatface (Google Fonts)",
-      "text": "Playfair Display (Google Fonts)",
-      "note": "Temporary until the licensed font files are supplied."
+    "web-options": {
+      "headline": [
+        "League Gothic (live drownedinsound.org headers, Adobe Fonts / Google Fonts)",
+        "Alternate Gothic No2 (carousel and video titles, file in _fonts)",
+        "Abril Fatface (Google Fonts)"
+      ],
+      "text": [
+        "Abril Text (licensed, Adobe Fonts)",
+        "Playfair Display (Google Fonts, open licence)"
+      ],
+      "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on."
     }
   },
   "shape": {
@@ -120,7 +127,7 @@
       "ratio": "9:16"
     },
     "background": "black",
-    "logo": "pink logo, top left, 240-300px wide"
+    "logo": "pink logo (black on pink pages), top left, about 96px wide as attribution only (Sean, 4 Dec 2026; was 240-300px)"
   },
   "rules": [
     "Text never sits inside a shape. Shapes are decorative only and stay separate from type.",
@@ -146,7 +153,7 @@
     },
     "type": {
       "headline": "Alternate Gothic No2, capitals",
-      "subtitle": "Cardo Bold",
+      "subtitle": "Abril Text Bold",
       "logo_only": "Druk is for the logo only, never live text"
     },
     "colour": {
@@ -171,6 +178,132 @@
       "No end-card box and no LINK IN BIO line, the caption carries the link",
       "Title overlays held for 5 seconds or more",
       "Subtitles: continuous black strip, 72px at 1080 wide, no gaps between lines, none on 16:9"
+    ]
+  },
+  "layout_scale": {
+    "added": "4 Dec 2026",
+    "detail": "type/TYPE-SCALE-AND-HIERARCHY.md",
+    "ratio": 1.5,
+    "unit_px": 8,
+    "card_px": [
+      1080,
+      1440
+    ],
+    "margin_px": 60,
+    "gutter_px": 24,
+    "columns": 6,
+    "sizes_px": {
+      "hero": 288,
+      "number": 144,
+      "headline": 144,
+      "subhead": 80,
+      "body": 40,
+      "label": 48,
+      "source": 24,
+      "swipe": 48
+    },
+    "leading": {
+      "hero": 0.9,
+      "number": 1.0,
+      "headline": "152px (1.05, snapped to 8px)",
+      "subhead": 1.1,
+      "body": 1.45,
+      "label": 1,
+      "source": 1.4
+    },
+    "tracking_em": {
+      "hero": -0.02,
+      "number": -0.01,
+      "headline": 0,
+      "subhead": 0,
+      "body": 0,
+      "label": 0.06,
+      "source": 0
+    },
+    "rules": [
+      "One hero per card. At most four sizes per card.",
+      "Every size and gap is a multiple of 8. No size between steps.",
+      "Space between groups is at least twice the space inside groups.",
+      "Body never below 32px on a card. Only sources go down to 24px.",
+      "Display type is tighter than body: leading 0.95 to 1.1. Capitals labels get +0.08 to +0.12em tracking.",
+      "Squint test at about 20% size before anything goes out.",
+      "Widths are whole columns (140px each, 24px gutters). Hero and headline 5 or 6 columns, body 4 or 5.",
+      "Capitals only on labels (four words or fewer). Sentence case everywhere else. No Title Case.",
+      "Logo is attribution: 96px wide. Content starts at y = 248.",
+      "Superseded (4 Dec, second pass): headline 144 not 96, hero 288, label 48 in Alternate Gothic caps, tracking 0.06 not 0.12."
+    ],
+    "column_px": 140,
+    "column_spans_px": {
+      "1": 140,
+      "2": 304,
+      "3": 468,
+      "4": 632,
+      "5": 796,
+      "6": 960
+    },
+    "logo_px": 96,
+    "content_top_px": 248,
+    "capitalisation": {
+      "default": "sentence case",
+      "all_caps": "labels of four words or fewer and the swipe cue, set in Alternate Gothic No2, tracked +0.06em, applied with CSS",
+      "never": [
+        "Title Case",
+        "capitals for sentences, numbers, questions or emphasis"
+      ]
+    },
+    "narrative": "Big idea first. Headlines alone tell the story. Black pages = what is, full-bleed pink pages = what could be. Swipe cue bottom right. One idea per slide. Cover = one symbol and a short line, passes a 100px greyscale test.",
+    "copy_rules": [
+      "Story: lede, nut graf on slide 2, body in descending importance, kicker. Each slide adds one new thing and also works alone.",
+      "Self-contained test: who, what (album download, not download), compared to what, which occasion (name Bandcamp Friday), how sure.",
+      "Never cut a word that stops a wrong reading.",
+      "Define terms at first use in plain words.",
+      "Write claim, grounds, warrant, qualifier, rebuttal before the first slide.",
+      "Fallacy check: false dichotomy, cherry-picking, hasty generalisation, apples to oranges, misleading precision (round modelled figures to two significant figures).",
+      "Detail: type/TYPE-SCALE-AND-HIERARCHY.md section 15."
+    ],
+    "updated": "4 Dec 2026, second pass (real fonts, two families)",
+    "families": {
+      "rule": "Two families per card plus the logo. Alternate Gothic No2 for every title, number, label and cue. Abril Text for every sentence (body, notes, sources, row labels). Flash SB is a magazine face and stays out of carousels.",
+      "display": "Alternate Gothic No2",
+      "text": "Abril Text",
+      "logo": "Druk XX Cond Super (logo only)",
+      "files": "Font files are held by Sean Adams on request"
+    },
+    "title_spacing": [
+      "Two layouts only: statement slides anchor title and support text to the bottom margin together; number slides put label and setup at y=248 and the hero at the bottom. Nothing floats.",
+      "Gap under a headline is half its size: 72px under 144px, 48px under 96px.",
+      "Headlines use text-wrap: balance. No orphan words. At most four lines.",
+      "Optical left edge: Alternate Gothic gets margin-left -6px (headline, number) and -12px (hero) so it lines up with the logo and body.",
+      "Body uses text-wrap: pretty."
+    ]
+  },
+  "carousel_learnings": {
+    "added": "4 Dec 2026",
+    "source": "Read in full: expert.pitch (8 slides), redonadida (10), yoursocialteam (9), marketingharry (10), cassie.schoonover (16). Read in part (first 4 or 5 slides only): capsule.world (5), mymind (about 20). These are practitioner accounts, so sizes and algorithm claims are reported, not confirmed.",
+    "structure": [
+      "Hook, transition, tease (one point per slide, revealed bit by bit), climax (the aha), action. Same shape as attention, interest, desire, action.",
+      "Transition slide says what the reader gains or avoids, or why we are qualified.",
+      "Final slide restates the idea in one line, makes one ask, and ties sharing to a person: \"Send this to a friend who...\". Save prompts work: \"Save this post for later\".",
+      "Cover gets most of the effort: a curiosity gap plus stakes (\"I can tell if your carousel will flop in 3 seconds\"). A strong cover with a weak payoff costs trust, so the promise on the cover must be paid off.",
+      "Number the points (\"1.\", \"ONE\") or show a counter (3/8) so people know where they are.",
+      "Credit the source on the slide itself (mymind). A comment on that post: \"I appreciate the sources. That is too rare on social media\" (328 likes)."
+    ],
+    "layout": [
+      "One canvas across slides: the same background photo (cassie) or a line and dot that cross the swipe edge (expert.pitch, yoursocialteam) make the swipe feel like one movement.",
+      "Fix the subject low and the text high, in the same place on every slide, so only the words change.",
+      "Split screen for contrast: top half grey (wrong), bottom half accent (right), a thin rule between, one focal point in each half.",
+      "Four colour roles: text, accent, highlight, space. Ours: ink or paper, pink, and the flat black or pink page.",
+      "Left-align. Keep text inside the 3:4 zone. One focal point. Hook, three points, call to action.",
+      "Small fixed furniture: handle top left, counter top right, \"Swipe\" bottom right (expert.pitch). Our swipe cue bottom right is the same.",
+      "Sizes quoted by practitioners on a 1080 canvas: headline 80pt or more, body 30pt or more (redonadida), or 50 and 14 (marketingharry). They disagree, ours (144 and 40) clears both. Keep body at 32 or more and use 24 for sources only.",
+      "Canvas: two practitioners call 1080 x 1440 (3:4) the best size, one allows 1350. This supports 1440.",
+      "Cover safe zone claimed by marketingharry: keep text 180px from top and bottom, 50px left and 120px right, because covers are cropped in the Reels tab and profile grid. Reported, untested by us.",
+      "Interactive formats (hold the dots and slide, follow the line, swipe to reveal) are claimed to raise time on post. Our dots and record could use the reveal idea."
+    ],
+    "not_adopted": [
+      "Highlighter boxes behind words: the kit says text never sits inside a shape.",
+      "Comment-a-keyword DM funnels: not our voice, and the comment counts on those posts (25K) are inflated by automation, so their engagement is not comparable to ours.",
+      "Handwritten display fonts: a third voice."
     ]
   }
 }
