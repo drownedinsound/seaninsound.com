@@ -37,32 +37,34 @@ figcaption span{display:block;opacity:.75;font-size:11.5px}
 .obj{border:1.5px solid #0004;padding:8px;margin:8px 0;background:#fff6}.obj b{font:400 18px F_ag;text-transform:uppercase;letter-spacing:.05em}
 .pos{display:grid;grid-template-columns:repeat(3,26px);gap:3px;margin:6px 0}.pos button{width:26px;height:26px;border:1.5px solid #010204;background:none;cursor:pointer;padding:0}.pos button.on{background:#E95470}
 .objrow{display:flex;gap:10px;align-items:flex-start}.objrow>div{flex:1}
-@media(max-width:900px){body{flex-direction:column}aside{width:auto;height:auto;position:static}}
+.strip{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.strip button{min-width:32px;height:32px;font:700 14px AT;border:1.5px solid #010204;background:none;cursor:pointer}.strip button.on{background:#E95470}.frame:hover{outline:3px solid #E9547099}@media(max-width:900px){body{flex-direction:column}aside{width:auto;height:auto;position:static}}
 </style></head><body>
 <aside>
-<h1>Recipe builder</h1><p class="note">Up to 20 slides per carousel. Pick the choices, edit the slides, place the logo on the grid. Save recipes and copy the list.</p>
-<h2>Recipe</h2>
-<label>Brand</label><div class="seg" id="brand"></div>
-<label>Cover layout</label><div class="seg" id="cover"></div>
-<label>Title face</label><select id="face"></select>
-<label>Alignment</label><div class="seg" id="align"></div>
-<label>Page colours</label><div class="seg" id="pages"></div>
-<h2>Objects on the grid</h2>
-<p class="note">The page is six columns and 24px rows. Each object sits in one of 15 spots: left, centre or right, on five rows from top to bottom.</p>
-<div id="objs"></div>
-<h2>Slides</h2>
+<h1>Recipe builder</h1><p class="note">Up to 20 slides per carousel. Work down the steps. Click a slide on the right, or use the numbers and arrows below, to choose which one you are editing.</p>
+<h2 style="margin-top:14px">Step 1: your slides</h2>
 <p class="note" id="count"></p>
-<div class="row2"><select id="addtype" style="width:auto"></select><button class="btn pri" id="add">Add slide</button></div>
-<p class="note" id="selname"></p>
+<div class="strip" id="strip"></div>
+<div class="row2"><button class="btn" id="prev">&larr; Previous slide</button><button class="btn" id="next">Next slide &rarr;</button></div>
+<label>New slide type</label><div class="row2" style="margin-top:0"><select id="addtype" style="width:auto"></select><button class="btn pri" id="add">Add a slide after this one</button></div>
+<h2 id="selname">Editing slide 1</h2>
 <label>Slide type</label><select id="stype"></select>
 <label>Title (one line per row)</label><textarea id="st"></textarea>
 <label id="sclab">Text</label><textarea id="sc"></textarea>
 <label>Page colour for this slide</label><select id="spage"></select>
 <label>Picture for this slide (click one below)</label><div class="lib" id="lib"></div>
 <div class="row2"><input type="file" id="up" accept="image/*" style="width:auto"><button class="btn" id="allpic">Use this picture on every slide</button></div>
-<h2>Samples</h2>
+<h2>Step 2: the look of the whole carousel</h2>
+<label>Brand</label><div class="seg" id="brand"></div>
+<label>Cover layout</label><div class="seg" id="cover"></div>
+<label>Title face</label><select id="face"></select>
+<label>Alignment</label><div class="seg" id="align"></div>
+<label>Page colours</label><div class="seg" id="pages"></div>
+<h2>Step 3: logo and objects on the grid</h2>
+<p class="note">The page is six columns and 24px rows. Each object sits in one of 15 spots: left, centre or right, on five rows from top to bottom.</p>
+<div id="objs"></div>
+<h2>Start from a sample</h2>
 <div class="row2"><button class="btn" id="s3">Episode 100</button><button class="btn" id="s1">CD article</button><button class="btn" id="s2">Bandcamp</button></div>
-<h2>Save</h2>
+<h2>Step 4: save</h2>
 <label>Name for this recipe</label><input type="text" id="rname" placeholder="e.g. Serif, centred, pink">
 <label>Your note</label><textarea id="rnote"></textarea>
 <div class="row2"><button class="btn pri" id="save">Save recipe</button><button class="btn" id="link">Copy link to this recipe</button></div>
@@ -158,6 +160,7 @@ function build(i){const s=S.slides[i],n=S.slides.length,al=S.align,specl=[];
 const ALT={};
 function autoAlt(i){const s=S.slides[i];return`Slide ${i+1} of ${S.slides.length}. ${lines(s.t).join(' ')}${s.type==='list'?': '+lines(s.c).join('; '):(s.c?'. '+s.c.replace(/\n+/g,' '):'')}`}
 function recipeText(){const f=FACES[S.face];const o=S.obj;const posn=x=>`${['left','centre','right'][x.c]}, row ${x.r+1} of 5`;return`Brand: ${nm(BRANDS,S.brand)}\nCover layout: ${nm(COVERS,S.cover)}\nTitle face: ${f.n}${f.warn?' ('+f.warn+')':''}\nAlignment: ${nm(ALIGN,S.align)}\nPage colours: ${nm(PAGES,S.pages)}\nLogo: ${nm(SHOW,o.logo.show)}${o.logo.show!=='none'?' at '+posn(o.logo)+', size '+['S','M','L'][o.logo.size]:''}\nCredit line: ${nm(SHOW,o.credit.show)}${o.credit.show!=='none'?' at '+posn(o.credit):''}\nSlide counter: ${nm(SHOW,o.counter.show)}${o.counter.show!=='none'?' at '+posn(o.counter):''}\nSlides (${S.slides.length} of a possible ${MAXS}): ${S.slides.map(s=>nm(TYPES,s.type)).join(', ')}\nGrid: 1080x1440, 60px margin, six columns, 24px rows, body Abril Text Bold 40/48\nWhite text over a photo sits on a flat 50% black layer\nPosting with a partner account: invite them as a collaborator when you post, so the post shows on both profiles`}
+function go(k){if(k<0||k>=S.slides.length)return;S.sel=k;render();syncEditor();const f=document.querySelector('figure.sel');if(f)f.scrollIntoView({block:"nearest",behavior:"smooth"})}
 function render(){
   const root=document.getElementById('slides');
   root.innerHTML=S.slides.map((s,i)=>{const b=build(i);return`<figure data-i="${i}" class="${i===S.sel?'sel':''}"><div class="frame" data-sel="${i}"><div class="c" style="background:${b.bg}">${b.inner}</div></div><figcaption><b>${b.name}</b>${b.spec.map(x=>`<span>${x}</span>`).join('')}</figcaption><div class="mini"><button data-mv="${i}:-1" title="Move earlier">&larr;</button><button data-mv="${i}:1" title="Move later">&rarr;</button><button data-dup="${i}">Copy</button><button data-del="${i}">Delete</button><button data-png="${i}">PNG</button></div><div class="pk"><textarea data-alt="${s.id}" placeholder="Alt text">${esc(ALT[s.id]!=null?ALT[s.id]:autoAlt(i))}</textarea></div></figure>`}).join('');
@@ -171,7 +174,7 @@ function render(){
   document.querySelectorAll('.seg').forEach(g=>{[...g.children].forEach(b=>b.classList.toggle('on',S[g.id]===b.dataset.v))});
   document.getElementById('face').value=S.face;
   const cur=S.slides[S.sel].img||S.img;document.querySelectorAll('#lib img').forEach(i=>i.classList.toggle('on',i.dataset.v===cur));
-  document.getElementById('selname').textContent='Editing slide '+(S.sel+1)+'. Click any slide to edit it.';
+  document.getElementById('selname').textContent='Editing slide '+(S.sel+1)+' of '+S.slides.length;const stp=document.getElementById('strip');stp.innerHTML='';S.slides.forEach((_,k)=>{const b=document.createElement('button');b.textContent=k+1;b.title='Edit slide '+(k+1);if(k===S.sel)b.className='on';b.onclick=()=>go(k);stp.appendChild(b)});document.getElementById('prev').disabled=S.sel<1;document.getElementById('next').disabled=S.sel>=S.slides.length-1;
   document.getElementById('count').textContent=S.slides.length+' of '+MAXS+' slides used.'+(S.slides.length>=MAXS?' That is the limit.':'');
   document.getElementById('add').disabled=S.slides.length>=MAXS;
   try{location.hash=btoa(unescape(encodeURIComponent(JSON.stringify({brand:S.brand,cover:S.cover,face:S.face,align:S.align,pages:S.pages,obj:S.obj,sel:S.sel,slides:S.slides.map(s=>({type:s.type,t:s.t,c:s.c,page:s.page,img:(s.img||'').startsWith('data:')?'':s.img}))}))))}catch(e){}}
@@ -182,6 +185,8 @@ const sel=(id,arr,cb)=>{const e=document.getElementById(id);arr.forEach(([v,l])=
 const fs=document.getElementById('face');Object.entries(FACES).forEach(([k,f])=>{const o=document.createElement('option');o.value=k;o.textContent=f.n;fs.appendChild(o)});fs.onchange=()=>{S.face=fs.value;render()};
 sel('addtype',TYPES,()=>{});sel('stype',TYPES,v=>{S.slides[S.sel].type=v;render();syncEditor()});
 sel('spage',[['auto','Follow the recipe'],['pink','Pink'],['black','Black'],['paper','Paper']],v=>{S.slides[S.sel].page=v;render()});
+document.getElementById('prev').onclick=()=>go(S.sel-1);document.getElementById('next').onclick=()=>go(S.sel+1);
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(S.sel+1);if(e.key==='ArrowLeft')go(S.sel-1)});
 document.getElementById('add').onclick=()=>{if(S.slides.length>=MAXS)return;const t=document.getElementById('addtype').value;S.slides.splice(S.sel+1,0,mk(t,{t:'New slide',c:t==='list'?'First\nSecond\nThird':''}));S.sel++;render();syncEditor()};
 document.getElementById('st').oninput=e=>{S.slides[S.sel].t=e.target.value;render()};document.getElementById('sc').oninput=e=>{S.slides[S.sel].c=e.target.value;render()};
 const lib=document.getElementById('lib');IMGS.forEach(f=>{const i=document.createElement('img');i.src=IMGDATA[f];i.dataset.v=f;i.title=f.replace(/\.jpg$/,'');i.onclick=()=>{S.slides[S.sel].img=f;render()};lib.appendChild(i)});
