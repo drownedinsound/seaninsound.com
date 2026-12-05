@@ -385,6 +385,7 @@ TAWASH.orange=TAWASH.coral;
 function taFr(rule,o1,o2,ins){ins=ins||24;return `<div style="position:absolute;left:${ins}px;top:${ins}px;right:${ins}px;bottom:${ins}px;border:3px solid ${rule};opacity:${o1};z-index:6;pointer-events:none"></div><div style="position:absolute;left:${ins+16}px;top:${ins+16}px;right:${ins+16}px;bottom:${ins+16}px;border:1.5px solid ${rule};opacity:${o2};z-index:6;pointer-events:none"></div>`}
 function taBuild(i){applyBrand();taCanvas();const s=S.slides[i];const W=CWW(),H=CHH();const ty=s.type;const isPhotoT=['cover','photo','news','splitl','splitr'].includes(ty);const isCloseT=ty==='close'||ty==='cta';
  if(W!==1080||(S.fmt==='square'&&(isPhotoT||(isCloseT&&s.img))))return taWide(i);
+ if(S.tamix!==false&&S.fmt!=='square')return taMix(i);
  const warns=[];const pic=s.img||S.img;const lay=(s.lay&&'ABCDE'.includes(s.lay))?s.lay:('ABCDE'.includes(S.cover)?S.cover:'A');const acc=s.duo==='teal'?TA.teal:TA.terra;const cred=taCred(s,pic);
  const isQuote=ty==='quote'||ty==='qcolour';const dark=lay==='E';const W_=TAWASH[s.wash]||null;const flat=!!s.flat||!!W_;const FG=W_?W_.ink:TA.cream;
  const ts=S.fmt==='story'?150:0,bs=S.fmt==='story'?248:0,M=80,CW=920;
@@ -433,6 +434,53 @@ function taBuild(i){applyBrand();taCanvas();const s=S.slides[i];const W=CWW(),H=
    if(s.cr&&s.cr.trim()&&s.cr.trim()!=='-')o+=credit(dark?TA.dim:TA.mute)}}
  if(typeof document!=='undefined'&&!document.fonts.check('84px peckham-press'))warns.push('Peckham Press has not loaded, so Archivo Black is showing instead.');
  return{bg,inner:o,spec:[],name:`${i+1}. ${nm(TYPES,ty)}`,warns}}
+
+/* The mix (5 Dec 2026): one grid. 60 px margins, 72 px top zone, 96 px footer row, 48 px gaps, main block bottom-anchored. */
+function taMix(i){applyBrand();taCanvas();const s=S.slides[i];const W=CWW(),H=CHH();const ty=s.type;const warns=[];
+ const story=S.fmt==='story';const topY=60+(story?190:0),footY=H-60-(story?280:0)-96,mainB=footY-48,M=60,CW=960;
+ const pic=s.img||S.img;const lay=(s.lay&&'ABCDE'.includes(s.lay))?s.lay:('ABCDE'.includes(S.cover)?S.cover:'A');
+ const acc=s.duo==='teal'?TA.teal:TA.terra;const W_=TAWASH[s.wash]||null;const cred=taCred(s,pic);
+ const isQuote=ty==='quote'||ty==='qcolour';const isClose=ty==='close'||ty==='cta';const isPhoto=['cover','photo','news','splitl','splitr'].includes(ty)&&!isQuote;const isHook=ty==='hook';
+ const last=i===S.slides.length-1;const sub0=s.nosub?'':(s.c||'');const url=resolveUrl((s.pill||'').trim());
+ let bg=TA.paper,FG=TA.ink,SB=TA.sub,mode='paper',o='';
+ const colourBg=()=>W_?W_.a:(lay==='E'?TA.blk:acc);
+ const ser=(txt,size,col,ital,w)=>taSerif(txt,M,0,w||840,size,58/44*(size/size),col,'left',ital);
+ const T=(t,max,min,lines)=>{const r=taTitle(t,CW,max,min,lines);if(r.over)warns.push('This title is too long for the card. Shorten it.');return r};
+ const pill=(txt,left,onCol,txtCol)=>{const w=Math.round(taMeas(`700 44px ${TASERIF}`,txt)+36*2+58);const x=left?M:W-M-w;return `<div style="position:absolute;left:${x}px;top:${footY}px;height:96px;width:${w}px;border-radius:60px;background:${onCol};color:${txtCol};font:700 44px/96px ${TASERIF};text-align:center;white-space:nowrap">${esc(txt)} <span style="font-size:40px">&#9654;</span></div>`};
+ const credH=(col)=>cred?taMono('Photo by '+cred,M,footY+34,700,'left',col,28):'';
+ const name=(col)=>S.taname==='on'?`<div style="position:absolute;left:0;top:${topY+14}px;width:${W}px;text-align:center;white-space:nowrap;font:400 44px/1 ${TAFONT};letter-spacing:.02em;text-transform:uppercase;color:${col}">The Anchoress</div>`:'';
+ // main block: title then 48 then subtitle, ending at mainB
+ const block=(t,sb,col,scol,minTop)=>{const sh=sb?48+sb.h:0;const y=mainB-t.h-sh;return taTitleHtml(t,M,y,CW,'left',col)+(sb?sb.html.replace('left:0px;top:0px',`left:${M}px;top:${y+t.h+48}px`):'')};
+ const subAt=(txt,size,col,ital)=>{const r=taSerif(txt,M,0,840,size,58/44,col,'left',ital);return r};
+ const placeSub=(sb,y)=>sb.html.replace(/left:\d+px;top:0px/,`left:${M}px;top:${y}px`);
+ const mainBlock=(t,sb,col)=>{const sh=sb?48+sb.h:0;const y=mainB-t.h-sh;return taTitleHtml(t,M,y,CW,'left',col)+(sb?placeSub(sb,y+t.h+48):'')};
+ const swipe=(onCol,txtCol)=>(!last&&S.taswipe!=='off')?pill('Swipe',false,onCol,txtCol):'';
+ const photoLayer=(flt,h)=>taPic(s,pic,0,0,W,h||H,flt);
+ const grad=(a)=>`<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:linear-gradient(to bottom,rgba(16,8,6,${a}) 0%,rgba(16,8,6,0) 28%,rgba(16,8,6,0) 45%,rgba(16,8,6,.9) 100%)"></div>`;
+ if(isPhoto&&pic&&(lay==='A'||lay==='D'||lay==='B')){mode='photo';bg=TA.blk;FG=TA.cream;const t=T(s.t,230,56,3);const sb=sub0?subAt(sub0,44,TA.cream,true):null;
+  o=photoLayer(lay==='B'?'grayscale(1) contrast(1.1)':'')+(lay==='B'?`<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:${acc};mix-blend-mode:multiply"></div>`:'')+grad(lay==='B'?.15:0)+mainBlock(t,sb,TA.cream)+credH(TA.cream)+swipe(TA.cream,TA.blk)}
+ else if(isPhoto&&pic&&(lay==='C'||lay==='E')){mode='split';bg=lay==='E'?TA.blk:acc;FG=TA.cream;const ph=Math.round(H*.44);const t=T(s.t,200,56,2);const sb=sub0?subAt(sub0,44,TA.cream,true):null;
+  o=taPic(s,pic,0,0,W,ph)+mainBlock(t,sb,TA.cream)+credH(TA.cream)+swipe(TA.cream,bg)}
+ else if(isPhoto){mode='colour';bg=colourBg();FG=TA.cream;if(!pic)warns.push('This slide has no picture.');const t=T(s.t,260,56,4);const sb=sub0?subAt(sub0,44,TA.cream,true):null;o=mainBlock(t,sb,TA.cream)+swipe(TA.cream,acc)}
+ else if(isQuote){const q=String(s.t||'');const att=s.nosub?'':(s.c||'');
+  if(pic&&(lay==='B'||lay==='C'||lay==='A'&&false)&&!W_){mode='photo';bg=acc;FG=TA.cream;const qq=taFitSerif(q,M,0,CW,104,56,112/104,TA.cream,'left',false,1e9);const sb=att?subAt(att,44,TA.cream,true):null;const sh=sb?48+sb.h:0;const y=mainB-qq.h-sh;const q2=taSerif(q,M,y,CW,qq.size,112/104,TA.cream,'left',false);
+   o=photoLayer('grayscale(1) contrast(1.1)')+`<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:${acc};mix-blend-mode:multiply"></div>`+grad(.1)+q2.html+(sb?placeSub(sb,y+q2.h+48):'')+credH(TA.cream)+swipe(TA.cream,acc)}
+  else{const flat=!!s.flat||!!W_;mode=flat?'colour':'paper';bg=W_?W_.a:flat?(lay==='E'?TA.blk:acc):(lay==='E'?TA.blk:TA.paper);const light=W_?W_.ink===TA.cream:(flat||lay==='E');FG=light?TA.cream:TA.ink;SB=light?TA.cream:TA.sub;
+   const qq=taFitSerif(q,M,0,CW,104,48,112/104,FG,'left',false,1e9);const sb=att?subAt(att,44,SB,true):null;const sh=sb?48+sb.h:0;const y=mainB-qq.h-sh;if(y<topY+150)warns.push('This quote is too long for the card. Shorten it.');const q2=taSerif(q,M,y,CW,qq.size,112/104,FG,'left',false);
+   o=`<div style="position:absolute;left:${M}px;top:${topY-30}px;font:400 300px/1 ${TASERIF};color:${(flat||W_)?FG:acc}">&ldquo;</div>`+q2.html+(sb?placeSub(sb,y+q2.h+48):'')+((s.cr&&s.cr.trim()&&s.cr.trim()!=='-')?credH(FG):'')+swipe(light?TA.cream:TA.ink,light?bg:TA.cream)}}
+ else if(isClose){mode='colour';bg=colourBg();FG=TA.cream;const half=!!s.img;const t=T(s.t,230,56,half?2:3);const sb=sub0?subAt(sub0,44,TA.cream,true):null;
+  o=(half?taPic(s,pic,0,0,W,Math.round(H*.4)):name(TA.cream))+mainBlock(t,sb,TA.cream)+(url?pill(url,true,TA.cream,bg===TA.blk?TA.terra:(W_?TA.ink:acc)):'')+(half?(cred?taMono('Photo by '+cred,M,Math.round(H*.4)-60,700,'left',TA.cream,28):''):'');if(half&&S.taname==='on')o+=name(TA.cream)}
+ else if(isHook){mode='colour';bg=colourBg();FG=TA.cream;
+  if(s.img&&(lay==='B'||lay==='C')&&!W_){mode='photo';bg=acc;const t=T(s.t,230,56,4);const sb=s.c&&!s.nosub?subAt(s.c,44,TA.cream,true):null;o=photoLayer('grayscale(1) contrast(1.1)')+`<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:${acc};mix-blend-mode:multiply"></div>`+grad(.1)+mainBlock(t,sb,TA.cream)+credH(TA.cream)+swipe(TA.cream,acc)}
+  else{const t=T(s.t,260,52,4);const sb=s.c&&!s.nosub?subAt(s.c,44,TA.cream,true):null;if(W_)FG=W_.ink;o=mainBlock(t,sb&&W_?taSerif(s.c,M,0,840,44,58/44,FG,'left',true):sb,FG)+swipe(FG,bg)}}
+ else{ // text, cols2, list, big
+  bg=lay==='E'?TA.blk:TA.paper;const dk=lay==='E';FG=dk?TA.cream:TA.ink;SB=dk?TA.cream:TA.sub;let t=T(s.t,230,48,3);const lim=mainB-(topY+72+48);
+  if(ty==='list'){const items=String(s.c||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);const rs=items.map(it=>taSerif(it,M+120,0,CW-120,42,58/42,FG,'left',false));const bh=rs.reduce((a,r)=>a+Math.max(r.h,80)+32,0)-32;for(const mx of [180,140,110,84,64,48]){if(mainB-t.h-48-bh>=topY+24)break;t=taTitle(s.t,CW,mx,40,3)}let y=mainB-t.h-48-bh;if(y<topY+72)warns.push('The list is too long for the card.');o+=taTitleHtml(t,M,y,CW,'left',FG);y+=t.h+48;items.forEach((it,k)=>{const r=taSerif(it,M+120,y,CW-120,42,58/42,FG,'left',false);o+=`<div style="position:absolute;left:${M}px;top:${y-8}px;width:110px;font:400 80px/1 ${TAFONT};color:${acc}">${k+1}</div>`+r.html;y+=Math.max(r.h,80)+32})}
+  else{const clean=String(s.c||'').replace(/\*\*/g,'');const b0=taFitSerif(clean,M,0,CW,44,28,58/44,SB,'left',false,Math.max(120,lim-t.h-48));if(b0.over)warns.push('This text is too long for the card. Shorten it, or split it over two slides.');const y=mainB-t.h-(clean?48+b0.h:0);const b1=taSerif(clean,M,y+t.h+48,CW,b0.size,58/44,SB,'left',false);o=taTitleHtml(t,M,y,CW,'left',FG)+(clean?b1.html:'')}
+  o+=((s.cr&&s.cr.trim()&&s.cr.trim()!=='-')?credH(dk?TA.dim:TA.mute):'')+swipe(dk?TA.cream:TA.ink,dk?TA.blk:TA.cream)}
+ if(typeof document!=='undefined'&&!document.fonts.check('84px peckham-press'))warns.push('Peckham Press has not loaded, so Archivo Black is showing instead.');
+ const wrap=W_&&bg===W_.a?`<div style="position:absolute;left:0;top:0;width:${W}px;height:${H}px;background:${W_.g}"></div>`:'';
+ return{bg,inner:wrap+o,spec:[],name:`${i+1}. ${nm(TYPES,ty)}`,warns}}
 
 /* wide formats: Substack header 1456x1048, Patreon post 1200x675, Patreon banner 1600x400, and photo covers on the square card */
 function taWide(i){applyBrand();taCanvas();const s=S.slides[i];const W=CWW(),H=CHH();const warns=[];const pic=s.img||S.img;const lay=(s.lay&&'ABCDE'.includes(s.lay))?s.lay:('ABCDE'.includes(S.cover)?S.cover:'A');const dark=lay==='E';const pat=S.fmt==='pban'||S.fmt==='ppost'||s.duo==='teal';const acc=pat?TA.teal:TA.terra;const ty=s.type;
@@ -676,14 +724,16 @@ const _s=syncEditor;syncEditor=function(){_s();try{apply()}catch(e){}};try{apply
 
 ;(function(){
 const FC={terra:'#b5533c',teal:'#175d6a'};
-const LAYS=[['','Deck default'],['A','A Cream frame'],['B','B Flooded photo'],['C','C Full bleed'],['D','D Triptych'],['E','E Ink card']];
+const LAYS=[['','Deck default'],['A','A Full-bleed photo'],['B','B Flooded photo'],['C','C Photo above, colour below'],['D','D Full-bleed photo'],['E','E Ink page']];
 const anchor=$('enh');if(!anchor)return;
 const box=document.createElement('div');box.id='taBox';box.style.cssText='display:none;margin:12px 0;padding:10px 12px;border:2px solid #121211;border-radius:10px;background:#fff';
 box.innerHTML='<h3 style="font-size:15px;margin:0 0 6px">The Anchoress card details</h3><label>Layout for this slide</label><div class="obtns" id="talay" role="group" aria-label="Layout for this slide"></div><label>Accent colour (label, flood, rule)</label><div class="obtns" id="taacc" role="group" aria-label="Accent colour"></div><div id="tatrirow"><label>Triptych panels</label><div class="obtns" id="tatri" role="group" aria-label="Triptych panels"></div><label>Colour wash (press quotes and statements)</label><div class="obtns" id="tawash" role="group" aria-label="Colour wash"></div><label>Wide formats and square covers: layout</label><div class="obtns" id="tawl" role="group" aria-label="Wide layout"></div></div><label for="talab">Label (top centre)</label><input id="talab" type="text" placeholder="Essay"><label for="tacr" style="display:block;margin-top:8px">Photographer credit</label><input id="tacr" type="text" placeholder="Empty uses this picture’s photographer. Type - for none"><h3 style="font-size:15px;margin:14px 0 4px">Background image (your own, optional)</h3><p class="note" style="margin:0 0 6px">Upload your own image, for example a photographed leopard-print fabric. Off by default.</p><div class="obtns" id="tabg" role="group" aria-label="Background image"></div><input type="file" id="tabgf" accept="image/*" style="margin:4px 0">';
 {const h3=box.querySelector('h3');const lb=document.createElement('label');lb.textContent='Size';const fb=document.createElement('div');fb.className='obtns';fb.id='tafmt';fb.setAttribute('role','group');fb.setAttribute('aria-label','Size');h3.after(lb,fb);const nt=document.createElement('p');nt.id='tafmtnote';nt.className='note';nt.style.cssText='margin:4px 0 8px;font-size:13px';fb.after(nt)}
+{const nt=box.querySelector('#tafmtnote');let prev=nt;[['taname','Name on the end card (Peckham Press, centred at the top)'],['taswipe','Swipe pill on every slide but the last']].forEach(([id,t])=>{const lb=document.createElement('label');lb.textContent=t;const d=document.createElement('div');d.className='obtns';d.id=id;d.setAttribute('role','group');d.setAttribute('aria-label',t);prev.after(lb,d);prev=d})}
 anchor.parentNode.insertBefore(box,anchor);
 const mkb=(id,list,on,fn)=>{const b=$(id);list.forEach(([v,l])=>{const x=document.createElement('button');x.type='button';x.dataset.v=v;x.innerHTML=(FC[v]?'<i style="background:'+FC[v]+'"></i>':'')+'<span>'+l+'</span>';x.onclick=()=>fn(v);b.appendChild(x)})};
 mkb('tafmt',Object.keys(TAFMT).map(k=>[k,TAFMT[k].n+' ('+TAFMT[k].d+')']),0,v=>{pushUndo();S.fmt=v;taCanvas();fit();render();syncEditor();go(S.sel)});
+mkb('taname',[['off','Off'],['on','The Anchoress']],0,v=>{pushUndo();S.taname=v;render();syncEditor()});mkb('taswipe',[['on','On'],['off','Off']],0,v=>{pushUndo();S.taswipe=v;render();syncEditor()});
 mkb('talay',LAYS,0,v=>{pushUndo();const s=cur();if(v)s.lay=v;else delete s.lay;render();syncEditor()});
 mkb('taacc',[['terra','Essay: terracotta'],['teal','Patreon: teal']],0,v=>{pushUndo();cur().duo=v;render();syncEditor()});
 mkb('tatri',[['bw','All black and white'],['mid','Colour in the middle'],['tint','Tinted']],0,v=>{pushUndo();cur().tri=v;render();syncEditor()});
@@ -693,7 +743,7 @@ mkb('tabg',[['off','Off'],['mark','Faint watermark'],['strip','Edge strip']],0,v
 $('tabgf').onchange=e=>{const f=e.target.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas');const k=Math.min(1,1000/Math.max(im.width,im.height));c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);TABG.src=c.toDataURL('image/jpeg',.8);if(!S.tabg||S.tabg==='off')S.tabg='mark';render();syncEditor()};im.src=fr.result};fr.readAsDataURL(f)};
 let pushed=false;const field=(id,k)=>{const e=$(id);e.onfocus=()=>{pushed=false};e.oninput=()=>{if(!pushed){pushUndo();pushed=true}cur()[k]=e.value;render()}};field('talab','lab');field('tacr','cr');
 const paint=(id,val)=>[...$(id).children].forEach(b=>{const on=b.dataset.v===val;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
-const _s=syncEditor;syncEditor=function(){_s.apply(this,arguments);try{const ta=S.brand==='ta',s=cur();box.style.display=ta?'':'none';if(!ta)return;$('talab').value=s.lab||'';$('tacr').value=s.cr||'';paint('tafmt',S.fmt||'card');paint('tawash',s.wash||'');paint('tawl',S.wlay||'');{const nn=$('tafmtnote');if(nn)nn.textContent=S.fmt==='story'?'Label and words sit inside the safe zone: nothing in the top 250 px or bottom 340 px, where Instagram puts its buttons.':(CWW()!==1080?'A landscape layout: picture on the left, words on the right. Titles are one to three lines.':'')};paint('talay',s.lay||'');paint('taacc',s.duo==='teal'?'teal':'terra');paint('tatri',s.tri||'bw');paint('tabg',S.tabg||'off');const lay=s.lay||(('ABCDE'.includes(S.cover))?S.cover:'A');$('tatrirow').style.display=lay==='D'?'':'none'}catch(e){}};
+const _s=syncEditor;syncEditor=function(){_s.apply(this,arguments);try{const ta=S.brand==='ta',s=cur();box.style.display=ta?'':'none';if(!ta)return;$('talab').value=s.lab||'';$('tacr').value=s.cr||'';paint('tafmt',S.fmt||'card');paint('taname',S.taname||'off');paint('taswipe',S.taswipe||'on');paint('tawash',s.wash||'');paint('tawl',S.wlay||'');{const nn=$('tafmtnote');if(nn)nn.textContent=S.fmt==='story'?'Label and words sit inside the safe zone: nothing in the top 250 px or bottom 340 px, where Instagram puts its buttons.':(CWW()!==1080?'A landscape layout: picture on the left, words on the right. Titles are one to three lines.':'')};paint('talay',s.lay||'');paint('taacc',s.duo==='teal'?'teal':'terra');paint('tatri',s.tri||'bw');paint('tabg',S.tabg||'off');const lay=s.lay||(('ABCDE'.includes(S.cover))?S.cover:'A');$('tatrirow').style.display=lay==='D'?'':'none'}catch(e){}};
 const ORIG=['type','polaroid','full','split','circle','half','print','instax'];
 function fix(){document.querySelectorAll('#cover button').forEach(b=>{const v=b.dataset.v;const isA='ABCDE'.includes(v);b.style.display=(S.brand==='ta')===isA?'':'none'});const lib=$('lib');if(lib)[...lib.children].forEach(im=>{const t=(im.dataset.v||'').startsWith('ta-');im.style.display=((S.brand==='ta')===t)?'':'none'});if(S.brand==='ta'){taLoadPeck()}if(window.TPL){const fs=$('flvseg');if(fs)[...fs.children].forEach(b=>{const v=b.dataset.v;const has=!v||TPL.some(t=>t.only==='ta'&&t.flavour===v);b.style.display=(S.brand!=='ta'||has)?'':'none'})}}
 const _r=render;render=function(){try{taCanvas()}catch(e){}const r=_r.apply(this,arguments);try{fix()}catch(e){}return r};try{fix()}catch(e){}})();
