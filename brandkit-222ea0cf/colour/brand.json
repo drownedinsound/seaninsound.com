@@ -1,6 +1,6 @@
 {
   "name": "SHOWNOTES",
-  "source": "Drowned in Sound and SHOWNOTES brand kit, updated 4 December 2026",
+  "source": "Drowned in Sound and SHOWNOTES brand kit, 4 December 2026",
   "colour": {
     "pink": {
       "hex": "#EE5D75",
@@ -88,7 +88,7 @@
         "Abril Text (licensed, Adobe Fonts)",
         "Playfair Display (Google Fonts, open licence)"
       ],
-      "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on."
+      "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on. Sean's current favourite for titles (6 Dec 2026) is Abril Display Black in sentence case rather than ALL CAPS, so use Alternate Gothic less across carousels and pages; this is a preference, not yet a rule."
     }
   },
   "shape": {
@@ -104,7 +104,18 @@
       "full-bleed pink or black page"
     ],
     "fill": "flat colour only: no gradients, no glow, no drop shadows",
-    "note": "Shapes may frame or sit behind a layout but must not contain text."
+    "note": "Shapes may frame or sit behind a layout and may carry the web address on a closing slide (decided 5 Dec 2026). Tilts (15 to 17 degrees) belong to the magazine; online a rare accent, never on link buttons.",
+    "link_button": {
+      "default": "slanted band: flat pink band across the foot, one slanted cut (left edge 100 px below the right edge), address in Alternate Gothic No2 capitals at the 60 px left margin, black circle with pink triangle at the right margin, address and circle on one centre line, 96 px row, 60 px from the bottom",
+      "on_pink_page": "band black, text paper, circle pink with black triangle",
+      "alternative": "circle arrow then the address in large capitals, no band",
+      "never": [
+        "rounded pill",
+        "tilted sticker",
+        "tilted label"
+      ],
+      "closing_slide_with_photo": "circle arrow then the address in large capitals, no band, bottom left; logo bottom right"
+    }
   },
   "social": {
     "feed_portrait": {
@@ -130,7 +141,7 @@
     "logo": "pink logo (black on pink pages), top left, about 96px wide as attribution only (Sean, 4 Dec 2026; was 240-300px)"
   },
   "rules": [
-    "Text never sits inside a shape. Shapes are decorative only and stay separate from type.",
+    "Type can sit on a shape (Sean, 4 Dec 2026). Keep the contrast strong: dark type on a light shape, light type on a dark shape. Shapes can also sit behind or beside type.",
     "The magazine's tilted tags (FEATURE, OPINION) are text on a wedge. Do not recreate them in generated assets. Set labels as plain text on the black background.",
     "Flat colour only: no gradients, no drop shadows. (Pin glow is allowed on the web map only.)",
     "One typeface family per asset for text, pink for emphasis, paper (#F1E8F3) for body on black."
@@ -267,7 +278,7 @@
       "display": "Alternate Gothic No2",
       "text": "Abril Text",
       "logo": "Druk XX Cond Super (logo only)",
-      "files": "Font files are held by Sean Adams on request"
+      "files": "~/shownotes-map/fonts/adobe (Abril Text), Alternate Gothic No2 .otf in Downloads, Druk in ~/shownotes-map/fonts/magazine"
     },
     "title_spacing": [
       "Two layouts only: statement slides anchor title and support text to the bottom margin together; number slides put label and setup at y=248 and the hero at the bottom. Nothing floats.",
@@ -301,9 +312,52 @@
       "Interactive formats (hold the dots and slide, follow the line, swipe to reveal) are claimed to raise time on post. Our dots and record could use the reveal idea."
     ],
     "not_adopted": [
-      "Highlighter boxes behind words: the kit says text never sits inside a shape.",
       "Comment-a-keyword DM funnels: not our voice, and the comment counts on those posts (25K) are inflated by automation, so their engagement is not comparable to ours.",
       "Handwritten display fonts: a third voice."
     ]
-  }
+  },
+  "tested_rules_5_dec": {
+    "doc": "type/TYPE-SCALE-AND-HIERARCHY.md section 18",
+    "body_leading": {
+      "abril_text": "48px (1.2)",
+      "roc_grotesk": "52px"
+    },
+    "list": {
+      "number_px": 56,
+      "text_px": 48,
+      "leading_px": 56
+    },
+    "logo_whites": {
+      "dis": "#F6FAF3",
+      "sn": "#F9FDF4"
+    },
+    "logo_blacks": {
+      "dis": "#020203",
+      "sn": "#000D1A (navy, intended)"
+    },
+    "blacks": {
+      "off_black": "#121211",
+      "faded_black": "#1B1B1A",
+      "navy": "#000D1A"
+    },
+    "sn_default": {
+      "face": "Abril Display Bold",
+      "black": "#1B1B1A"
+    },
+    "max_slides_instagram": 20
+  },
+  "learnings_5_dec": [
+    "footer row: bottom 96 px on the 60 px margin holds one link button or credit; main block ends 48 px above it",
+    "tilts are for print; online a rare accent; link buttons and credits never tilt",
+    "rhythm: alternate surfaces, never three text slides in a row, logo not on every slide",
+    "photographs can be tinted in one brand colour",
+    "photograph above colour block takes half the card",
+    "closing slide: slanted band default, circle arrow with address when a photograph is present",
+    "title and its text stay together: 48 px apart, one alignment",
+    "frame lines 19 px wide, inset 16 px, at least 24 px clear of letters and discs",
+    "slide 2 works alone: names its subject, one idea, never starts with and or so",
+    "one logo position per carousel, on the grid margin, never over a face; credit Abril Text Bold 36 px at the foot",
+    "body leading 1.2; 24 px grid rows; title gap 48 px; body full width 960 px; layers shapes, pictures, text, logo",
+    "closing slide: link button bottom left, logo bottom right; split layouts half width; Druk for one to three words; O and 0 discs optional, off by default"
+  ]
 }

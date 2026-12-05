@@ -1,5 +1,5 @@
 DROWNED IN SOUND and SHOWNOTES: brand kit for web design
-Prepared 2 November 2026
+Prepared 4 December 2026
 
 START HERE: DiS-and-SHOWNOTES-brand-kit.pdf
 
