@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="robots" content="noindex,nofollow"><script>window.__v2saved=!!(function(){try{return localStorage.getItem("make_v2")||location.hash.length>20}catch(e){return 0}})();window.__v2resume=window.__v2saved&&!/[?&]start\b/.test(location.search)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><script>window.__v2raw=(function(){try{return localStorage.getItem("make_v2")}catch(e){return null}})();window.__v2hash=location.hash;window.__v2saved=!!(function(){try{return localStorage.getItem("make_v2")||location.hash.length>20}catch(e){return 0}})();window.__v2resume=window.__v2saved&&!/[?&]start\b/.test(location.search)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Make a carousel</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -785,7 +785,7 @@ $('copyalt').onclick=e=>{let o='Alt text\n';S.slides.forEach((s,k)=>{o+='\n'+(k+
 $('link').onclick=e=>{save();copy(location.href);e.target.textContent='Copied';setTimeout(()=>e.target.textContent='Copy link to this carousel',1400)};
 const setSample=k=>{pushUndo();S.slides=SAMPLES[k]();ensureCTA();S.sel=0;Object.keys(ALT).forEach(x=>delete ALT[x]);syncAll()};
 
-try{let loaded=false;if(location.hash.length>1)loaded=loadObj(JSON.parse(decodeURIComponent(escape(atob(location.hash.slice(1))))));if(!loaded){const a=localStorage.getItem('make_v2');if(a)loadObj(JSON.parse(a))}}catch(e){}
+try{let loaded=false;const __h=window.__v2hash||'';if(__h.length>1)loaded=loadObj(JSON.parse(decodeURIComponent(escape(atob(__h.slice(1))))));if(!loaded){const a=window.__v2raw;if(a)loadObj(JSON.parse(a))}}catch(e){}
 drawObjs();syncEditor();try{if(window.__h0)showStep(2);else{const sv=localStorage.getItem('make_v2');if(sv){let n=0;try{n=(JSON.parse(sv).slides||[]).length}catch(e){}if(!n){const m=sv.match(/slides/);n=m?1:0}const cb=$('contbar');if(cb){cb.style.display='';$('contn').textContent=n>1?(n+' slides'):'your slides';$('contgo').onclick=()=>showStep(2)}}}}catch(e){}
 Promise.all(Object.values(FACES).map(f=>document.fonts.load('100px '+f.css)).concat([document.fonts.load('700 40px AT'),document.fonts.load('700 40px RG')])).then(()=>document.fonts.ready).then(()=>{render();go(S.sel)});
 render();
