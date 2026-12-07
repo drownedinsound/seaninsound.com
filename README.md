@@ -33,8 +33,6 @@ All images and data files live in `/assets/`:
 - `huck-article-screenshot.jpg` — Huck Magazine Issue 82
 - `LABEL_DISCOGRAPHY.md` — source data for Releases section
 - `TIMELINE_DATA.md` — source data for timeline
-- `LINKS_REFERENCE.md` — all URLs referenced on the site
-- `CLAUDE_CODE_BRIEF_seaninsound.md` — original build brief
 
 ## Key sections (in order)
 

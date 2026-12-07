@@ -3,3 +3,12 @@ Thumbs.db
 .vscode/
 .idea/
 node_modules/
+
+# internal working notes: kept on disk, not published
+assets/CLAUDE_CODE_BRIEF_seaninsound.md
+assets/manifesto-holding-copy.md
+assets/LINKS_REFERENCE.md
+assets/instagram_carousel_research_2026.md
+assets/DiS_Final_Verified_Statistics.md
+CLAUDE.md
+.claude/launch.json
