@@ -10,7 +10,7 @@ FOLDERS
                              around the wordmark). The files ending -cropped have the empty space trimmed off (4202 x 678, 6.2 : 1).
   colour/                    brand.json (all colours and rules) and tokens.css (ready-to-use CSS variables)
   type/                      FONTS.md (what we use, where to get it, licences).
-  _fonts/                    Font files: Abril Text (Regular, Italic, Bold), Alternate Gothic No2, Fantail Opti.
+  _fonts/                    Font files: Abril Text (Regular, Italic, Bold), Alternate Gothic No2, Fantail Opti, Reservoir Grunge, Megascope, Emfatick NF, Buxom D.
   reference/video            Reels safe zone diagram
 
 NOT INCLUDED ON PURPOSE

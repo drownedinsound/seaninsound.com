@@ -20,7 +20,7 @@
     },
     "paper": {
       "hex": "#F1E8F3",
-      "use": "Body text on black or pink pages (a very slightly lilac off-white)."
+      "use": "Body text on black or pink pages (a very slightly lilac off-white). Also works as a page background (lilac) beside black, pink and off-white; it is a maker page option for DiS and SHOWNOTES (Sean, 7 Dec 2026)."
     },
     "white": {
       "hex": "#FFFFFF",
@@ -72,11 +72,12 @@
       "known": [
         "BT Super Seventy (cover, Spread Like Wildfire)",
         "Becker Gothics Concave (Flower Power With Punch)",
-        "Megascope (Manic Memories)",
-        "Buxom (page 8-9)",
-        "Emfatick NF (Pitch Perfect)",
+        "Megascope (Manic Memories; also a maker title option, file in _fonts)",
+        "Buxom D (page 8-9; also a maker title option, file in _fonts)",
+        "Emfatick NF (Pitch Perfect; also a maker title option, file in _fonts)",
         "Gikit trial (Post-Shownotes)",
-        "Fantail Opti (SHOWNOTES carousel option, file FantailOpti.otf in _fonts, added 7 Dec 2026)"
+        "Fantail Opti (SHOWNOTES carousel option, file FantailOpti.otf in _fonts, added 7 Dec 2026)",
+        "Reservoir Grunge (Drowned in Sound carousel title face, file ReservoirGrunge.ttf in _fonts, added 7 Dec 2026)"
       ]
     },
     "web-options": {
@@ -93,16 +94,32 @@
     },
     "shownotes-carousel-faces": {
       "options": [
+        "Fantail Opti (SHOWNOTES default)",
         "Abril Display Bold",
         "Abril Display Black",
-        "Abril Text Bold",
-        "Fantail Opti",
+        "Abril Text Regular, Italic and Bold",
+        "Reservoir Grunge",
+        "Megascope",
+        "Emfatick NF",
+        "Buxom D (large single words only)",
         "Druk XX Condensed Super (numbers and one short word only)",
         "Flash SB",
         "BT Super Seventy",
         "Alternate Gothic No2"
       ],
-      "note": "Added 7 Dec 2026 (Sean): Fantail Opti and Abril Text as SHOWNOTES title faces in the carousel maker. Fantail Opti is a mixed-case western display serif; use it for short titles. Files in _fonts."
+      "note": "Updated 7 Dec 2026 (Sean). Carousel maker defaults: SHOWNOTES titles use Fantail Opti. Drowned in Sound full-photo covers use Reservoir Grunge; Polaroid and split covers use Abril Display Black (the other Abril cuts look weak as titles). Megascope suits short titles. Buxom D is hard to read small. All files in _fonts.",
+      "drowned_in_sound": [
+        "Reservoir Grunge (full-photo cover default)",
+        "Abril Display Black (Polaroid and split default)",
+        "Abril Display Bold",
+        "Abril Text Regular, Italic and Bold",
+        "Megascope",
+        "Emfatick NF",
+        "Buxom D",
+        "Fantail Opti",
+        "Alternate Gothic No2",
+        "Druk XX Condensed Super"
+      ]
     }
   },
   "shape": {
