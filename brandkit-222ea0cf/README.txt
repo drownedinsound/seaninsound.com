@@ -9,11 +9,12 @@ FOLDERS
   logos/SHOWNOTES            SHOWNOTES logo in pink, black and off-white (transparent PNG, 4500 x 4500 with empty space
                              around the wordmark). The files ending -cropped have the empty space trimmed off (4202 x 678, 6.2 : 1).
   colour/                    brand.json (all colours and rules) and tokens.css (ready-to-use CSS variables)
-  type/                      FONTS.md (what we use, where to get it, licences). No font files are included.
+  type/                      FONTS.md (what we use, where to get it, licences).
+  _fonts/                    Font files: Abril Text (Regular, Italic, Bold), Alternate Gothic No2, Fantail Opti.
   reference/video            Reels safe zone diagram
 
 NOT INCLUDED ON PURPOSE
-  Licensed font files (Druk, Abril Text, Flash SB, Alternate Gothic No2 and others). See type/FONTS.md.
+  Other licensed font files (Druk, Flash SB and the magazine headline faces). See type/FONTS.md.
   Third-party logos (Music Venue Trust). Ask Sean if you need them.
 
 CONTACT

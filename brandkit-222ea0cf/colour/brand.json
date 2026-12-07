@@ -75,7 +75,8 @@
         "Megascope (Manic Memories)",
         "Buxom (page 8-9)",
         "Emfatick NF (Pitch Perfect)",
-        "Gikit trial (Post-Shownotes)"
+        "Gikit trial (Post-Shownotes)",
+        "Fantail Opti (SHOWNOTES carousel option, file FantailOpti.otf in _fonts, added 7 Dec 2026)"
       ]
     },
     "web-options": {
@@ -89,6 +90,19 @@
         "Playfair Display (Google Fonts, open licence)"
       ],
       "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on. Sean's current favourite for titles (6 Dec 2026) is Abril Display Black in sentence case rather than ALL CAPS, so use Alternate Gothic less across carousels and pages; this is a preference, not yet a rule."
+    },
+    "shownotes-carousel-faces": {
+      "options": [
+        "Abril Display Bold",
+        "Abril Display Black",
+        "Abril Text Bold",
+        "Fantail Opti",
+        "Druk XX Condensed Super (numbers and one short word only)",
+        "Flash SB",
+        "BT Super Seventy",
+        "Alternate Gothic No2"
+      ],
+      "note": "Added 7 Dec 2026 (Sean): Fantail Opti and Abril Text as SHOWNOTES title faces in the carousel maker. Fantail Opti is a mixed-case western display serif; use it for short titles. Files in _fonts."
     }
   },
   "shape": {
