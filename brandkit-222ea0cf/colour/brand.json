@@ -82,6 +82,7 @@
     },
     "web-options": {
       "headline": [
+        "Reservoir Grunge (web direction from 7 Dec 2026, file ReservoirGrunge.ttf in _fonts; pending Raissa sign-off)",
         "League Gothic (live drownedinsound.org headers, Adobe Fonts / Google Fonts)",
         "Alternate Gothic No2 (carousel and video titles, file in _fonts)",
         "Abril Fatface (Google Fonts)"
@@ -90,7 +91,7 @@
         "Abril Text (licensed, Adobe Fonts)",
         "Playfair Display (Google Fonts, open licence)"
       ],
-      "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on. Sean's current favourite for titles (6 Dec 2026) is Abril Display Black in sentence case rather than ALL CAPS, so use Alternate Gothic less across carousels and pages; this is a preference, not yet a rule."
+      "note": "Decided 4 Dec 2026 (Sean): Playfair Display stays as a kept option, no longer a temporary stand-in. League Gothic and Alternate Gothic No2 are both options for headlines: League Gothic on the website, Alternate Gothic in carousels and video. Not yet decided which one the website settles on. Sean's current favourite for titles (6 Dec 2026) is Abril Display Black in sentence case rather than ALL CAPS, so use Alternate Gothic less across carousels and pages; this is a preference, not yet a rule. Updated 7 Dec 2026 (Sean, in the website redesign drafts): web direction is Reservoir Grunge for titles and headlines (default, fluid clamp scale: display 40-64px, head 32-48, sub 24-32, card 20-32), Abril Text for body (Playfair Display kept as a tested alternative), Abril Display Black as the secondary face, circles replacing the letter o in Large size (1.14em). Reservoir has one weight: set font-synthesis:none. League Gothic stays as the live-site fallback until the redesign ships. Pending Raissa's sign-off; not yet a rule."
     },
     "shownotes-carousel-faces": {
       "options": [
