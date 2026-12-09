@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-face="reservoir" data-title="reservoir" data-body="abril" data-circle="l" data-notes="off" data-mode="dark" data-visitor="new">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drowned in Sound</title>
+<style>
+/* DiS redesign drafts. Layout idea: full-width colour bands with one slanted cut, on a 12-column, 8px-unit grid.
+   Scale: 20 / 32 / 48 / 72 / 112 (about 1.5, snapped to 8), plus 24 for card titles, 16 labels, 14 sources. */
+@font-face{font-family:"Abril Display";src:url("disredesign/fonts/AbrilDisplay-Black.otf") format("opentype");font-weight:900;font-display:swap}
+@font-face{font-family:"Abril Text";src:url("disredesign/fonts/AbrilText-Regular.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Abril Text";src:url("disredesign/fonts/AbrilText-Italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Abril Text";src:url("disredesign/fonts/AbrilText-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"Alternate Gothic";src:url("disredesign/fonts/AlternateGothicNo2.otf") format("opentype");font-display:swap}
+@font-face{font-family:"League Gothic";src:url("disredesign/fonts/LeagueGothic.woff2") format("woff2");font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("disredesign/fonts/PlayfairDisplay.ttf") format("truetype");font-weight:400 900;font-display:swap}
+@font-face{font-family:"Emfatick NF";src:url("disredesign/fonts/EmfatickNF.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Fantail Opti";src:url("disredesign/fonts/FantailOpti.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Reservoir Grunge";src:url("disredesign/fonts/ReservoirGrunge.ttf") format("truetype");font-display:swap}
+@font-face{font-family:"Megascope";src:url("disredesign/fonts/Megascope.otf") format("opentype");font-display:swap}
+@font-face{font-family:"Buxom D";src:url("disredesign/fonts/BuxomD.ttf") format("truetype");font-display:swap}
+
+:root{
+  --black:#121211; --black-2:#1c1c1b; --paper:#F1E8F3; --pink:#E95470; --ink:#010204; --white:#fff;
+  --u:8px; --slant:64px; --gut:24px; --band:96px;
+  --f-text:"Abril Text",Georgia,serif; --f-label:"Alternate Gothic","League Gothic",Impact,sans-serif;
+  --f-head:"Abril Display","Abril Text",Georgia,serif;
+  --t-source:16px; --t-label:16px; --t-body:20px; --lh-body:32px;
+  --t-card-s:24px; --lh-card-s:32px; --t-card-l:32px; --lh-card-l:40px;
+  --t-lede:32px; --lh-lede:40px; --t-sub:48px; --lh-sub:56px; --t-head:72px; --lh-head:80px; --t-display:112px; --lh-display:112px;
+  --trk-head:-0.01em;
+  --read-bg:var(--black-2); --read-fg:var(--paper); --lab:var(--pink);
+}
+:is(html,.fp)[data-face="league"]{
+  --f-head:"League Gothic",Impact,sans-serif;
+  --t-card-s:32px; --lh-card-s:32px; --t-card-l:48px; --lh-card-l:48px;
+  --t-sub:64px; --lh-sub:64px; --t-head:96px; --lh-head:96px; --t-display:144px; --lh-display:136px; --trk-head:0;
+}
+html[data-mode="paper"]{--read-bg:var(--paper);--read-fg:var(--ink)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--black);color:var(--paper);font-family:var(--f-text);font-size:var(--t-body);line-height:var(--lh-body);padding-top:48px;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+
+/* ---------- review chrome (not part of the design) ---------- */
+.chrome{position:fixed;inset:0 0 auto 0;height:48px;z-index:100;background:#000;border-bottom:1px solid #ffffff30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 16px;font-family:var(--f-label);font-size:16px;letter-spacing:.06em;text-transform:uppercase;overflow-x:auto}
+.tabs{display:flex;gap:4px}
+.tabs a{text-decoration:none;color:var(--paper);padding:8px 16px;border-radius:0;white-space:nowrap}
+.tabs a.on{background:var(--pink);color:var(--ink)}
+.ctl{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ctl label{color:#ffffff99}
+.ctl select{font:inherit;letter-spacing:.04em;text-transform:none;background:#1c1c1b;color:var(--paper);border:1px solid #ffffff40;padding:4px 8px;margin-right:8px}
+
+/* ---------- grid ---------- */
+.wrap{width:min(1224px,calc(100% - 64px));margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:var(--gut)}
+
+/* ---------- type ---------- */
+.label{font-family:var(--f-label);font-size:var(--t-label);line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--lab);display:block}
+.display,.headline,.sub{font-family:var(--f-head);font-weight:900;letter-spacing:var(--trk-head);margin:0;text-wrap:balance}
+:is(html,.fp)[data-face="league"] .display,:is(html,.fp)[data-face="league"] .headline,:is(html,.fp)[data-face="league"] .sub{font-weight:400}
+.display{font-size:var(--t-display);line-height:var(--lh-display)}
+.headline,.head{font-size:var(--t-head);line-height:var(--lh-head)}
+.head{font-family:var(--f-head);font-weight:900;margin:0;letter-spacing:var(--trk-head);text-wrap:balance}
+:is(html,.fp)[data-face="league"] .head{font-weight:400}
+.sub{font-size:var(--t-sub);line-height:var(--lh-sub);margin-bottom:var(--u)}
+.lede{font-size:var(--t-lede);line-height:var(--lh-lede);margin:0;text-wrap:pretty}
+.source{font-size:var(--t-source);line-height:24px;margin:0}
+.band .label+.display,.band .label+.headline,.band .label+.head{margin-top:16px}
+.display+.lede,.headline+.lede{margin-top:32px}
+
+/* ---------- bands and slants ---------- */
+.band{position:relative;z-index:var(--z,1);padding-block:var(--band)}
+.band.slant{clip-path:polygon(0 0,100% 0,100% calc(100% - var(--slant)),0 100%);padding-bottom:calc(var(--band) + var(--slant))}
+.band+.band{margin-top:calc(-1 * var(--slant));padding-top:calc(var(--band) + var(--slant))}
+.b-black{background:var(--black);color:var(--paper);--lab:var(--pink)}
+.b-paper{background:var(--paper);color:var(--ink);--lab:var(--ink)}
+.b-pink{background:var(--pink);color:var(--ink);--lab:var(--ink)}
+.read{background:var(--read-bg);color:var(--read-fg)}
+html[data-mode="paper"] .read{--lab:var(--ink)}
+
+/* ---------- header ---------- */
+.site-head{position:sticky;top:48px;z-index:60;background:var(--black);border-bottom:1px solid #ffffff26}
+.head-in{display:flex;align-items:center;justify-content:space-between;height:80px;gap:24px}
+.logo{display:block;height:72px;overflow:hidden}
+.logo img{height:72px;width:auto;margin-left:-14px}
+.pillars{display:flex;gap:32px;font-family:var(--f-label);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.pillars a{text-decoration:none;color:var(--paper);padding:8px 0;border-bottom:3px solid transparent}
+.pillars a:hover,.pillars a.on{border-color:var(--pink)}
+
+/* ---------- buttons ---------- */
+.btn-row{display:flex;gap:16px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-block;font-family:var(--f-label);font-size:20px;line-height:24px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:16px 32px;border:2px solid transparent}
+.btn-pink{background:var(--pink);color:var(--ink)}
+.btn-pink:hover{background:var(--paper)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--paper);color:var(--ink)}
+.btn-line{border-color:var(--paper);color:var(--paper)}
+.btn-line:hover{background:var(--paper);color:var(--ink)}
+
+/* ---------- hero ---------- */
+.hero{align-items:end}
+.hero-top{grid-column:1/-1;margin-bottom:24px}
+.hero-low{grid-column:1/8}
+.col-hero-img{grid-column:8/13}
+.card-hero{display:block;text-decoration:none}
+.card-hero img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.card-hero .card-txt{padding-top:16px}
+
+/* ---------- cards, tiles, bento ---------- */
+.card{display:block;text-decoration:none;color:inherit}
+.card-img{overflow:hidden;background:#000}
+.card-img img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+.card:hover .card-img img{transform:scale(1.03)}
+.card-txt{padding-top:16px}
+.card h3,.card-hero h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);margin:8px 0 0;letter-spacing:var(--trk-head);text-wrap:balance}
+:is(html,.fp)[data-face="league"] .card h3,:is(html,.fp)[data-face="league"] .card-hero h3{font-weight:400}
+.card-l h3,.card-hero h3{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+.card:hover h3{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+.tiles4 .tile{grid-column:span 3}
+.tiles3 .card{grid-column:span 4}
+.tile{display:flex;flex-direction:column;gap:16px;min-height:240px;padding:32px;background:var(--black);color:var(--paper);text-decoration:none;--lab:var(--pink)}
+.tile p{margin:0}
+.tile:hover{background:var(--pink);color:var(--ink);--lab:var(--ink)}
+.bento .b-hero{grid-column:1/7;grid-row:1/3}
+.bento .b-hero{display:flex;flex-direction:column}
+.bento .b-hero .card-img{flex:1;min-height:320px}
+.bento .b-hero .card-img img{height:100%;aspect-ratio:auto}
+.bento .card:not(.b-hero){grid-column:span 3}
+.rail{display:flex;gap:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;padding:8px max(32px,calc((100% - 1224px)/2)) 16px;scroll-padding-inline:max(32px,calc((100% - 1224px)/2))}
+.rail .card{flex:0 0 436px;scroll-snap-align:start}
+.rail .label{--lab:var(--ink)}
+
+/* ---------- podcast strip, lists ---------- */
+.pod-strip{align-items:center}
+.pod-img{grid-column:1/6}
+.pod-img img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.pod-txt{grid-column:7/13}
+.pod-txt .lede{margin-top:24px}
+.eplist{list-style:none;margin:32px 0 0;padding:0;border-bottom:2px solid var(--ink)}
+.eplist a{display:grid;grid-template-columns:200px 1fr 96px;gap:var(--gut);padding:24px 8px;border-top:2px solid var(--ink);text-decoration:none;align-items:baseline}
+.eplist a:hover{background:var(--pink)}
+.ep-date,.ep-len{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase}
+.ep-title{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .ep-title{font-weight:400}
+.ep-len{text-align:right}
+.cta-row{align-items:center}
+.cta-h{grid-column:1/9}
+.cta-b{grid-column:9/13;justify-self:end}
+
+/* ---------- footer ---------- */
+.punch{font-family:var(--f-head);font-weight:900;font-size:var(--t-sub);line-height:var(--lh-sub);margin:0;max-width:900px;text-wrap:balance;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .punch{font-weight:400}
+.foot-row{display:flex;justify-content:space-between;align-items:center;gap:24px;margin:48px 0 32px;flex-wrap:wrap}
+.foot-links{display:flex;gap:32px;font-family:var(--f-label);font-size:20px;letter-spacing:.06em;text-transform:uppercase}
+.foot-links a{text-decoration:none}.foot-links a:hover{color:var(--pink)}
+.band.flat{padding-bottom:var(--band)}
+
+/* ---------- article ---------- */
+.art-head-txt{grid-column:1/11}
+.art-head-txt .lede{max-width:900px}
+.byline{display:flex;align-items:center;gap:16px;margin:32px 0 0;font-size:var(--t-body)}
+.byline .label{display:inline;color:var(--pink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.art-grid{--W:min(1224px,100vw - 64px);--col:calc((var(--W) - 11 * var(--gut)) / 12);align-items:start}
+.rail-l{grid-column:1/3;position:sticky;top:144px;display:flex;flex-direction:column;gap:8px;font-size:var(--t-source);line-height:24px}
+.rail-l a{text-decoration:none;border-bottom:1px solid currentColor;width:max-content}
+.rail-l .sp{margin-top:24px}
+.prose{grid-column:3/9;min-width:0}
+.prose p{margin:0 0 32px}
+.prose em{font-style:italic}
+.rail-r{grid-column:10/13;position:sticky;top:144px}
+.sticky-box{border-top:3px solid var(--lab);padding-top:16px;font-size:var(--t-source);line-height:24px}
+.sticky-box p{margin:8px 0 16px}
+.sticky-box .btn{font-size:16px;padding:12px 24px}
+.prose .pull{margin:16px 0 48px calc(-1 * (var(--col) + var(--gut)));width:calc(8 * var(--col) + 7 * var(--gut));padding:0}
+.pull p{font-family:var(--f-head);font-weight:900;font-size:var(--t-sub);line-height:var(--lh-sub);margin:0;color:var(--pink);text-wrap:balance;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .pull p{font-weight:400}
+html[data-mode="paper"] .pull p{color:var(--ink)}
+.note{margin:0 0 32px;padding:16px 24px;border-left:3px solid var(--pink)}
+.note p{margin:8px 0 0;font-size:var(--t-source);line-height:24px}
+.fig{margin:48px 0}
+.fig img{width:100%}
+.fig figcaption{font-size:var(--t-source);line-height:24px;margin-top:8px}
+.fig-lead,.fig-full{--off:calc((100vw - var(--W)) / 2 + 2 * (var(--col) + var(--gut)));margin-left:calc(-1 * var(--off));width:100vw;margin-top:0;margin-bottom:48px}
+.fig-lead{margin-top:-8px}
+.fig-lead img,.fig-full img{aspect-ratio:21/9;object-fit:cover}
+.fig-lead figcaption,.fig-full figcaption{padding-left:var(--off)}
+.fig-wide{margin-left:calc(-1 * (var(--col) + var(--gut)));width:calc(8 * var(--col) + 7 * var(--gut))}
+
+/* ---------- findings doc ---------- */
+.doc{background:var(--paper);color:var(--ink);font-size:18px;line-height:28px}
+.doc-hero{background:var(--black);color:var(--paper);padding:96px 0 112px;--lab:var(--pink)}
+.docwrap{width:min(1080px,calc(100% - 48px));margin-inline:auto}
+.doc-hero .docwrap{padding:0}
+.doc-h1{font-family:var(--f-head);font-weight:900;font-size:var(--t-head);line-height:var(--lh-head);margin:16px 0 24px;letter-spacing:var(--trk-head);text-wrap:balance}
+:is(html,.fp)[data-face="league"] .doc-h1{font-weight:400}
+.doc-lede{font-size:24px;line-height:32px;max-width:760px;margin:0}
+section.docwrap{padding:56px 0 8px;border-top:2px solid var(--ink)}
+.doc section.docwrap:first-of-type{border-top:0}
+.doc h2{font-family:var(--f-head);font-weight:900;font-size:32px;line-height:40px;margin:0 0 16px;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .doc h2{font-weight:400;font-size:40px;line-height:40px}
+.doc p{margin:0 0 16px;max-width:760px}
+.recs{padding-left:24px;margin:0 0 24px;display:grid;gap:12px;max-width:820px}
+.plain{padding-left:24px;margin:0 0 24px;display:grid;gap:8px;max-width:820px}
+.tbl{overflow-x:auto;margin:16px 0 24px}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:22px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid #01020433;white-space:nowrap}
+th{font-family:var(--f-label);font-size:16px;letter-spacing:.06em;text-transform:uppercase;border-bottom:2px solid var(--ink)}
+tr.hl td{background:var(--pink);font-weight:700}
+.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0 56px}
+.shots.three{grid-template-columns:repeat(3,1fr);margin-bottom:32px}
+.shot{margin:0;cursor:zoom-in}
+.shot img{width:100%;border:1px solid #01020440}
+.shot figcaption{font-size:13px;line-height:20px;margin-top:4px}
+.shot.zoom{position:fixed;inset:48px 0 0 0;z-index:90;background:#000e;display:grid;place-items:center;cursor:zoom-out;margin:0;padding:24px}
+.shot.zoom img{max-width:96vw;max-height:88vh;width:auto;border:0}
+.shot.zoom figcaption{color:var(--paper)}
+.specimens{display:grid;gap:0;margin:24px 0}
+.spec{padding:24px 0;border-top:1px solid #01020440}
+.spec .label{margin-bottom:8px}
+.spec p{margin:0}
+.slantdemo{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:24px 0 32px}
+.sd{position:relative;height:192px;background:var(--pink)}
+.sd::before{content:"";position:absolute;inset:0;background:var(--black);clip-path:polygon(0 0,100% 0,100% calc(100% - var(--s)),0 100%)}
+.sd span{position:relative;color:var(--paper);font-family:var(--f-label);font-size:16px;letter-spacing:.06em;text-transform:uppercase;display:block;padding:16px}
+
+/* ---------- smaller screens ---------- */
+@media (max-width:900px){
+  :root{--t-lede:24px;--lh-lede:32px;--t-sub:32px;--lh-sub:40px;--t-head:48px;--lh-head:56px;--t-display:56px;--lh-display:56px;--band:64px;--slant:32px;--t-card-s:24px;--t-card-l:24px;--lh-card-l:32px}
+  :is(html,.fp)[data-face="league"]{--t-sub:48px;--lh-sub:48px;--t-head:64px;--lh-head:64px;--t-display:96px;--lh-display:88px;--t-card-s:32px;--t-card-l:32px;--lh-card-l:32px}
+  .pillars{display:none}
+  .hero-top,.hero-low,.col-hero-img,.pod-img,.pod-txt,.cta-h,.cta-b,.art-head-txt,.rail-l,.prose,.rail-r{grid-column:1/-1}
+  .tiles4 .tile{grid-column:span 6}.tiles3 .card{grid-column:1/-1}
+  .bento .b-hero{grid-column:1/-1;grid-row:auto}.bento .card:not(.b-hero){grid-column:span 6}
+  .rail-l,.rail-r{position:static}
+  .prose .pull,.fig-wide{margin-left:0;width:100%}
+  .fig-lead,.fig-full{margin-left:calc(-1 * (100vw - 100%) / 2);width:100vw}
+  .fig-lead figcaption,.fig-full figcaption{padding-left:32px}
+  .eplist a{grid-template-columns:1fr;gap:4px}.ep-len{text-align:left}
+  .shots{grid-template-columns:repeat(2,1fr)}.shots.three,.slantdemo{grid-template-columns:1fr}
+  .chrome .ctl label{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.foot-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.foot-logo{grid-column:1/3;width:160px;height:auto;margin:-24px 0 0 -22px}
+.foot-top .punch{grid-column:3/13}
+@media (max-width:900px){.foot-logo{grid-column:1/-1;width:96px}.foot-top .punch{grid-column:1/-1}}
+
+/* ---------- v2: editorial hierarchy, depth modules, three homepage concepts ---------- */
+html[data-visitor="returning"] .orient-full{display:none}
+.orient-slim{display:none}
+html[data-visitor="returning"] .orient-slim{display:block}
+.since{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;color:var(--pink);white-space:nowrap}
+.head-in .logo-wrap{display:flex;align-items:center;gap:16px}
+
+/* card anatomy: kicker with rule, image, headline, dek, byline */
+.kick{display:flex;align-items:center;gap:12px;font-family:var(--f-label);font-size:var(--t-label);line-height:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--lab)}
+.kick::after{content:"";flex:1;height:2px;background:currentColor}
+.story{display:block;text-decoration:none;color:inherit}
+.story-img{overflow:hidden;background:#000;margin-top:16px}
+.story-img img{width:100%;aspect-ratio:3/2;object-fit:cover;transition:transform .3s}
+.story:hover .story-img img{transform:scale(1.03)}
+.story h3{font-family:var(--f-head);font-weight:900;margin:16px 0 0;letter-spacing:var(--trk-head);text-wrap:balance}
+:is(html,.fp)[data-face="league"] .story h3{font-weight:400}
+.story:hover h3{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+.story .dek{margin:16px 0 0;font-size:var(--t-body);line-height:var(--lh-body);text-wrap:pretty}
+.story .by{margin:16px 0 0;font-family:var(--f-label);font-size:var(--t-label);line-height:16px;letter-spacing:.06em;text-transform:uppercase}
+.t1 h3{font-size:var(--t-head);line-height:var(--lh-head)}
+.t1 .dek{font-size:var(--t-lede);line-height:var(--lh-lede)}
+.t1 .story-img img{aspect-ratio:16/10}
+.t2 h3{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+.t3{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start}
+.t3 .story-img{margin:0;grid-row:1/5}
+.t3 .story-img img{aspect-ratio:1/1}
+.t3 h3{font-size:var(--t-card-s);line-height:var(--lh-card-s);margin-top:8px}
+.t3 .kick,.t3 h3,.t3 .dek,.t3 .by{grid-column:2}
+.t3 .story-txt{display:block}
+.stack{display:grid;gap:0}
+.stack>*{padding:24px 0;border-top:2px solid currentColor}
+.stack>*:first-child{border-top:0;padding-top:0}
+.row4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.lead-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut)}
+.lead-grid .main{grid-column:1/8}
+.lead-grid .side{grid-column:9/13}
+
+/* section header: double rule, title, MORE tab */
+.sec-h{display:flex;justify-content:space-between;align-items:center;border-top:6px double currentColor;padding-top:16px;margin-bottom:32px;gap:24px}
+.sec-h .sub{margin:0}
+.more{position:relative;background:var(--pink);color:var(--ink);font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:8px 24px;white-space:nowrap}
+.more::after{content:"";position:absolute;left:50%;top:100%;margin-left:-8px;border:8px solid transparent;border-top-color:var(--pink);border-bottom:0}
+.more:hover{background:var(--ink);color:var(--paper)}
+.more:hover::after{border-top-color:var(--ink)}
+
+/* orientation */
+.orient .display{max-width:1100px}
+.orient .lede{max-width:900px;margin-top:32px}
+.counters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin-top:64px;border-top:2px solid currentColor;padding-top:24px}
+.counters b{display:block;font-family:var(--f-head);font-weight:900;font-size:var(--t-sub);line-height:var(--lh-sub);letter-spacing:var(--trk-head);color:var(--pink)}
+:is(html,.fp)[data-face="league"] .counters b{font-weight:400}
+.counters span{display:block;font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.slim{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+.slim p{margin:0}
+.slim .btn{font-size:16px;padding:12px 24px}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut)}
+.route{display:flex;flex-direction:column;gap:16px;padding:32px;background:var(--black);color:var(--paper);--lab:var(--pink)}
+.route h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-l);line-height:var(--lh-card-l);margin:0;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .route h3{font-weight:400}
+.route p{margin:0}
+.route .btn{align-self:flex-start;margin-top:auto}
+.route .story{margin-top:8px}
+.mast{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;border-bottom:2px solid currentColor;padding-bottom:16px}
+.mast .label{display:inline;color:var(--pink)}
+
+/* chips, finder */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+.chip{border:2px solid currentColor;padding:8px 16px;font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:inherit}
+.chip:hover{background:var(--pink);color:var(--ink);border-color:var(--pink)}
+.finder{display:flex;gap:8px;margin-top:24px;flex-wrap:wrap}
+.finder input{font:inherit;font-size:var(--t-body);padding:14px 16px;border:2px solid var(--ink);background:transparent;color:inherit;min-width:260px;flex:1;max-width:420px}
+.finder input::placeholder{color:inherit;opacity:1}
+.finder .btn{padding:16px 32px}
+
+/* rooms (concept C) */
+.room{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:start}
+.room-l{grid-column:1/5}
+.room-r{grid-column:5/13}
+.room-l .head{margin-top:16px}
+.room-l p{margin:24px 0 0}
+.numbered{list-style:none;margin:0;padding:0;counter-reset:n}
+.numbered li{counter-increment:n;display:grid;grid-template-columns:64px 1fr;gap:16px;padding:16px 0;border-top:2px solid currentColor}
+.numbered li::before{content:counter(n);font-family:var(--f-head);font-weight:900;font-size:var(--t-sub);line-height:var(--lh-sub);color:var(--pink)}
+.numbered a{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);text-decoration:none;letter-spacing:var(--trk-head)}
+.numbered a:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* greatest hits, word cloud */
+.gh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut) var(--gut)}
+.gh-card{display:block;text-decoration:none;color:inherit;padding:24px 0 0}
+.gh-card .n{display:block;font-family:var(--f-head);font-weight:900;font-size:var(--t-sub);line-height:var(--lh-sub);color:var(--pink);margin-top:8px}
+:is(html,.fp)[data-face="league"] .gh-card .n{font-weight:400}
+.gh-card h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);margin:8px 0 0;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .gh-card h3{font-weight:400}
+.gh-card:hover h3{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+.b-paper .gh-card .n{color:var(--ink)}
+.cloud{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:center;margin:64px 0 0;padding:0;list-style:none}
+.cloud li{font-family:var(--f-head);font-weight:900;letter-spacing:var(--trk-head);line-height:1.1}
+:is(html,.fp)[data-face="league"] .cloud li{font-weight:400}
+.cloud .c1{font-size:var(--t-body)}.cloud .c2{font-size:var(--t-card-l)}.cloud .c3{font-size:var(--t-sub)}
+.cloud .p{color:var(--pink)}
+.cloud-h{text-align:center;margin-top:64px}
+
+/* findings v2 */
+.site{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;padding:32px 0;border-top:2px solid var(--ink);align-items:start}
+.site .shots-col{display:grid;gap:12px}
+.site .shots-col img{width:100%;border:1px solid #01020440}
+.site h3{font-family:var(--f-head);font-weight:900;font-size:32px;line-height:40px;margin:0 0 8px;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .site h3{font-weight:400;font-size:40px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.stats span{border:2px solid var(--ink);padding:4px 12px;font-family:var(--f-label);font-size:16px;letter-spacing:.06em;text-transform:uppercase}
+.stats span.hl{background:var(--pink)}
+.site p{margin:0 0 12px}
+.site .seq{font-size:16px;line-height:24px}
+.site .lesson{border-left:4px solid var(--pink);padding-left:16px;font-weight:700}
+.callout{background:var(--black);color:var(--paper);padding:32px;margin:24px 0;max-width:none}
+.callout p{max-width:none}
+pre.code{background:var(--black);color:var(--paper);padding:24px;overflow-x:auto;font-size:15px;line-height:24px;margin:16px 0 24px}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:16px 0 40px}
+@media (max-width:900px){
+ .row4,.row3,.routes,.gh{grid-template-columns:1fr}.counters{grid-template-columns:repeat(2,1fr)}
+ .lead-grid .main,.lead-grid .side,.room-l,.room-r{grid-column:1/-1}.site{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr)}
+}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut)}
+.more-row{display:flex;justify-content:flex-end;margin-top:48px;padding-bottom:16px}
+.gh4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gh-card .kick{margin-bottom:0}
+.b-paper .kick{color:var(--ink)}
+.b-pink .kick{color:var(--ink)}
+@media (max-width:900px){.gh4,.row2{grid-template-columns:1fr}}
+.route .kick{color:var(--pink)}
+.b-black .kick,.b-black .gh-card .kick{color:var(--pink)}
+.route-link{display:block;font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);letter-spacing:var(--trk-head);text-decoration:none;color:inherit;border-top:2px solid var(--paper);padding-top:16px}
+:is(html,.fp)[data-face="league"] .route-link{font-weight:400}
+.route-link:hover{text-decoration:underline;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:6px}
+
+/* podcast page, after seaninsound.com/podcast: League Gothic capitals, full-bleed hero, guest wall */
+.pod .pod-h1,.pod .pod-h2,.pod .guestwall span,.pod .theme h3,.pod .show h3{font-family:var(--f-label);font-weight:400;text-transform:uppercase;letter-spacing:.01em}
+.pod .pod-h1{font-size:112px;line-height:104px;color:var(--pink);margin:0;max-width:900px}
+.pod .pod-h2{font-size:72px;line-height:72px;margin:16px 0 32px}
+.pod .pod-h2.pink{color:var(--pink)}
+.pod-hero{position:relative;min-height:760px;display:flex;align-items:flex-end}
+.pod-hero-img{position:absolute;inset:0;background-size:cover;background-position:center 30%;opacity:.55}
+.pod-hero-in{position:relative;padding-top:160px;padding-bottom:48px}
+.pod-hero .lede{margin:24px 0 0}
+.pod-credits{display:flex;gap:64px;margin:32px 0;flex-wrap:wrap}
+.pod-credits p{margin:8px 0 0;font-family:var(--f-label);font-size:24px;line-height:32px;letter-spacing:.04em;text-transform:uppercase}
+.pod .sl{color:var(--pink);padding:0 8px}
+.pod-shows{margin:32px 0 0;font-size:16px;line-height:24px}
+.tag{font-style:normal;font-family:var(--f-label);font-size:16px;letter-spacing:.06em;text-transform:uppercase;background:var(--pink);color:var(--ink);padding:2px 8px;margin-left:8px}
+.hostpair figure{margin:0}
+.hostpair img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.hostpair figcaption{font-family:var(--f-label);font-size:24px;line-height:32px;letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+.counters.c3{grid-template-columns:repeat(3,minmax(0,1fr));border-top-color:var(--ink)}
+.b-pink .counters b{color:var(--ink)}
+.guestwall{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 24px}
+.guestwall .g{text-decoration:none;color:inherit;display:block}
+.guestwall img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.guestwall span{display:block;font-size:24px;line-height:32px;margin-top:8px;letter-spacing:.04em}
+.themes .theme{display:block;text-decoration:none;color:inherit;background:var(--black);color:var(--paper)}
+.themes .theme img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block}
+.themes .theme div{padding:24px}
+.themes .theme h3{color:var(--pink);font-size:48px;line-height:48px;margin:0 0 16px}
+.themes .theme p{margin:0;font-size:var(--t-body);line-height:var(--lh-body)}
+.shows .show{text-decoration:none;color:inherit;display:block}
+.shows .show img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
+.shows .show h3{font-size:32px;line-height:40px;margin:16px 0 8px}
+.shows .show p{margin:0}
+.latest{align-items:start}
+.support{max-width:900px}
+@media (max-width:900px){.guestwall{grid-template-columns:repeat(2,1fr)}.pod .pod-h1{font-size:72px;line-height:72px}}
+
+/* podcasts B: brand kit version (Abril Display, sentence case, flat bands, bento, one hero per band) */
+.kit-hero{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.kit-hero-txt{grid-column:1/7}
+.kit-hero-tile{grid-column:8/13;position:relative;display:block;text-decoration:none;color:var(--ink);background:var(--pink);overflow:hidden}
+.kit-hero-tile img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.kit-wedge{position:absolute;left:0;right:0;bottom:0;background:var(--paper);color:var(--ink);padding:32px 24px 24px;clip-path:polygon(0 48px,100% 0,100% 100%,0 100%)}
+.kit-wedge .label{display:block;color:var(--ink)}
+.kit-wedge h2{font-family:var(--f-head);font-weight:900;font-size:32px;line-height:40px;margin:8px 0 0;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .kit-wedge h2{font-weight:400}
+.kit-statement{font-family:var(--f-head);font-weight:900;font-size:var(--t-head);line-height:var(--lh-head);letter-spacing:var(--trk-head);margin:16px 0 0;max-width:1000px;color:var(--ink)}
+:is(html,.fp)[data-face="league"] .kit-statement{font-weight:400}
+.kit-lede{max-width:760px;margin-top:32px;color:var(--ink)}
+.b-pink .kick{color:var(--ink)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:216px;gap:var(--gut)}
+.bento .bt{position:relative;overflow:hidden;display:block;text-decoration:none;color:var(--paper);background:#000}
+.bento .bt img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.bento .bt:hover img{transform:scale(1.04)}
+.bento .bt.big{grid-column:span 2;grid-row:span 2}
+.bento .bt.wide{grid-column:span 2}
+.bento .bt-name{position:absolute;left:0;bottom:0;background:var(--pink);color:var(--ink);font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;padding:8px 16px}
+.themes-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--gut)}
+.themes-list li{border-top-color:var(--ink)}
+.themes-list li::before{color:var(--ink)}
+.themes-list p{margin:8px 0 0}
+@media (max-width:900px){.kit-hero-txt,.kit-hero-tile{grid-column:1/-1}.bento{grid-template-columns:repeat(2,1fr)}.themes-list{grid-template-columns:1fr}}
+.pod-hero.on-photo .pod-hero-img{opacity:.8;background-position:center 38%}
+.pod-hero.on-photo .pod-h1{color:var(--paper)}
+.pod-hero.on-photo .sl{color:var(--paper)}
+
+/* trend charts */
+.charts .chart{margin:48px 0;max-width:900px}
+.chart h3{font-family:var(--f-head);font-weight:900;font-size:32px;line-height:40px;margin:8px 0 16px;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .chart h3{font-weight:400;font-size:40px}
+.ch-d{max-width:720px;margin:0 0 24px}
+.ch-n{font-size:16px;line-height:24px;margin:16px 0 0}
+.ch-k .kick{color:var(--ink)}
+.hbars{display:grid;gap:6px}
+.hb{display:grid;grid-template-columns:200px minmax(0,1fr) 72px;gap:16px;align-items:center;font-size:16px;line-height:24px}
+.hb-n{text-align:right}
+.hb.hl .hb-n,.hb.hl .hb-v{font-weight:700}
+.hb-t{position:relative;display:block;height:20px}
+.hb-t i{position:absolute;left:0;top:0;height:20px;border-radius:0 4px 4px 0;display:block}
+.hb-v{font-variant-numeric:tabular-nums}
+.ch-band{position:absolute;top:-4px;bottom:-4px;background:#E95470;opacity:.22;display:block}
+.ch-band.inline{position:static;display:inline-block;width:32px;height:14px;vertical-align:middle}
+.svgc{width:100%;height:auto;max-width:760px;display:block}
+.stat-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gut);margin:32px 0}
+.stat-tile{border-top:4px solid var(--ink);padding-top:16px}
+.stat-tile b{display:block;font-family:var(--f-head);font-weight:900;font-size:48px;line-height:56px;color:var(--ink);letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .stat-tile b{font-weight:400;font-size:64px}
+.stat-tile span{display:block;font-size:16px;line-height:24px;margin-top:8px}
+@media (max-width:900px){.stat-row{grid-template-columns:repeat(2,1fr)}.hb{grid-template-columns:120px minmax(0,1fr) 56px}}
+.tabs .tg{color:var(--pink);padding:8px 4px 8px 16px;text-transform:uppercase;letter-spacing:.04em}
+.tabs a{padding:8px 12px}
+.tbl tr.hl td{background:rgba(233,84,112,.18)}
+.do{border-left:6px solid var(--pink);background:rgba(233,84,112,.12);padding:16px 24px;margin:24px 0;max-width:900px}
+.do>b{display:block;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em;font-size:16px;line-height:24px;margin-bottom:8px}
+.do p,.do ul{margin:0}
+.do ul{padding-left:24px}
+.do li{margin:8px 0}
+.doit{font-weight:700;color:var(--pink)}
+/* kit tab */
+.kv-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gut);margin:24px 0;max-width:1000px}
+.kv-sw{padding:24px;min-height:200px;display:flex;flex-direction:column;gap:8px;border:1px solid #00000030}
+.kv-sw b{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em;font-size:24px;line-height:32px}
+.kv-sw span{font-size:20px;line-height:32px;font-weight:700}
+.kv-sw p{margin:0;font-size:16px;line-height:24px}
+.kv-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;height:96px;margin:24px 0 8px;max-width:1224px}
+.kv-grid i{background:#E95470;opacity:.35;display:block}
+.kv-btns{display:flex;flex-direction:column;gap:24px;margin:24px 0;max-width:760px}
+.kv-btn{display:flex;align-items:center;justify-content:space-between;height:96px;padding:0 32px 0 32px;background:#E95470;color:#010204;text-decoration:none;font-family:var(--f-label);text-transform:uppercase;letter-spacing:.06em;font-size:32px;line-height:32px;clip-path:polygon(0 100%,0 32px,100% 0,100% 100%)}
+.kv-btn span{margin-top:24px}
+.kv-btn .kv-c{width:56px;height:56px;border-radius:50%;background:#010204;position:relative;margin-top:24px;flex:none}
+.kv-btn .kv-c:after{content:"";position:absolute;left:21px;top:16px;border-left:18px solid #E95470;border-top:12px solid transparent;border-bottom:12px solid transparent}
+.kv-btn.on-pink{background:#010204;color:#F1E8F3}
+.kv-btn.on-pink .kv-c{background:#E95470}
+.kv-btn.on-pink .kv-c:after{border-left-color:#010204}
+@media (max-width:900px){.kv-swatches{grid-template-columns:1fr 1fr}}
+.kv-car{display:flex;gap:24px;overflow-x:auto;padding:8px 0 24px;margin:24px 0}
+.kv-car figure{margin:0;flex:0 0 300px}
+.kv-car img{width:300px;height:400px;object-fit:cover;display:block;border:1px solid #00000030}
+.kv-car figcaption{font-size:16px;line-height:24px;margin-top:12px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gut);align-items:start}
+.feat .story-img{margin:0}
+.feat .feat-t h3{font-size:var(--t-sub);line-height:var(--lh-sub);margin:16px 0 0}
+.feat .feat-t .kick{display:flex}
+.b-black .eplist,.b-black .eplist a{border-color:#F1E8F355}
+.b-black .eplist a:hover{color:var(--ink)}
+@media (max-width:900px){.feat{grid-template-columns:1fr}}
+
+/* ---------- 6 Dec: first screen with a story window ---------- */
+.orient-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:48px;align-items:start}
+.orient-l{grid-column:1/8}
+.orient-l .headline{max-width:none}
+.orient-l .lede{font-size:var(--t-body);line-height:var(--lh-body);margin-top:24px;max-width:none}
+.orient-c{grid-column:1/-1}
+.orient-c .counters{margin-top:0}
+.window{grid-column:9/13;display:block;text-decoration:none;background:var(--pink);color:var(--ink);padding:24px 24px 32px;transform:none}
+.window-pic{border:2px solid var(--ink);background:#000}
+.window-pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.window .kick{display:block;margin-top:24px;font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase}
+.window h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-l);line-height:var(--lh-card-l);letter-spacing:var(--trk-head);margin:8px 0 0}
+:is(html,.fp)[data-face="league"] .window h3{font-weight:400}
+.window .by{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0}
+.window:hover{background:var(--paper)}
+@media (max-width:900px){.orient-l,.window{grid-column:1/-1}}
+
+.guestwall span{font-family:var(--f-label);text-transform:uppercase;letter-spacing:.04em}
+.mission-pink .display{max-width:1000px;font-size:var(--t-head);line-height:var(--lh-head)}
+.mission-pink .lede{max-width:760px;margin-top:32px}
+.window-pic img{aspect-ratio:3/2}
+.window{padding:16px 16px 24px}
+.window .kick{margin-top:16px}
+.window h3{font-size:var(--t-card-s);line-height:var(--lh-card-s)}
+.orient-l .headline{font-size:var(--t-head);line-height:var(--lh-head)}
+.orient-full{padding-top:64px}
+
+/* ---------- favourite 1: pink duotone pictures ---------- */
+.duo .story-img{background:var(--pink)}
+.duo .story-img img{filter:grayscale(1) contrast(1.15);mix-blend-mode:multiply}
+.duo .story-img img{filter:grayscale(1) brightness(1.6) contrast(.95)}
+
+/* ---------- favourite 2: circles for the letter o ---------- */
+.oc{display:inline-block;width:.54em;height:.54em;border-radius:50%;background:var(--pink);margin:0 .04em}
+.b-pink .oc{background:var(--ink)}
+.nw{white-space:nowrap}
+
+/* ---------- favourite 3: vertical split, picture left, pink panel right ---------- */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);align-items:center}
+.split-pic{grid-column:1/6}
+.split-pic img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.split-txt{grid-column:6/13;padding-left:var(--gut)}
+.mission-pink .split-txt .display{font-size:var(--t-sub);line-height:var(--lh-sub)}
+@media (max-width:900px){.split-pic,.split-txt{grid-column:1/-1;padding-left:0}}
+.split-pic{grid-column:1/7}
+.split-pic img{aspect-ratio:5/4;object-position:70% 20%}
+.split-txt{grid-column:7/13}
+@media (max-width:900px){.split-pic,.split-txt{grid-column:1/-1}}
+.oc{position:relative}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- persona fixes ---------- */
+.follow-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gut);row-gap:32px;align-items:start}
+.follow-l{grid-column:1/8}
+.follow-r{grid-column:9/13}
+.follow-l .sub{margin-top:8px}
+.follow-l p{margin:24px 0 0;max-width:640px}
+.follow .kick,.follow-r .kick{display:flex;font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+.follow-list{list-style:none;margin:16px 0 0;padding:0}
+.follow-list li{border-top:2px solid var(--ink)}
+.follow-list a{display:flex;justify-content:space-between;align-items:center;padding:16px 8px;text-decoration:none;font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);letter-spacing:var(--trk-head)}
+.follow-list a::after{content:"";border-left:10px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.follow-list a:hover{background:var(--pink)}
+.follow-list li:last-child{border-bottom:2px solid var(--ink)}
+@media (max-width:900px){.follow-l,.follow-r{grid-column:1/-1}}
+
+/* ---------- Hold room: cover left, reminder and finder right ---------- */
+.hold{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--gut);align-items:start}
+.hold-cover{grid-column:1/4;width:100%;height:auto;border:2px solid var(--ink);aspect-ratio:700/990;object-fit:cover}
+.hold-t{grid-column:4/9}
+.hold-t .sub{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+.hold-t .finder{margin-top:16px}
+.hold-t .finder input{min-width:0}
+@media (max-width:900px){.hold-cover,.hold-t{grid-column:1/-1}}
+
+.start-here{display:block;margin-top:32px;padding:24px;border:2px solid var(--pink);text-decoration:none}
+.start-here .label{display:block;color:var(--pink)}
+.start-here b{display:block;font-family:var(--f-head);font-weight:900;font-size:var(--t-card-l);line-height:var(--lh-card-l);letter-spacing:var(--trk-head);margin:8px 0 12px}
+:is(html,.fp)[data-face="league"] .start-here b{font-weight:400}
+.start-here:hover{background:var(--pink);color:var(--ink)}
+.start-here:hover .label{color:var(--ink)}
+.orient-note{margin:16px 0 0;font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+
+/* ---------- web button after the carousel swipe cue: flat box, caps label, small solid triangle ---------- */
+.btn{display:inline-flex;align-items:center;gap:16px}
+.btn::after{content:"";flex:none;border-left:12px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent}
+.site .btn::after,.slim .btn::after,.sticky-box .btn::after,.finder .btn::after{border-left-width:9px;border-top-width:6px;border-bottom-width:6px}
+.btn-line{border-width:2px}
+
+/* ---------- Home D: record crate cards, after the carousel news slide ---------- */
+.hero-d{max-width:none}
+.hero-d .headline{max-width:820px}
+.hero-d .lede{max-width:760px}
+.crate-tabs{display:flex;gap:8px;border-bottom:2px solid var(--ink);margin-top:32px}
+.crate-tabs button{font-family:var(--f-label);font-size:20px;line-height:24px;letter-spacing:.06em;text-transform:uppercase;padding:16px 24px;margin-bottom:-2px;background:transparent;color:var(--ink);border:2px solid var(--ink);border-bottom-color:transparent;cursor:pointer}
+.crate-tabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.crate-tabs button:hover:not(.on){background:var(--pink)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:64px var(--gut);margin-top:64px;align-items:stretch}
+.ccard{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--pink)}
+.ccard.nopic{margin-top:0}
+.cc-pic img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.cc-pink{position:relative;flex:1;display:flex;flex-direction:column;background:var(--pink);padding:48px 24px 24px}
+.cc-tab{position:absolute;left:24px;top:-32px;height:32px;padding:0 16px;display:flex;align-items:center;background:var(--pink);font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase}
+.ccard.nopic .cc-pink{padding-top:48px}
+.ccard h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-l);line-height:var(--lh-card-l);letter-spacing:var(--trk-head);margin:0}
+:is(html,.fp)[data-face="league"] .ccard h3{font-weight:400}
+.cc-dek{font-family:var(--f-text);font-weight:700;font-size:var(--t-body);line-height:var(--lh-body);margin:16px 0 0}
+.cc-foot{margin-top:auto;padding-top:32px;display:flex;justify-content:space-between;align-items:flex-end}
+.cc-logo{height:56px;width:auto;filter:brightness(0)}
+.cc-go{font-family:var(--f-text);font-weight:700;font-size:var(--t-body);line-height:var(--lh-body);display:inline-flex;align-items:center;gap:12px}
+.cc-go::after{content:"";border-left:14px solid currentColor;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.ccard:hover,.ccard:hover .cc-pink,.ccard:hover .cc-tab{background:var(--paper);outline:2px solid var(--ink)}
+.ccard:hover .cc-tab{outline:none}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}.crate-tabs{flex-wrap:wrap}}
+
+/* ---------- article: flat bands, no slants; lead image sits under the headline ---------- */
+.band.noslant{clip-path:none;padding-bottom:var(--band)}
+.band.noslant+.band{margin-top:0;padding-top:var(--band)}
+.band.slant+.band.noslant{margin-top:calc(-1 * var(--slant));padding-top:calc(var(--band) + var(--slant))}
+.art-top{padding-bottom:64px}
+.art-top+.band.read{padding-top:64px}
+.art-head-txt .headline{max-width:1000px}
+.art-head-txt .lede{max-width:760px}
+.art-hero{margin:64px 0 0}
+.art-hero img{width:100%;aspect-ratio:21/9;object-fit:cover;display:block}
+.art-hero figcaption{font-size:var(--t-source);line-height:24px;margin-top:8px}
+
+/* ---------- Article 2: reading column always on paper ---------- */
+.read.on-paper{--read-bg:var(--paper);--read-fg:var(--ink);--lab:var(--ink)}
+.read.on-paper .pull p{color:var(--ink)}
+.read.on-paper .rail-l a{border-bottom-color:var(--ink)}
+.read.on-paper .sticky-box{border-top-color:var(--pink)}
+.read.on-paper .note{border-left-color:var(--pink)}
+
+/* ---------- record to hear today, depth strip, trust line, inline ask ---------- */
+.trust{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0;color:var(--pink)}
+.orient-full{padding-top:32px}
+.rec-grid{align-items:center}
+.rec-cover{grid-column:1/6}
+.rec-cover img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;border:2px solid var(--ink)}
+.rec-txt{grid-column:7/13}
+.rec-by{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;margin:16px 0 0}
+.rec-txt .lede{margin:16px 0 32px}
+.yt{aspect-ratio:16/9;width:100%;border:2px solid var(--ink);background:var(--ink)}
+.yt iframe{width:100%;height:100%;border:0;display:block}
+.rec-note{margin:16px 0 0;font-size:var(--t-source);line-height:24px}
+.rec-note a{color:inherit;border-bottom:2px solid currentColor;text-decoration:none}
+.depth-rail{display:flex;gap:var(--gut);overflow-x:auto;padding:32px 0 16px;scroll-snap-type:x proximity}
+.depth-c{flex:0 0 clamp(300px,31vw,420px);margin:0;scroll-snap-align:start}
+.depth-c img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:top;display:block;border:2px solid var(--paper)}
+.depth-c figcaption{margin-top:8px;font-size:var(--t-source);line-height:24px}
+.depth-c b{font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;color:var(--pink);margin-right:8px}
+.inline-ask{margin:48px 0;padding:24px;background:var(--pink);color:var(--ink)}
+.inline-ask .label{color:var(--ink)}
+.inline-ask p{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-l);line-height:var(--lh-card-l);margin:8px 0 24px;letter-spacing:var(--trk-head)}
+:is(html,.fp)[data-face="league"] .inline-ask p{font-weight:400}
+@media (max-width:900px){.rec-cover,.rec-txt{grid-column:1/-1}}
+a.yt{display:block;position:relative;text-decoration:none;color:var(--paper)}
+a.yt img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-play{position:absolute;left:50%;top:50%;width:88px;height:88px;margin:-44px 0 0 -44px;border-radius:50%;background:var(--ink)}
+.yt-play::after{content:"";position:absolute;left:34px;top:26px;border-left:30px solid var(--pink);border-top:18px solid transparent;border-bottom:18px solid transparent}
+.yt-cap{position:absolute;left:16px;bottom:16px;padding:8px 16px;background:var(--ink);font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase}
+.rec-cover{grid-column:1/5}
+.rec-txt{grid-column:6/13}
+.record{padding-block:64px}
+.rec-txt .head{margin-top:8px}
+.rec-txt .lede{margin:16px 0 24px;max-width:none}
+.rec-txt .head{font-size:var(--t-sub);line-height:var(--lh-sub)}
+.rec-txt .lede{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+/* pull quote stays inside the text column so the sticky share rail never runs over it */
+.prose .pull{margin:16px 0 48px 0;width:100%}
+.fig-wide{margin-left:0;width:100%}
+/* compact record band: cover, text and video in one row */
+.rec-grid{align-items:center}
+.rec-cover{grid-column:1/5}
+.rec-txt{grid-column:5/9}
+.rec-vid{grid-column:9/13}
+.rec-txt .head{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+.rec-txt .lede{font-size:var(--t-body);line-height:var(--lh-body);margin:16px 0 16px}
+.record{padding-block:48px}
+@media (max-width:900px){.rec-cover,.rec-txt,.rec-vid{grid-column:1/-1}}
+
+/* ---------- extra headline faces from the carousel maker (7 Dec): single weight, so no bold ---------- */
+:is(html,.fp)[data-face="emfatick"]{--f-head:"Emfatick NF","Abril Text",Georgia,serif;--trk-head:0}
+:is(html,.fp)[data-face="fantail"]{--f-head:"Fantail Opti","Abril Text",Georgia,serif;--trk-head:0}
+:is(html,.fp)[data-face="megascope"]{--f-head:"Megascope","Abril Text",Georgia,serif;--trk-head:0;--t-card-s:24px;--lh-card-s:32px;--t-card-l:28px;--lh-card-l:36px;--t-sub:40px;--lh-sub:48px;--t-head:56px;--lh-head:64px;--t-display:80px;--lh-display:88px}
+:is(html,.fp)[data-face="reservoir"]{--f-head:"Reservoir Grunge","Abril Text",Georgia,sans-serif;--trk-head:0;--t-card-s:20px;--lh-card-s:28px;--t-card-l:24px;--lh-card-l:32px;--t-sub:32px;--lh-sub:40px;--t-head:48px;--lh-head:56px;--t-display:64px;--lh-display:72px}
+:is(html,.fp)[data-face="buxom"]{--f-head:"Buxom D","Abril Text",Georgia,serif;--trk-head:0;--t-card-s:24px;--lh-card-s:32px;--t-card-l:28px;--lh-card-l:36px;--t-sub:40px;--lh-sub:48px;--t-head:56px;--lh-head:64px;--t-display:80px;--lh-display:88px}
+:is(html,.fp):is([data-face="emfatick"],[data-face="fantail"],[data-face="megascope"],[data-face="reservoir"],[data-face="buxom"]) :is(.display,.headline,.sub,.head,.card h3,.card-hero h3,.ep-title,.punch,.pull p,.doc-h1,.doc h2,.story h3,.counters b,.ccard h3,.inline-ask p,.window h3){font-weight:400}
+
+/* article titles in Reservoir Grunge (Sean, 7 Dec): wide face, so smaller sizes; single weight */
+:is(html,.fp)[data-title="reservoir"] :is(.art-head-txt .headline,.card h3,.card-hero h3,.story h3,.ccard h3,.ep-title){font-family:"Reservoir Grunge","Abril Text",Georgia,sans-serif;font-weight:400;letter-spacing:0;text-transform:none}
+:is(html,.fp)[data-title="reservoir"] .art-head-txt .headline{font-size:48px;line-height:56px;max-width:1000px}
+:is(html,.fp)[data-title="reservoir"] .card h3,:is(html,.fp)[data-title="reservoir"] .ccard h3,:is(html,.fp)[data-title="reservoir"] .ep-title{font-size:20px;line-height:28px}
+:is(html,.fp)[data-title="reservoir"] .card-hero h3,:is(html,.fp)[data-title="reservoir"] .story h3{font-size:28px;line-height:36px}
+
+/* Faces comparison panels */
+.fp{background:var(--black);color:var(--paper);padding:48px 32px;margin:0 0 24px;border-top:4px solid var(--pink);font-family:var(--f-text)}
+.fp .fp-tag{display:flex;gap:16px;align-items:baseline;margin-bottom:24px}
+.fp .fp-tag b{font-family:var(--f-label);font-size:24px;letter-spacing:.06em;text-transform:uppercase;color:var(--pink);font-weight:400}
+.fp .fp-tag span{font-size:16px;opacity:.8}
+.fp .fp-grid{display:grid;grid-template-columns:7fr 5fr;gap:48px;align-items:start}
+.fp .headline{font-size:var(--t-display);line-height:var(--lh-display);margin:0 0 24px}
+.fp .atitle{font-size:var(--t-head);line-height:var(--lh-head);margin:24px 0 16px;font-family:var(--f-head);font-weight:900;letter-spacing:var(--trk-head)}
+.fp[data-title="reservoir"] .atitle{font-family:"Reservoir Grunge","Abril Text",serif;font-weight:400;letter-spacing:0;font-size:40px;line-height:48px}
+.fp .btns{display:flex;gap:16px;margin-top:24px}
+.fp .ccard{max-width:420px}
+.faces-intro{padding:32px;max-width:900px}
+.fp[data-title="same"] .ccard h3{font-family:var(--f-head)!important;font-weight:900!important;font-size:var(--t-card-s)!important;line-height:var(--lh-card-s)!important;letter-spacing:var(--trk-head)!important}
+.fp[data-title="same"][data-face="league"] .ccard h3,.fp[data-title="same"][data-face="emfatick"] .ccard h3,.fp[data-title="same"][data-face="fantail"] .ccard h3{font-weight:400!important}
+.fp[data-title="same"] .atitle{font-family:var(--f-head)}
+.fp[data-title="reservoir"] .ccard h3{font-family:"Reservoir Grunge","Abril Text",serif!important;font-weight:400!important;font-size:20px!important;line-height:28px!important;letter-spacing:0!important}
+
+/* body face options */
+:is(html,.fp)[data-body="playfair"]{--f-text:"Playfair Display",Georgia,serif}
+:is(html,.fp)[data-body="playfair"] body,html[data-body="playfair"] body{font-family:var(--f-text)}
+.fp{font-family:var(--f-text)}
+.fp .lede,.fp p{font-family:var(--f-text)}
+
+/* returning visitor: latest stories first */
+.orient-slim{padding-block:48px}
+.ret-top{display:flex;justify-content:space-between;align-items:center;gap:24px;margin-bottom:24px}
+.ret-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.ret-card{display:flex;flex-direction:column;gap:12px;color:var(--paper);text-decoration:none}
+.ret-card img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.ret-card h3{font-family:var(--f-head);font-weight:900;font-size:var(--t-card-s);line-height:var(--lh-card-s);margin:0;letter-spacing:var(--trk-head)}
+.ret-card:hover h3{text-decoration:underline}
+html[data-face="league"] .ret-card h3{font-weight:400}
+html[data-title="reservoir"] .ret-card h3{font-family:"Reservoir Grunge","Abril Text",serif;font-weight:400;letter-spacing:0;font-size:20px;line-height:28px}
+@media (max-width:900px){.ret-grid{grid-template-columns:1fr}.ret-top{flex-direction:column;align-items:flex-start}}
+/* circles for o in Reservoir Grunge: the face has a tall x-height, so the circle matches the podcast covers (about cap height, sitting on the baseline) */
+:is(html,.fp)[data-face="reservoir"] .oc{--oc:.98em;width:var(--oc);height:var(--oc);margin:0 .04em;vertical-align:calc(.33em - var(--oc) / 2)}
+
+.ponder{margin:24px 0;padding:24px;border-left:6px solid var(--pink);background:var(--black-2);max-width:900px}
+.ponder p{margin:8px 0 0}
+.ed-strap{padding-block:32px}
+.ed-strap-in{display:flex;justify-content:space-between;align-items:center;gap:24px}
+.ed-strap-in p{margin:0;max-width:760px}
+.ed-strap-in a:not(.btn){color:var(--paper);text-decoration:underline;text-underline-offset:4px}
+html[data-mode="paper"] .ponder{background:var(--paper);color:var(--ink)}
+/* never let the browser fake a bold or italic: Reservoir Grunge has one weight, and faux bold distorts it. Abril Display, Abril Text and Playfair ship real weights. */
+html,body,.fp{font-synthesis:none}
+
+/* round 2 (7 Dec): stats strip, dead space under slanted bands, mobile type wins over face tokens */
+.stats-lead{display:block;margin-bottom:16px}
+.counters{margin-top:0;gap:0;border-top:0;border-block:2px solid currentColor;padding:0}
+.counters>div{padding:24px;border-left:2px solid currentColor}
+.counters>div:first-child{border-left:0;padding-left:0}
+.orient-c{margin-top:16px}
+.orient-note{margin-top:12px;text-align:right}
+.band.slant.ed-strap{padding-block:16px calc(var(--slant) + 16px)}
+.band.slant.orient-full{padding-bottom:calc(var(--slant) + 32px)}
+.pod-hero{min-height:0}
+.pod-hero-in{padding-top:64px}
+@media (max-width:900px){
+  html[data-face="reservoir"],html[data-face="buxom"]{--t-head:32px;--lh-head:40px;--t-display:40px;--lh-display:48px;--t-sub:24px;--lh-sub:32px}
+  html[data-title="reservoir"] .art-head-txt .headline{font-size:32px;line-height:40px;overflow-wrap:anywhere}
+  .counters>div:nth-child(2n+1){border-left:0;padding-left:0}
+  .counters>div:nth-child(n+3){border-top:2px solid currentColor}
+  .fp-grid{grid-template-columns:1fr}
+}
+@media (max-width:600px){.head-in .since{display:none}.head-in .btn{font-size:16px;padding:12px 16px}}
+/* stacked story lists: no divider above each row, the rule beside the date is enough (Sean, 7 Dec) */
+.stack>*{border-top:0;padding:16px 0 24px}
+.story h3,.card h3,.ccard h3,.ret-card h3{overflow-wrap:anywhere;hyphens:auto}
+
+/* artists: four big names, then an expander (Sean, 7 Dec) */
+.guestwall.feat4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.guestwall.feat4 span{font-size:32px;line-height:40px;margin-top:12px}
+.more-artists{margin-top:32px}
+.more-artists summary{list-style:none;cursor:pointer}
+.more-artists summary::-webkit-details-marker{display:none}
+.more-artists[open] summary::after{transform:rotate(90deg)}
+.more-artists .guestwall{margin-top:32px}
+@media (max-width:900px){.guestwall.feat4{grid-template-columns:repeat(2,1fr)}.guestwall.feat4 span{font-size:24px;line-height:32px}}
+
+/* ---------- adaptive Reservoir Grunge scale (Sean, 7 Dec): one face everywhere, sizes flow with the screen ---------- */
+html[data-face="reservoir"]{
+  --t-display:clamp(40px,5.2vw,64px);--lh-display:clamp(48px,6.2vw,72px);
+  --t-head:clamp(32px,3.8vw,48px);--lh-head:clamp(40px,4.6vw,56px);
+  --t-sub:clamp(24px,2.6vw,32px);--lh-sub:clamp(32px,3.2vw,40px);
+  --t-card-l:clamp(24px,2.4vw,32px);--lh-card-l:clamp(32px,3vw,40px);
+  --t-card-s:clamp(20px,1.8vw,24px);--lh-card-s:clamp(28px,2.4vw,32px);
+}
+html[data-title="reservoir"] .art-head-txt .headline{font-size:var(--t-head);line-height:var(--lh-head)}
+html[data-title="reservoir"] .card h3,html[data-title="reservoir"] .ccard h3,html[data-title="reservoir"] .ep-title,html[data-title="reservoir"] .ret-card h3{font-size:var(--t-card-s);line-height:var(--lh-card-s)}
+html[data-title="reservoir"] .card-hero h3,html[data-title="reservoir"] .story h3{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+/* landing and podcast tabs: Reservoir, not League Gothic capitals */
+html[data-face="reservoir"] .pod .pod-h1,html[data-face="reservoir"] .pod .pod-h2,html[data-face="reservoir"] .pod .theme h3,html[data-face="reservoir"] .pod .show h3{font-family:var(--f-head);font-weight:400;text-transform:none;letter-spacing:0}
+html[data-face="reservoir"] .pod .pod-h1{font-size:var(--t-display);line-height:var(--lh-display);max-width:1000px}
+html[data-face="reservoir"] .pod .pod-h2{font-size:var(--t-head);line-height:var(--lh-head)}
+html[data-face="reservoir"] .themes .theme h3{font-size:var(--t-sub);line-height:var(--lh-sub)}
+html[data-face="reservoir"] .shows .show h3{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+@media (max-width:900px){
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 24px}
+  .fp{padding:32px 16px}
+  .fp-grid>*{min-width:0}
+  .fp .headline,.fp .atitle,.fp .lede{overflow-wrap:anywhere}
+  .fp .btns{flex-wrap:wrap}
+}
+
+/* circle size options for Reservoir Grunge: centred on the lowercase height (x-height is .66em) */
+html[data-circle="m"][data-face="reservoir"] .oc{--oc:.98em}
+html[data-circle="l"][data-face="reservoir"] .oc{--oc:1.14em}
+html[data-circle="xl"][data-face="reservoir"] .oc{--oc:1.3em}
+.fp[data-face="reservoir"] .oc{--oc:1.14em}
+.docwrap .tbl{width:100%;table-layout:auto}
+.docwrap .tbl td,.docwrap .tbl th{overflow-wrap:anywhere;vertical-align:top}
+#trends td,#trends th,#flow td,#flow th,#review2 td,#review2 th,#todo td,#todo th{white-space:normal}
+#trends .tbl table,#flow .tbl table,#review2 .tbl table{width:100%}
+
+/* per-draft notes (internal, switchable) */
+.vnote{display:block;margin:0;padding:12px 32px;background:#1c1c1b;color:var(--paper);border-left:6px solid var(--pink);font:16px/24px var(--f-text)}
+.vnote i{opacity:.75}
+html[data-notes="off"] .vnote{display:none}
+#glance td,#glance th{white-space:normal;vertical-align:top}
+
+/* flow changes (Sean, 7 Dec): tighter bands, lead tile in the crate */
+:root{--band:64px}
+.band.slant.ed-strap{padding-block:16px calc(var(--slant) + 16px)}
+.band.slant.orient-full{padding-bottom:calc(var(--slant) + 24px)}
+.b-paper .btn-line{border-color:var(--ink);color:var(--ink)}
+.b-paper .btn-line:hover{background:var(--ink);color:var(--paper)}
+.cgrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cgrid .ccard:first-child{grid-column:span 2}
+.cgrid .ccard:first-child .cc-pic img{aspect-ratio:16/10}
+.cgrid .ccard:first-child h3{font-size:var(--t-card-l);line-height:var(--lh-card-l)}
+@media (max-width:900px){.cgrid{grid-template-columns:1fr}.cgrid .ccard:first-child{grid-column:auto}}
+.story h3,.card h3,.ccard h3,.ret-card h3{hyphens:manual}
+/* watch label sits bottom right: the left of the thumbnail carries the episode text and stays clear (Sean, 7 Dec) */
+.yt-cap{left:auto;right:16px}
+
+/* first-screen play button and header search (7 Dec) */
+.head-r{display:flex;align-items:center;gap:16px}
+.head-in{position:relative}
+.h-search summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;height:48px;padding:0 12px;color:var(--paper);font-family:var(--f-label);font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase}
+.h-search summary::-webkit-details-marker{display:none}
+.h-search summary:hover,.h-search[open] summary{color:var(--pink)}
+.h-search-form{position:absolute;right:0;top:80px;z-index:20;width:min(480px,100%);padding:16px;background:var(--black);border:2px solid var(--pink)}
+.h-search-form input{width:100%;box-sizing:border-box;padding:14px 16px;font:20px/28px var(--f-text);color:var(--ink);background:var(--paper);border:0}
+.play-strip{display:inline-flex;align-items:center;gap:16px;margin-top:24px;padding:12px 20px 12px 12px;background:var(--ink);color:var(--paper);text-decoration:none;max-width:560px}
+.play-strip:hover .ps-t b{text-decoration:underline;text-decoration-color:var(--pink);text-underline-offset:5px}
+.ps-dot{flex:none;position:relative;width:48px;height:48px;border-radius:50%;background:var(--pink)}
+.ps-dot::after{content:"";position:absolute;left:19px;top:14px;border-left:17px solid var(--ink);border-top:10px solid transparent;border-bottom:10px solid transparent}
+.ps-t{display:flex;flex-direction:column;font-family:var(--f-text);font-size:16px;line-height:24px}
+.ps-t b{font-family:var(--f-label);font-weight:400;font-size:var(--t-label);letter-spacing:.06em;text-transform:uppercase;color:var(--pink)}
+.ed-strap .play-strip{margin-top:0;max-width:420px}
+.ed-strap-in{flex-wrap:wrap}
+@media (max-width:900px){.h-search summary span{display:none}.ed-strap .play-strip,.play-strip{max-width:100%}}
+
+.ed-strap .ed-strap-in p{max-width:460px}
+.ed-strap .play-strip{max-width:380px}
+.pod-hero .pod-credits{margin-top:32px}
+#plan td,#plan th{white-space:normal;vertical-align:top}
+#plan .tbl table{width:100%}
+#plan h3{margin:32px 0 8px}
+#plan th:nth-child(5),#plan td:nth-child(5){min-width:64px}
+
+</style>
+</head>
+<body>
+<div id="v-home" class="view stage"><header class="site-head"><div class="wrap head-in">
+<div class="logo-wrap"><a class="logo" href="#home" aria-label="Drowned in Sound home"><img src="disredesign/img/DiS-logo-offwhite.png" alt="Drowned in Sound"></a><span class="since">Since 2000</span></div>
+<nav class="pillars" aria-label="Sections"><a href="#" class="">Podcasts</a><a href="#" class="">Magazine</a><a href="#" class="">Community</a><a href="#article" class="">Newsletter</a></nav>
+<div class="head-r"><details class="h-search"><summary aria-label="Search 34,000 articles"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span></summary><form class="h-search-form" onsubmit="return false"><input type="search" placeholder="Search 34,000 articles" aria-label="Search 34,000 articles"></form></details><a class="btn btn-pink" href="#">Free newsletter</a></div></div></header>
+<main>
+<section class="band b-black slant orient orient-full" style="--z:12"><div class="wrap orient-grid">
+<div class="orient-l"><span class="label">A music site and podcast</span>
+<h1 class="headline" aria-label="Surfacing music’s collective power for change"><span class="nw">Surfacing</span> <span class="nw">music’s</span> <span class="nw">c<span class="oc" aria-hidden="true"><span class="vh">o</span></span>llective</span> <span class="nw">p<span class="oc" aria-hidden="true"><span class="vh">o</span></span>wer</span> <span class="nw">f<span class="oc" aria-hidden="true"><span class="vh">o</span></span>r</span> <span class="nw">change</span></h1>
+<p class="lede">For 26 years our publication and podcast has recommended music. We now also spark conversations and create resources to help music fans discover their collective power.</p>
+<p class="trust">Founded by Sean Adams. Independent and reader-funded. 34,000 articles.</p>
+<div class="btn-row"><a class="btn btn-pink" href="#">Get the free newsletter</a><a class="btn btn-line" href="#podcast-a">Hear the podcast</a></div></div>
+<a class="window" href="#article"><div class="window-pic"><img src="disredesign/img/rss00.jpg" alt=""></div><span class="kick">Latest &middot; Newsletter &middot; 6 Dec 2026</span><h3>“This isn’t a DVD, this is a real show”: Phoebe Bridgers, phone-free gigs and Elliott Smith&#x27;s swan song</h3><p class="by">Kate Jeffrie &middot; 16 min read</p></a>
+<div class="orient-c"><span class="label stats-lead">In numbers</span><div class="counters"><div><b>34,000</b><span>articles</span></div><div><b>100</b><span>podcast episodes</span></div><div><b>50,000</b><span>free magazines per issue</span></div><div><b>500</b><span>venues across the UK</span></div></div><p class="source orient-note">Figures as of December 2026, from our own archive, podcast feed and magazine print run.</p></div></div></section><section class="band b-black slant slim-band orient-slim" style="--z:12"><div class="wrap">
+<div class="ret-top"><span class="label">Welcome back. New since your last visit</span><a class="btn btn-pink" href="#">Get the free newsletter</a></div>
+<div class="ret-grid"><a class="ret-card" href="#article"><img src="disredesign/img/rss00.jpg" alt=""><span class="kick">Newsletter &middot; 16 min read</span><h3>“This isn’t a DVD, this is a real show”: Phoebe Bridgers, phone-free gigs and...</h3></a><a class="ret-card" href="#article"><img src="disredesign/img/rss01.jpg" alt=""><span class="kick">Newsletter &middot; 6 min read</span><h3>Is an anti-headphones movement beginning – and what do music fans do about it?</h3></a><a class="ret-card" href="#article"><img src="disredesign/img/rss02.jpg" alt=""><span class="kick">Podcast &middot; 3 min read</span><h3>The Prime Minister Just Ruined Our Podcast</h3></a></div></div></section>
+<section class="band b-paper slant" style="--z:11"><div class="wrap room">
+ <div class="room-l"><span class="kick">Newsletter</span><h2 class="head">Read</h2><p>A new piece every week, and 34,000 more in the archive back to 2000.</p><div class="chips"><a class="chip" href="#">2000 to 2003</a><a class="chip" href="#">2004 to 2007</a><a class="chip" href="#">2008 to 2011</a><a class="chip" href="#">2012 to 2015</a><a class="chip" href="#">2016 to 2019</a><a class="chip" href="#">2020 to now</a></div><div class="btn-row"><a class="btn btn-ink" href="#">Open the archive</a><a class="btn btn-line" style="color:var(--ink);border-color:var(--ink)" href="#">Random article</a></div></div>
+ <div class="room-r duo"><div class="row2"><a class="story t2" href="#article"><span class="kick">Newsletter &middot; 6 Dec 2026</span><div class="story-img"><img src="disredesign/img/rss00.jpg" alt=""></div><h3>“This isn’t a DVD, this is a real show”: Phoebe Bridgers, phone-free gigs and Elliott Smith&#x27;s swan song</h3><p class="dek">Phoebe Bridgers&#x27; phone-free gigs are this week&#x27;s hot button topic. SHOWNOTES investigates.</p><p class="by">Kate Jeffrie &middot; 16 min read</p></a><div class="stack"><a class="story t3" href="#article"><span class="kick">Newsletter &middot; 2 Dec 2026</span><div class="story-img"><img src="disredesign/img/rss01.jpg" alt=""></div><h3>Is an anti-headphones movement beginning – and what do music fans do about it?</h3><p class="by">Emma Wilkes &middot; 6 min read</p></a><a class="story t3" href="#article"><span class="kick">Newsletter &middot; 25 Nov 2026</span><div class="story-img"><img src="disredesign/img/rss03.jpg" alt=""></div><h3>What should a festival line-up look like in 2026?</h3><p class="by">Emma Wilkes &middot; 7 min read</p></a><a class="story t3" href="#article"><span class="kick">Newsletter &middot; 21 Nov 2026</span><div class="story-img"><img src="disredesign/img/rss04.jpg" alt=""></div><h3>“This ridiculous rock ‘n’ roll myth”:  Decade-spanning conversations with Manic Street Preachers</h3><p class="by">Kate Jeffrie &middot; 11 min read</p></a></div></div></div></div></section>
+<section class="band b-black slant" style="--z:10"><div class="wrap room">
+ <div class="room-l"><span class="kick">Podcast</span><h2 class="head">Listen</h2><p>100 episodes of conversations about music, power and what comes next, also on YouTube.</p><div class="btn-row"><a class="btn btn-pink" href="#podcast-a">Hear the podcast</a></div></div>
+ <div class="room-r"><a class="story feat" href="#podcast-a"><div class="story-img"><img src="disredesign/img/rss02.jpg" alt=""></div><div class="feat-t"><span class="kick">Latest &middot; episode 100 &middot; 1 December 2026</span><h3>The Prime Minister Just Ruined Our Podcast</h3><p class="dek">Episode 100 of the Drowned in Sound pod is out, and the UK govt just answered one of our questions</p></div></a>
+ <a class="start-here" href="#podcast-a"><span class="label">New to the podcast? Start here</span><b>James Acaster: The Comedian, Podcaster, Traitor, Ghostbuster, and Drummer on his Music Career</b><span class="label">56 min &middot; 17 November 2026</span></a>
+ <p class="label" style="margin:40px 0 0">Earlier episodes</p><ol class="eplist"><li><a href="#"><span class="ep-date">24 November 2026</span><span class="ep-title">Before you make your 2026 albums of the year list, listen to this.</span><span class="ep-len">41 min</span></a></li><li><a href="#"><span class="ep-date">11 November 2026</span><span class="ep-title">How Do You Turn Rage Into A Strategy? | Janey Starling from Yakkie</span><span class="ep-len">65 min</span></a></li><li><a href="#"><span class="ep-date">2 November 2026</span><span class="ep-title">Enter Shikari exclusive: Rou Reynolds on why the band goes dormant on 31 December 2027. And...</span><span class="ep-len">86 min</span></a></li></ol></div></div></section>
+<section class="band b-pink slant" style="--z:9"><div class="wrap room">
+ <div class="room-l"><span class="kick">SHOWNOTES</span><h2 class="head">Hold</h2><p>The free quarterly magazine for UK live music. 50,000 copies in over 500 venues.</p></div>
+ <div class="room-r hold"><img class="hold-cover" src="disredesign/img/shownotes-cover.jpg" alt="The SHOWNOTES magazine cover, issue 1, with Deftones on the front">
+ <div class="hold-t"><h3 class="sub">Know when the next issue is out</h3>
+ <form class="finder remind" onsubmit="return false"><input type="email" placeholder="Your email address" aria-label="Your email address"><a class="btn btn-ink" href="#">Tell me</a></form>
+ <p class="source">One email each time an issue is out. Free, and you can stop whenever you like.</p>
+ <h3 class="sub" style="margin-top:48px">Pick up a copy</h3><form class="finder" onsubmit="return false"><input type="text" placeholder="Your postcode or town" aria-label="Your postcode or town"><a class="btn btn-ink" href="#">Find a copy</a></form><p class="source">Free at venues across the UK.</p></div></div></div></section>
+<section class="band b-black slant" style="--z:8"><div class="wrap room">
+ <div class="room-l"><span class="kick">Resources</span><h2 class="head" aria-label="Explore"><span class="nw">Expl<span class="oc" aria-hidden="true"><span class="vh">o</span></span>re</span></h2><p>A directory for music fans, and 26 years of series, sessions and special weeks.</p></div>
+ <div class="room-r"><p class="label" style="margin-bottom:8px">Browse the archive by series</p><div class="chips"><a class="chip" href="#">Albums of the year</a><a class="chip" href="#">In depth</a><a class="chip" href="#">DiS meets</a><a class="chip" href="#">Beginner&#x27;s guide</a><a class="chip" href="#">Post-Electric Sessions</a><a class="chip" href="#">Independent Venue Week</a><a class="chip" href="#">Essay</a><a class="chip" href="#">Drowned in Manchester</a><a class="chip" href="#">Slowcore Week</a><a class="chip" href="#">Lost 12 of 2012</a></div><p class="label" style="margin:32px 0 8px">The links directory, coming back</p><div class="chips"><a class="chip" href="#">Bands and artists</a><a class="chip" href="#">Festivals</a><a class="chip" href="#">Gig promoters</a><a class="chip" href="#">Labels</a><a class="chip" href="#">Venues</a><a class="chip" href="#">Radio</a><a class="chip" href="#">Press and fanzines</a><a class="chip" href="#">Photography</a><a class="chip" href="#">Brain food</a><a class="chip" href="#">Humour</a></div></div></div></section>
+<section class="band b-paper slant follow" style="--z:8"><div class="wrap follow-grid">
+ <div class="follow-l"><span class="kick">New here?</span><h2 class="sub">Start with the podcast</h2>
+ <p>A podcast is a radio show you can play whenever you like. Press play on YouTube, Spotify or Apple Podcasts. It is free.</p>
+ <div class="btn-row"><a class="btn btn-ink" href="#">YouTube</a><a class="btn btn-ink" href="#">Spotify</a><a class="btn btn-ink" href="#">Apple Podcasts</a></div></div>
+ <div class="follow-r"><span class="kick">Follow us</span><ul class="follow-list"><li><a href="#">Instagram</a></li><li><a href="#">Bluesky</a></li><li><a href="#">TikTok</a></li><li><a href="#">YouTube</a></li></ul></div></div></section>
+<section class="band b-black slant" style="--z:7"><div class="wrap">
+ <div class="sec-h"><h2 class="sub">Artists we have talked to recently</h2></div>
+ <div class="guestwall feat4"><a class="g big" href="#"><img src="disredesign/img/pod/acaster.jpg" alt=""><span>James Acaster</span></a><a class="g big" href="#"><img src="disredesign/img/pod/sofia.jpg" alt=""><span>Sofia Isella</span></a><a class="g big" href="#"><img src="disredesign/img/pod/portishead.jpg" alt=""><span>Geoff Barrow, Portishead</span></a><a class="g big" href="#"><img src="disredesign/img/pod/gazelle.jpg" alt=""><span>Gazelle Twin</span></a></div><details class="more-artists"><summary class="btn btn-line">More artists</summary><div class="guestwall"><a class="g" href="#"><img src="disredesign/img/pod/gomez.jpg" alt=""><span>Gomez</span></a><a class="g" href="#"><img src="disredesign/img/pod/kwes.jpg" alt=""><span>kwes.</span></a><a class="g" href="#"><img src="disredesign/img/pod/brennan.jpg" alt=""><span>Lord Kevin Brennan</span></a><a class="g" href="#"><img src="disredesign/img/pod/shikari.jpg" alt=""><span>Enter Shikari</span></a><a class="g" href="#"><img src="disredesign/img/pod/spender.jpg" alt=""><span>Mary Spender</span></a><a class="g" href="#"><img src="disredesign/img/pod/maximo.jpg" alt=""><span>Maxïmo Park</span></a><a class="g" href="#"><img src="disredesign/img/pod/kelly.jpg" alt=""><span>Kelly Lee Owens</span></a><a class="g" href="#"><img src="disredesign/img/pod/campesinos.jpg" alt=""><span>Los Campesinos!</span></a><a class="g" href="#"><img src="disredesign/img/pod/idlewild.jpg" alt=""><span>Idlewild</span></a><a class="g" href="#"><img src="disredesign/img/pod/crystal.jpg" alt=""><span>Crystal Fighters</span></a><a class="g" href="#"><img src="disredesign/img/pod/pins.jpg" alt=""><span>PINS</span></a><a class="g" href="#"><img src="disredesign/img/pod/heaven17.jpg" alt=""><span>Heaven 17</span></a><a class="g" href="#"><img src="disredesign/img/pod/mynabirds.jpg" alt=""><span>The Mynabirds</span></a><a class="g" href="#"><img src="disredesign/img/pod/kadhja.jpg" alt=""><span>Kadhja Bonet</span></a><a class="g" href="#"><img src="disredesign/img/pod/brs.jpg" alt=""><span>Blood Red Shoes</span></a></div></details>
+ <div class="more-row"><a class="more" href="#">Browse by artist</a></div></div></section>
+<section class="band b-paper slant proof" style="--z:6"><div class="wrap">
+ <div class="sec-h"><h2 class="sub">Where music fans made a difference</h2></div>
+ <div class="room"><div class="room-l"><span class="kick">Ticket touting</span><h3 class="head" style="font-size:48px;line-height:56px">Keeping the pressure on to change the law</h3><p>We worked with Which? and the FanFair Alliance to keep the pressure on the government to change the law on ticket touts. Hear how it went, episode by episode.</p><div class="btn-row"><a class="btn btn-ink" href="#podcast-a">Hear the episodes</a></div></div>
+ <div class="room-r"><div class="row2">
+  <a class="story t2" href="#podcast-a"><span class="kick">Podcast &middot; 14 May 2026</span><div class="story-img"><img src="disredesign/img/pod/kings-speech-ticket-touts-which-fanfair.jpg" alt=""></div><h3>Ticket touts rejoice! DiS and Which? react to the King&rsquo;s Speech</h3></a>
+  <a class="story t2" href="#podcast-a"><span class="kick">Podcast &middot; 28 April 2026</span><div class="story-img"><img src="disredesign/img/pod/which-kat-cereda-ticket-touting.jpg" alt=""></div><h3>The UK government promised to end ticket touting. So why hasn&rsquo;t it?</h3></a>
+ </div></div></div></div></section>
+<section class="band b-paper slant" style="--z:2"><div class="wrap">
+<div class="sec-h"><h2 class="sub">Greatest hits</h2></div>
+<div class="gh gh4"><a class="gh-card" href="#"><span class="kick">News</span><span class="n">01</span><h3>Drowned in Sound is back!</h3></a><a class="gh-card" href="#"><span class="kick">Feature</span><span class="n">02</span><h3>From Muse to Radiohead: around the UK in 20 songs</h3></a><a class="gh-card" href="#"><span class="kick">News</span><span class="n">03</span><h3>DiS launches new radio show</h3></a><a class="gh-card" href="#"><span class="kick">Albums of the year</span><span class="n">04</span><h3>Drowned in Sound&#x27;s favourite albums of the year 2015</h3></a><a class="gh-card" href="#"><span class="kick">Feature</span><span class="n">05</span><h3>Lost albums 2000-2015</h3></a><a class="gh-card" href="#"><span class="kick">Playlist</span><span class="n">06</span><h3>15 years of DiS in 15 videos (Vevo playlist)</h3></a><a class="gh-card" href="#"><span class="kick">Interview</span><span class="n">07</span><h3>A holy flower floating in the air: DiS meets Jeff Goldblum</h3></a><a class="gh-card" href="#"><span class="kick">List</span><span class="n">08</span><h3>16 most read articles we published in 2016</h3></a></div>
+<div class="more-row"><a class="more" href="#">More</a></div></div></section><footer class="band b-black flat" style="--z:1"><div class="wrap">
+<div class="foot-top"><img class="foot-logo" src="disredesign/img/DiS-logo-pink.png" alt="Drowned in Sound"><p class="punch">Since October 2000 we have recommended music. Now we help music fans find their collective power to change things.</p></div>
+<p class="label cloud-h">Artists we like</p>
+<ul class="cloud" aria-label="Artists we like"><li class="c3 p">Hayley Williams</li><li class="c3">Björk</li><li class="c3">Portishead</li><li class="c2 p">Robyn</li><li class="c3">Massive Attack</li><li class="c1">Sofia Isella</li><li class="c2 p">Lambrini Girls</li><li class="c1">M83</li><li class="c2">Nine Inch Nails</li><li class="c3 p">St Vincent</li><li class="c2">Sharon Van Etten</li><li class="c1">EMA</li><li class="c3 p">Arctic Monkeys</li><li class="c1">The Kills</li><li class="c1">The Field</li><li class="c1 p">Justice</li><li class="c2">Janelle Monáe</li><li class="c1">Kwes</li><li class="c2 p">Solange</li><li class="c2">Sufjan Stevens</li><li class="c3">Phoebe Bridgers</li><li class="c2 p">Elliott Smith</li><li class="c3">Manic Street Preachers</li><li class="c3">Enter Shikari</li><li class="c2 p">Charli xcx</li><li class="c2">Gazelle Twin</li><li class="c1">Olivia Rodrigo</li><li class="c2 p">Los Campesinos!</li><li class="c1">Gomez</li><li class="c2">Blood Red Shoes</li><li class="c1 p">Idlewild</li><li class="c1">Maxïmo Park</li><li class="c2">Kelly Lee Owens</li><li class="c1 p">PVA</li><li class="c1">GIRLI</li><li class="c1">Art School Girlfriend</li><li class="c1 p">Cliffords</li><li class="c2">My Chemical Romance</li><li class="c1">Matt Berninger</li></ul>
+<div class="foot-row"><a class="btn btn-pink" href="#">Get the free newsletter</a>
+<nav class="foot-links"><a href="#">Podcasts</a><a href="#">Magazine</a><a href="#">Community</a><a href="#">Newsletter</a><a href="#">About</a></nav></div>
+<p class="source">Drowned in Sound, 2000 to 2026</p></div></footer>
+</main></div>
+<div id="v-article" class="view stage" hidden>
+<header class="site-head"><div class="wrap head-in">
+<div class="logo-wrap"><a class="logo" href="#home" aria-label="Drowned in Sound home"><img src="disredesign/img/DiS-logo-offwhite.png" alt="Drowned in Sound"></a><span class="since">Since 2000</span></div>
+<nav class="pillars" aria-label="Sections"><a href="#" class="">Podcasts</a><a href="#" class="">Magazine</a><a href="#" class="">Community</a><a href="#article" class="on">Newsletter</a></nav>
+<div class="head-r"><details class="h-search"><summary aria-label="Search 34,000 articles"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5"/></svg><span>Search</span></summary><form class="h-search-form" onsubmit="return false"><input type="search" placeholder="Search 34,000 articles" aria-label="Search 34,000 articles"></form></details><a class="btn btn-pink" href="#">Free newsletter</a></div></div></header>
+<main>
+<section class="band b-black noslant art-top" style="--z:5"><div class="wrap grid art-head">
+ <div class="art-head-txt"><span class="label">Newsletter &middot; SHOWNOTES</span>
+ <h1 class="headline">A show you&rsquo;ll never rewatch later</h1>
+ <p class="lede">Gigs, like nearly all our experiences in life, are mediated through a screen. A decade after banning phones at shows became a hot debate topic, Phoebe Bridgers is successfully completing a beloved high-profile phone-free tour. Hannah Ewens tries to predict where we’re heading.</p>
+ <p class="byline"><span class="label">Words</span> Hannah Ewens <span class="dot"></span> 6 December 2026</p></div>
+</div>
+<div class="wrap"><figure class="art-hero"><img src="disredesign/img/rss00.jpg" alt="Olivia Rodrigo on stage"><figcaption>Photo: Laura Austin</figcaption></figure></div></section>
+<section class="band read noslant on-paper" style="--z:4"><div class="wrap grid art-grid">
+ <aside class="rail-l"><span class="label">Share</span><a href="#">Copy link</a><a href="#">Bluesky</a><a href="#">Email</a>
+  <span class="label sp">Topics</span><a href="#">Phone-free gigs</a><a href="#">Phoebe Bridgers</a></aside>
+ <article class="prose">
+ <p>When fans queued for Phoebe Bridgers’ record release show at Union Chapel in London, many had missed the fact that it was phone-free. That the whole tour was phone-free hadn’t rippled through the fanbase yet. Staff walked the line to check email codes and hand each person a small pouch. It wasn’t just for your phone, fans were told. In it, you had to deposit your headphones, your smart watch, anything electronic. If it didn’t fit in, it couldn’t come in, which posed an issue for anyone coming straight to the show from work. “I had to run to the pub and give the barman a tenner to look after my laptop,” laughs Hayley Connelly, a rock music PR and Phoebe Bridgers fan. You’d hope the pay off was worth the small but nevertheless extra life admin for fans, and it was.</p>
+<p>Multiple people I know who went (unfortunately I tried to get tickets and was a casualty of its near-immediate sell out status) said the show was magical. Connelly felt that for the smothered intimacy of Bridgers’ new album, <em>Lost Weekend</em>, and the small venue, the decision felt almost necessary. “I could actually feel everyone being present and Phoebe thanked everyone for embracing that rule and seemed more candid than usual between songs,” Connelly tells me. With fans sitting extremely close to Bridgers, phones in her face (and inevitably there’d have been a sea of them given the exclusivity of the event) would have been distracting and off-putting.</p>
+<p>Bridgers’ decision to go no phones at this point in her career is about as unsurprising as the fact that the famously mysterious and cell-phone free Prince started this whole trend. For years now, she has spoken about her fatigue with elements of modern fandom and feeling documented online. <em>Lost Weekend </em>even delves into that, exploring the emotional toll of fame. The most vivid memory I have of her at Boygenius’ Gunnersbury Park festival in 2023 is not of her joy when she and Lucy Dacus went topless, embracing the freedom of hosting a festival that was kryptonite for every queer woman south of Manchester. Nor was it of her heartbreaking vocal harmonies with her two best friends. It is the moment a fan near the barrier was spotted secretly filming their performance of ‘Letter to an Old Poet’, after Bridgers had told the crowd to please not take photos or videos of this one track written about the “hardest part” of her life. I had thought at the time: wow, that’s such a shame, but you can’t trust audiences to behave, can you? Not only are we – fans – sneaky and driven to pursue a unique fan experience, we’re fallible human beings three-pints deep with mild-to-moderate phone addictions.</p>
+<aside class="note" aria-label="Note"><span class="label">Phone-free</span><p>Staff handed each fan a small pouch for phones, headphones and smart watches.</p></aside>
+<p>It was a decade ago that the creeping desire from artists to go phone-free at shows became a real talking point. In 2016, alongside Alicia Keys and The Lumineers introducing lockable phone pouches at gigs, Adele stopped one of her performances to comment on a fan filming the entire concert on a tripod (“This isn’t a DVD, this is a real show,” she said, ironically in a viral filmed clip). In the years since, artists like Wilco, Placebo, Bob Dylan, Björk, Jack White, and Nick Cave have experimented with phone-free gigs or spoken out in support of them, underlining the implied suspicion that technology only encroaches on what should be a 100 per cent “human” experience. It’d be fair to say, though, that it feels inherently on brand for all of them to be anti-phones anyway. They’re private artistes, anti-corporation indie legends and darlings. Can you imagine Brian Molko wanting unfavourable photos of him distributed all over social media?</p>
+<blockquote class="pull"><p>Not only are we – fans – sneaky and driven to pursue a unique fan experience, we’re fallible human beings three-pints deep with mild-to-moderate phone addictions.</p></blockquote>
+<p>This latest Phoebe Bridgers tour feels like a watershed moment for the movement, if you can call it that. Ten years ago, even an artist like Alex Scally of dream-pop band Beach House, who went the way of politely asking fans not to take photos, didn’t actually enforce it. “People go out once a month and they pay a lot for shows,” he told <em>Pitchfork</em>. “I feel a little annoying, like it’s asking too much or it’s a little pretentious to say, ‘Don’t pull out your iPhone at our show!’” In 2026, people probably go out once a quarter and shows have become luxury experiences. Yet many fans of Phoebe Bridgers are digital natives and have proven more than willing to bend to her will. Still, questions remain. Like, it is right or fair to ban or curtail the use of phones at shows, and furthermore, would fans even want that?</p>
+<figure class="fig fig-wide"><img src="disredesign/img/art0.jpg" alt="Photo: @averagecowgirl"><figcaption>Photo: @averagecowgirl</figcaption></figure>
+<p>An observation: when people near you in the crowd have their arm up filming, it forces you to remember that phones exist. In fact, it suggests that Phone deserves a better view of the show than you. Phone is a valued member of the audience – hell, Phone might be who this is all for. Maybe <em>you’ve</em> been trying to cut down on your excessive phone use. That doesn’t matter – you are now part of a digital capture experience. A live experience that is nevertheless mediated through a phone.</p>
+<blockquote class="pull"><p>It suggests that Phone deserves a better view of the show than you. Phone is a valued member of the audience – hell, Phone might be who this is all for.</p></blockquote>
+<p>Nathan Jurgenson, social media theorist and author of <em>The Social Photo</em>, explains to me that whether a screen is present or not, its concerns and logic have long become part of our own. We watch the show, knowing which bits would “do well” online. Our favourite song starts to play, and we’d rather get it on video than simply enjoy it. Whether it’s the entirety of Taylor Swift’s Eras Tour being broadcast in a bajillion 60-second clips on TikTok, or Phoebe Bridgers fans with their smartwatches locked in a bag somewhere, the gig is reigned by screen-logic. “Those crowds <em>not</em> recording collectively confer an unspoken sense of special importance on that event in the moment. And, in this way, this crowd is still mediated by phones by foregrounding their special omission,” Jurgenson says of Bridgers’ shows.</p>
+<p>That the acceptability of phones at shows shifts depending on genre and the average age of the audience seems obvious. If you had your arm up casually filming a full Steely Dan concert from the front row, you’d better hope all the dads were nice enough to not throw a beer at you. “Pop crowds are usually phone-full, which makes sense – the event is made to be a spectacle. It’s made to be viral,” Jurgenson tells me. “The artists and music are widely known, so the images are relevant to be posted anywhere. The proliferation of screens reinforces that the artist and event is photogenic and worthy of mass attention, which justifies the effort and money spent to be there in the crowd.” There’s nothing inherently wrong or right about that, he adds. Neither are those crowds having a less “authentic” experience. “It’s just a different flavour of mediation.”</p>
+<p>The sociologist Erving Goffman might have said that these different crowds have different “definitions of the situation”, and therein lies the issue. You’re unlikely to find a Swiftie annoyed by another Swiftie for filming. In fact, that fan is doing the fandom a great service. Music social media – and the wider discourse it creates – is fuelled by the unpaid efforts of fan videographers. How many times have you logged onto YouTube and managed to pull up practically a full set of one of your favourite artists from 20 years ago, and quietly praised this anonymous nerd? Plus, there’s the fact that by the time pop fans go to the show in their local city these days they’ve accidentally absorbed most of the set, costumes and onstage banter by osmosis while TikTok scrolling. That concert surveillance culture only serves to invite even more filming at shows, in case fans catch any deviation from what they know is already available online.</p>
+<blockquote class="pull"><p>You’re unlikely to find a Swiftie annoyed by another Swiftie for filming. In fact, that fan is doing the fandom a great service. Music social media – and the wider discourse it creates – is fuelled by the unpaid efforts of fan videographers.</p></blockquote>
+<p>Part of any perceived friction seems, to me at least, to come from the blurred lines of pop fan culture post-pandemic. That’s about gig etiquette more broadly. During the tail end of the Covid-19 pandemic, I went to a Mitski concert with another millennial friend. We’d both been to her concerts before – idiosyncratic, theatrical, strange – but at this show, we couldn’t hear her over the screaming fans. A few tracks had gone viral on TikTok during lockdown, apparently, and an insular indie artist was now being treated like Harry Styles. Worse still, Mitski didn’t seem to enjoy this reception, unable to talk properly between songs over the noise, unnerved by the swamp of iPhone lights. The gig undeniably sucked, and we left muttering like old grumps about how teens should behave.</p>
+<p>To state the obvious, not everyone is taking photos and videos for social media, even when we think we are. It’s off-trend on Instagram to post gig photos now. Many would argue that they’re taking them for the memories – but when everything exists on “the cloud”, it’s rare we ever return to them. Tell me the last time you thought, I’m going to sit down and watch my wobbly videos from [insert random artist here] at [quite literally any festival]?</p>
+<p>Several years ago, Elizabeth Loftus, a psychological science professor at the University of California, studied how photos relate to memory. Apparently taking too many pictures could actually harm the brain's ability to retain memories of an event. It happens in one of two ways, she explained: either, we offload the responsibility of remembering the event to the pictures we take, or we’re so distracted by getting the perfect image that we’re barely present for the event anyway. So instead of getting the memory, we get the photo.</p>
+<figure class="fig fig-full"><img src="disredesign/img/art1.jpg" alt="Photo: Laura Austin"><figcaption>Photo: Laura Austin</figcaption></figure>
+<p>But then, as Linda Henkel, a professor of cognitive psychology at Fairfield University, warned, after she realised people were not returning to the thousands of photos they take on their phone, photos “are not serving their purpose as memory retrieval cues if you never look at them again.”</p>
+<p>When you consider that, surely it makes sense to encourage fans to only capture one or two specific songs? The band Tool has done this, allowing phones out only during the final song. Prior to that, crew use laser pointers to shame disobeying fans – which I can imagine working, because imagine getting called out for going full influencer during a prog metal set. But looking at Reddit, this strategy hasn’t been without problems. Fans complain about getting thrown out just for quickly texting a friend about where to meet, or using their phone light to administer meds. Not everyone will feel safe being at a show without a phone, whether due to their age, disabilities or general comfort. The policing of this will inevitably be at the discretion of security and venue staff too, who could hypothetically make a mistake or misinterpret a situation.</p>
+<p>It also tracks that extra staffing will be needed to implement these policies. After the Bridgers show, Hayley had to wait along with all the other fans to get her pouch unlocked by staff. “It would be a logistical nightmare to do that without proper structure, especially at big shows, so <em>who </em>pays that cost, or who <em>should </em>for that matter, is open for discussion – but I’d assume that it will be absorbed into the ticket pricing without a fan even realising,” says Connelly. “If it’s for something truly special like that Phoebe show, then perhaps that will be easier to swallow, and whilst I really enjoyed not having that distraction and would welcome that again in a similar setting, every person’s idea of what makes a good show, how they hold memories and how the fandom influences their idea of interaction with the artist is entirely different.”</p>
+<aside class="inline-ask"><span class="label">Drowned in Sound</span><p>Enjoyed this? Get the next one in your inbox, free.</p><a class="btn btn-ink" href="#">Get the free newsletter</a></aside>
+<p>Ultimately, artists already shape their own individual corner of music culture through everything that they do. This could be no different. Their show, their rules. People aren’t entitled to film their art and distribute it just because they bought a ticket. There is no reason that music concerts shouldn’t be treated like theatre shows or film screenings. After this Phoebe Bridgers tour, it feels inevitable that artists will be more empowered to make an active decision about whether they want to be a phones or no-phones artist.</p>
+<p>Without thinking about it, I just pulled up TikTok to see if I could find a video of Bridgers’ Union Chapel show to write about for the ending of this article. I thought I could describe an accidental moment of vulnerability, or exactly how close her face was to the fans, or the teary eyes of the entranced front row. But of course, that night, whatever happened in the room stayed in the room.</p>
+ </article>
+ <aside class="rail-r"><div class="sticky-box"><span class="label">Drowned in Sound</span><p>Recommended music and the big questions, every fortnight.</p><a class="btn btn-pink" href="#">Subscribe free</a></div></aside>
+</div></section>
+<section class="band b-pink noslant" style="--z:3"><div class="wrap grid cta-row">
+ <h2 class="head cta-h">Enjoyed this? Get the next one free</h2>
+ <div class="cta-b"><a class="btn btn-ink" href="#">Get the free newsletter</a></div></div></section>
+<section class="band b-black noslant" style="--z:2"><div class="wrap">
+ <div class="sec-h"><h2 class="sub">Keep reading</h2></div>
+ <div class="row3"><a class="story t2" href="#article"><span class="kick">Newsletter &middot; 2 Dec 2026</span><div class="story-img"><img src="disredesign/img/rss01.jpg" alt=""></div><h3>Is an anti-headphones movement beginning – and what do music fans do about it?</h3><p class="dek">There are more accounts out there of people abstaining from headphones - but how do you juggle listening to...</p><p class="by">Emma Wilkes &middot; 6 min read</p></a><a class="story t2" href="#article"><span class="kick">Newsletter &middot; 21 Nov 2026</span><div class="story-img"><img src="disredesign/img/rss04.jpg" alt=""></div><h3>“This ridiculous rock ‘n’ roll myth”:  Decade-spanning conversations with Manic Street Preachers</h3><p class="dek">Manic Street Preachers have just announced their one-off Cardiff gig to celebrate 35 years of &#x27;Generation...</p><p class="by">Kate Jeffrie &middot; 11 min read</p></a><a class="story t2" href="#article"><span class="kick">Newsletter &middot; 3 Nov 2026</span><div class="story-img"><img src="disredesign/img/rss08.jpg" alt=""></div><h3>Enter Shikari speak exclusively to DiS</h3><p class="dek">3 things we learned from Rou Reynolds&#x27; return to the DiS podcast. Emma Wilkes summarises Sean&#x27;s exclusive...</p><p class="by">Emma Wilkes &middot; 4 min read</p></a></div></div></section>
+<section class="band b-paper slant" style="--z:2"><div class="wrap">
+<div class="sec-h"><h2 class="sub">Greatest hits</h2></div>
+<div class="gh gh4"><a class="gh-card" href="#"><span class="kick">News</span><span class="n">01</span><h3>Drowned in Sound is back!</h3></a><a class="gh-card" href="#"><span class="kick">Feature</span><span class="n">02</span><h3>From Muse to Radiohead: around the UK in 20 songs</h3></a><a class="gh-card" href="#"><span class="kick">News</span><span class="n">03</span><h3>DiS launches new radio show</h3></a><a class="gh-card" href="#"><span class="kick">Albums of the year</span><span class="n">04</span><h3>Drowned in Sound&#x27;s favourite albums of the year 2015</h3></a><a class="gh-card" href="#"><span class="kick">Feature</span><span class="n">05</span><h3>Lost albums 2000-2015</h3></a><a class="gh-card" href="#"><span class="kick">Playlist</span><span class="n">06</span><h3>15 years of DiS in 15 videos (Vevo playlist)</h3></a><a class="gh-card" href="#"><span class="kick">Interview</span><span class="n">07</span><h3>A holy flower floating in the air: DiS meets Jeff Goldblum</h3></a><a class="gh-card" href="#"><span class="kick">List</span><span class="n">08</span><h3>16 most read articles we published in 2016</h3></a></div>
+<div class="more-row"><a class="more" href="#">More</a></div></div></section><footer class="band b-black flat" style="--z:1"><div class="wrap">
+<div class="foot-top"><img class="foot-logo" src="disredesign/img/DiS-logo-pink.png" alt="Drowned in Sound"><p class="punch">Since October 2000 we have recommended music. Now we help music fans find their collective power to change things.</p></div>
+<p class="label cloud-h">Artists we like</p>
+<ul class="cloud" aria-label="Artists we like"><li class="c3 p">Hayley Williams</li><li class="c3">Björk</li><li class="c3">Portishead</li><li class="c2 p">Robyn</li><li class="c3">Massive Attack</li><li class="c1">Sofia Isella</li><li class="c2 p">Lambrini Girls</li><li class="c1">M83</li><li class="c2">Nine Inch Nails</li><li class="c3 p">St Vincent</li><li class="c2">Sharon Van Etten</li><li class="c1">EMA</li><li class="c3 p">Arctic Monkeys</li><li class="c1">The Kills</li><li class="c1">The Field</li><li class="c1 p">Justice</li><li class="c2">Janelle Monáe</li><li class="c1">Kwes</li><li class="c2 p">Solange</li><li class="c2">Sufjan Stevens</li><li class="c3">Phoebe Bridgers</li><li class="c2 p">Elliott Smith</li><li class="c3">Manic Street Preachers</li><li class="c3">Enter Shikari</li><li class="c2 p">Charli xcx</li><li class="c2">Gazelle Twin</li><li class="c1">Olivia Rodrigo</li><li class="c2 p">Los Campesinos!</li><li class="c1">Gomez</li><li class="c2">Blood Red Shoes</li><li class="c1 p">Idlewild</li><li class="c1">Maxïmo Park</li><li class="c2">Kelly Lee Owens</li><li class="c1 p">PVA</li><li class="c1">GIRLI</li><li class="c1">Art School Girlfriend</li><li class="c1 p">Cliffords</li><li class="c2">My Chemical Romance</li><li class="c1">Matt Berninger</li></ul>
+<div class="foot-row"><a class="btn btn-pink" href="#">Get the free newsletter</a>
+<nav class="foot-links"><a href="#">Podcasts</a><a href="#">Magazine</a><a href="#">Community</a><a href="#">Newsletter</a><a href="#">About</a></nav></div>
+<p class="source">Drowned in Sound, 2000 to 2026</p></div></footer>
+</main></div>
+<script>
+(function(){
+ var views=['home','article'];
+ function show(){var h=(location.hash||'#home').slice(1);if(views.indexOf(h)<0)h='home';views.forEach(function(v){document.getElementById('v-'+v).hidden=(v!==h);});window.scrollTo(0,0);}
+ window.addEventListener('hashchange',show);show();
+ document.querySelectorAll('.card, .story, a.st, .stack a').forEach(function(a){if(a.tagName==='A'&&a.getAttribute('href')==='#')a.setAttribute('href','#article');});
+ document.querySelectorAll('a[href="#"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();});});
+ document.querySelectorAll('.crate').forEach(function(c){var tabs=c.querySelectorAll('.crate-tabs button'),panels=c.querySelectorAll('.crate-panel');tabs.forEach(function(t,i){t.addEventListener('click',function(){tabs.forEach(function(x,j){x.classList.toggle('on',i===j);});panels.forEach(function(p,j){p.hidden=(i!==j);});});});});
+})();
+</script>
+</body>
+</html>
