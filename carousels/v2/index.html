@@ -208,7 +208,7 @@ const COVERS=[['type','Type only'],['polaroid','Polaroid'],['full','Full photo']
 const ALIGN=[['left','Left'],['center','Centred'],['justify','Justified']];
 const PAGES=[['mix','Mixed'],['pink','Pink'],['black','Black'],['paper','Paper'],['lilac','Lilac'],['cream','Cream']];
 const BRANDS=[['dis','Drowned in Sound'],['sn','SHOWNOTES'],['hm','How Music Can Save the World'],['ta','The Anchoress']];
-const TYPES=[['cover','Cover'],['hook','Big number or phrase'],['explain','Title and paragraph'],['list','Numbered list'],['quote','Photo quote'],['photo','Photo and caption'],['end','Closing question'],['news','News headline'],['cta','Call to action'],['video','Video slot'],['close','Closing slide with a button'],['runin','Bold run-in paragraph'],['qcolour','Quote on a colour'],['vsh','Split: two halves, top and bottom'],['splitl','Split: picture left, words right'],['splitr','Split: picture right, words left'],['text','Text-heavy: title and long body'],['cols2','Two columns of text'],['bento','Bento tiles: several pictures and short words']];
+const TYPES=[['cover','Cover'],['hook','Big number or phrase'],['explain','Title and paragraph'],['list','Numbered list'],['quote','Photo quote'],['photo','Photo and caption'],['end','Closing question'],['news','News headline'],['cta','Call to action'],['video','Video slot'],['close','Closing slide with a button'],['runin','Bold run-in paragraph'],['qcolour','Quote on a colour'],['vsh','Split: two halves, top and bottom'],['splitl','Split: picture left, words right'],['splitr','Split: picture right, words left'],['text','Text-heavy: title and long body'],['cols2','Two columns of text'],['bento','Bento tiles: several pictures and short words'],['pict','Picture on the top half, words below'],['picb','Words on top, picture on the bottom half'],['pic23t','Big picture on top (two thirds), words below'],['pic23b','Words on top, big picture below (two thirds)']];
 const SHOW=[['none','Not shown'],['cover','Cover only'],['coverend','Cover and last slide'],['end','Last slide only'],['notlast','Every slide except the last'],['all','Every slide']];
 const IMGS=Object.keys(IMGDATA);
 let uid=1;const mk=(type,o)=>Object.assign({id:uid++,type,t:'',c:'',page:'auto',img:''},o);
@@ -221,7 +221,8 @@ let S={pborder:'thin',frame:'off',brand:'dis',cover:'full',face:'abd',align:'lef
  obj:{logo:{show:'coverend',c:0,r:4,size:1},credit:{show:'none',c:2,r:4,size:1,text:'@drownedinsound'},counter:{show:'none',c:2,r:0,size:1,style:'num'},swipe:{show:'notlast',c:2,r:4,size:1},shape1:{show:'none',c:2,r:0,size:1,kind:'disc',col:'auto'},shape2:{show:'none',c:0,r:4,size:1,kind:'triangle',col:'auto'}},slides:SAMPLES.ep(),sel:0};
 const cv=document.createElement('canvas').getContext('2d');
 const nm=(a,k)=>(a.find(x=>x[0]===k)||[0,k])[1];
-function wid(txt,f,size){cv.font=size+'px '+f.css;const t=f.up?txt.toUpperCase():txt;let w=cv.measureText(t).width+f.tr*size*t.length+f.ws*size*(t.split(' ').length-1);if(S.odisc==='on'&&/[O0]/.test(t)){cv.font='100px '+f.css;const cache={};for(const ch of t){if(ch==='O'||ch==='0'){if(!cache[ch]){const m=cv.measureText(ch);const d=Math.min((m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*.96,m.width*1.7)/100;cache[ch]=d+2*(.03+f.tr/2)-m.width/100}w+=size*cache[ch]}}}return w}
+function kBal(ws,k,wd){let lo=Math.max(...ws.map(wd)),hi=wd(ws.join(' '));let best=null;for(let it=0;it<24;it++){const T=(lo+hi)/2;const out=[];let cur='';for(const w of ws){const t=cur?cur+' '+w:w;if(cur&&wd(t)>T){out.push(cur);cur=w}else cur=t}out.push(cur);if(out.length<=k){best=out;hi=T}else lo=T}return best||[ws.join(' ')]}
+function wid(txt,f,size){txt=String(txt==null?'':txt).replace(/\*/g,'');cv.font=size+'px '+f.css;const t=f.up?txt.toUpperCase():txt;let w=cv.measureText(t).width+f.tr*size*t.length+f.ws*size*(t.split(' ').length-1);if(S.odisc==='on'&&/[O0]/.test(t)){cv.font='100px '+f.css;const cache={};for(const ch of t){if(ch==='O'||ch==='0'){if(!cache[ch]){const m=cv.measureText(ch);const d=Math.min((m.actualBoundingBoxAscent+m.actualBoundingBoxDescent)*.96,m.width*1.7)/100;cache[ch]=d+2*(.03+f.tr/2)-m.width/100}w+=size*cache[ch]}}}return w}
 function lines(s){return(s||'').split('\n').map(x=>x.trim()).filter(Boolean)}
 const PAL={pink:{bg:PINK,ink:BLK,body:BLK,sh:[PAP,BLK]},black:{bg:BLK,ink:PINK,body:PAP,sh:[PAP,PINK]},paper:{bg:PAP2,ink:BLK,body:BLK,sh:[PINK,BLK]},photo:{bg:BLK,ink:PAP,body:PAP,sh:[PAP,PINK]}};
 const pal=k=>Object.assign({key:k},PAL[k]);
@@ -229,6 +230,7 @@ const esc=s=>(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
 function odisc(t,sz,f,sh){if(S.odisc!=='on')return esc(t);cv.font=sz+'px '+f.css;const m=cv.measureText('O');const iw=m.actualBoundingBoxLeft+m.actualBoundingBoxRight,ih=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;const d=Math.max(4,Math.min(iw,ih)),mg=(m.width-d)/2+f.tr*sz/2;const bs=sh?sh.replace('text-shadow:','box-shadow:'):'';return esc(t).replace(/[O0]/g,()=>`<span style="display:inline-block;width:${d.toFixed(1)}px;height:${d.toFixed(1)}px;border-radius:50%;background:currentColor;margin:0 ${mg.toFixed(1)}px;position:relative;top:${(-(ih-d)/2+m.actualBoundingBoxDescent).toFixed(1)}px;${bs}"></span>`)}
 function title(txt,P,W,x,cap,al){const f=(CASEMODE==='headline'||CASEMODE==='sentence')?Object.assign({},FACES[S.face],{up:false}):FACES[S.face];let L=lines(txt);if(!L.length)return{h:0,html:()=>'',spec:''};
   if(al!=='justify'){const wd=q=>wid(q,f,1);const ws_=L.join(' ').split(/\s+/).filter(Boolean);const minOK=Math.min(cap*.62,110);const cur_=Math.min(cap,...L.map(q=>W/wd(q)));if(ws_.length>1&&cur_<minOK){const part=k=>{let lo=Math.max(...ws_.map(wd)),hi=wd(ws_.join(' '));let best=[ws_.join(' ')];for(let it=0;it<24;it++){const T=(lo+hi)/2;const out=[];let cur='';for(const w of ws_){const t=cur?cur+' '+w:w;if(cur&&wd(t)>T){out.push(cur);cur=w}else cur=t}out.push(cur);if(out.length<=k){best=out;hi=T}else lo=T}return best};let pk=null;for(let k=1;k<=4;k++){const P_=part(k);const sz=Math.min(cap,W/Math.max(...P_.map(wd)));if(sz>=minOK||k===4){pk=P_;break}}L=pk}}
+  if(al!=='justify'&&(!S.fmt||S.fmt==='card')&&S.brand!=='ta'&&window.__ZH){const ws=L.join(' ').split(/\s+/).filter(Boolean);const wd=q=>wid(q,f,1);const fz=LL=>Math.min(cap,W/Math.max(...LL.map(wd)));const hz=(LL,z)=>LL.reduce(a=>a+U*Math.ceil(z*(f.ld||.88)/U),0);const BF={s:.5,m:.5,l:.68,xl:.84};const ZF={s:.75,m:.75,l:.88,xl:1};const budOf=k=>window.__ZB!=null?window.__ZB*(ZF[k]||.75):window.__ZH*(BF[k]||.5);const c0=fz(L);const pick=bud=>{let best=null;if(ws.length>1&&c0<cap*.97)for(let k=L.length+1;k<=Math.min(14,ws.length);k++){const P_=kBal(ws,k,wd);const z=fz(P_);if(z>c0*1.06&&hz(P_,z)<=bud&&(!best||z>best.z))best={L:P_,z}}return best};const sz_=S.size||'m';const bst=pick(budOf(sz_));if(bst)L=bst.L;if(sz_==='s'){cap=Math.max(Math.min(cap,fz(L)*.85),Math.min(cap,44))}else if(sz_==='l'||sz_==='xl'){const bm=pick(budOf(sz_==='xl'?'l':'m'));const zm=bm?bm.z:c0;if(fz(L)<=zm*1.02&&fz(L)<cap*.97)WARN.push(ws.length<2?'This already fills the width of the slide, so it cannot get any bigger.':'This text already fills the space, so it cannot grow at this size. Shorten it, or set where the text sits to Top to give it more room.')}}
   const base=al==='justify'?cap*1.25:cap;const sizes=L.map(l=>Math.min(base,W/wid(l,f,1)));
   if(al!=='justify'){const m=Math.min(...sizes);for(let i=0;i<sizes.length;i++)sizes[i]=m}
   {const mm=Math.min(...sizes);if(al!=='justify'&&mm<44)WARN.push('This title is shrunk to '+Math.round(mm)+'px to fit, which is hard to read on a phone. Shorten it or add line breaks.')}const leads=sizes.map(s=>U*Math.ceil(s*(f.ld||.88)/U));const H=leads.reduce((a,b)=>a+b,0);const col=TCOL(f.sh?P.sh[0]:P.ink),shc=f.sh?P.sh[1]:null;
@@ -236,7 +238,7 @@ function title(txt,P,W,x,cap,al){const f=(CASEMODE==='headline'||CASEMODE==='sen
     const sh=shc?'text-shadow:'+Array.from({length:Math.max(4,Math.round(sz/18))},(_,k)=>`${k+1}px ${k+1}px 0 ${shc}`).join(',')+';':'';
     o+=`<div style="position:absolute;left:${x}px;top:${yy}px;width:${W}px;height:${ld}px;font:400 ${sz.toFixed(1)}px/${ld}px ${f.css};letter-spacing:${(f.tr+ex).toFixed(4)}em;word-spacing:${f.ws}em;color:${col};white-space:nowrap;text-align:${al==='justify'?'left':al};${sh}">${odisc(t,sz,f,sh)}</div>`;yy+=ld});return o};
   return{h:H,html,spec:`${f.n} ${Math.round(Math.max(...sizes))}/${Math.round(Math.max(...leads))}`}}
-function nlines(txt,W,size){cv.font='700 '+size+'px '+BODYF;const words=txt.split(/\s+/);let n=1,cur='';for(const w of words){const t=(cur+' '+w).trim();if(cv.measureText(t).width>W&&cur){n++;cur=w}else cur=t}return n}
+function nlines(txt,W,size){cv.font='700 '+size+'px '+BODYF;const words=String(txt).replace(/\*/g,'').split(/\s+/);let n=1,cur='';for(const w of words){const t=(cur+' '+w).trim();if(cv.measureText(t).width>W&&cur){n++;cur=w}else cur=t}return n}
 function bodyb(txt,P,W,x,al,size){size=size||40;txt=(txt||'').replace(/[ \t]*\n[ \t]*/g,'\n').replace(/\n{2,}/g,'\n').trim();if(!txt)return{h:0,html:()=>'',spec:''};const n=txt.split('\n').reduce((a,l)=>a+nlines(l,W,size),0);const BL=BODYF==='RG'?52:48;const H=U*Math.ceil((n*BL)/U);
   return{h:H,html:y=>`<div lang="en" style="position:absolute;left:${x}px;top:${y}px;width:${W}px;font:700 ${size}px/${BL}px ${BODYF};white-space:pre-line;color:${TCOL(P.body)};text-align:${al};${al==='justify'?'text-align-last:left;hyphens:auto;':''}">${esc(txt)}</div>`,spec:`Abril Text Bold ${size}/48`}}
 function listb(txt,P,W,x){const all_=lines(txt);if(all_.length>6)WARN.push('Lists show 6 items. '+(all_.length-6)+' will be cut. Split the list over two slides.');const items=all_.slice(0,6);if(!items.length)return{h:0,html:()=>'',spec:''};const f=FACES[S.face];const nw=90;const hs=items.map(t=>Math.max(72,U*Math.ceil(nlines(t,W-nw,48)*56/U)));const gap=24;const H=hs.reduce((a,b)=>a+b,0)+gap*(items.length-1);
@@ -266,10 +268,10 @@ function build0(i){const s=S.slides[i];CURDUO=s.duo||'';CURLC=s.lc||'';const n=S
   const P=photoSlide?pal('photo'):pal(s.page&&s.page!=='auto'?s.page:pageFor(i));CURBG=P.bg;const O=objects(i,n);const pic=s.img||S.img;
   const T=(t,cap,W,x,a)=>{const b=title(applyCase(t),P,W||960,x==null?60:x,cap*SZ(),a||al);if(b.spec)specl.push(b.spec);return b};
   const B=(t,W,x,a,sz)=>{if(s.nosub&&(s.type==='cover'||s.type==='cta'))t='';const b=bodyb(t,P,W||960,x==null?60:x,a||(al==='left'?'left':al),sz);if(b.spec)specl.push(b.spec);return b};
-  const MT=()=>miniTitle(s,P,al);const [za,zb]=zone(O,true);const [ma,mb]=zone(O,true);let inner='';const name=nm(TYPES,s.type);const ctr=al==='left'?'left':'center';
+  const MT=()=>miniTitle(s,P,al);const [za,zb]=zone(O,true);const [ma,mb]=zone(O,true);window.__ZH=mb-ma;window.__ZB=null;let inner='';const name=nm(TYPES,s.type);const ctr=al==='left'?'left':'center';
   if(s.type==='cover'||s.type==='cta'){const fam=S.cover;
-    if(fam==='full')inner=img(pic,0,0,1080,1440)+(CURDUO&&DUOREADY?'':scrim)+stack([T(s.t,240),B(s.c,960,60,ctr)],ma,mb);
-    else if(fam==='polaroid'){let t_=T(s.t,150);const b_=B(s.c);if(s.psq===1){for(const cp of [150,136,124,112,100]){t_=T(s.t,cp);if(zb-za-960-(t_.h+(b_.h?GAPS[S.space||'m']+b_.h:0))>=60)break}}const tot=t_.h+(b_.h?48+b_.h:0);const psq=s.psq===1;const ph=psq?Math.max(300,Math.min(960,zb-za-60-(t_.h+(b_.h?GAPS[S.space||'m']+b_.h:0)))):Math.max(300,Math.min(720,zb-za-48-tot-24));inner=img(pic,60,za,960,ph)+stack([t_,b_],za+ph,zb)}
+    if(fam==='full')inner=img(pic,0,0,1080,1440)+((CURDUO&&DUOREADY)||!((s.t||'').trim()||(s.c||'').trim())?'':scrim)+stack([T(s.t,240),B(s.c,960,60,ctr)],ma,mb);
+    else if(fam==='polaroid'){const b_=B(s.c);const gp=GAPS[S.space||'m'];const need=t_=>t_.h+(b_.h?gp+b_.h:0);let t_;for(const cp of [150,136,124,112,100,88,76,64]){window.__ZB=Math.max(96,zb-za-48-960-(b_.h?gp+b_.h:0));t_=T(s.t,cp);window.__ZB=null;if(zb-za-48-960-need(t_)>=0)break}const room=zb-za-48-need(t_);const side=Math.max(240,Math.min(960,room));if(side<960)WARN.push('The title is too long for a full-width square picture, so the picture is smaller. Shorten the title, or turn off the logo or swipe cue on this slide.');const px=Math.round((1080-side)/2);inner=img(pic,px,za,side,side)+stack([t_,b_],za+side+48,zb)}
     else if(fam==='cap'){const t_=T(s.t,160),b_=B(s.c);const tot=t_.h+(b_.h?48+b_.h:0);const pbm=Math.max(480,Math.min(1000,zb-tot-72));inner=img(pic,0,0,1080,pbm)+stack([t_,b_],pbm+48,zb)}else if(fam==='half'){const pb=zb<1380?zb:1440;inner=img(pic,0,720,1080,pb-720)+stack([T(s.t,200),B(s.c)],za,Math.min(zb,696))}
     else if(fam==='split'){const t_=T(s.t,170,516,504,'left');const b_=bodyb(s.nosub?'':s.c,P,516,504,'left',36);if(b_.spec)specl.push(b_.spec);O.forEach(r=>{if(r.k==='logo'&&r.x<456)r.x=504});inner=img(pic,0,0,456,1440)+stack([t_,b_],za,zb)}
     else if(fam==='print'||fam==='instax'){const pr=fam==='print';const PP=pal('paper');const cw=pr?864:720,ch=pr?1008:1056,pw=pr?720:624,ph2=pr?720:784,cx=(1080-cw)/2,cy=za;const room=ch-48-ph2;let cp=pr?84:72,tb=title(s.t,PP,pw,cx+48,cp,'left');while(tb.h>room-32&&cp>36){cp=Math.round(cp*.85);tb=title(s.t,PP,pw,cx+48,cp,'left')}if(tb.spec)specl.push(tb.spec);if(tb.h>room-16)WARN.push('The title is too long for the white border of the card even at a small size. Shorten it.');const cardc=P.bg===PP.bg?'#FFFFFF':PP.bg;const ty=cy+48+ph2+Math.max(16,Math.round((room-tb.h)/2));const b_=B(s.c,cw,cx,ctr);inner=`<div style="position:absolute;left:${cx}px;top:${cy}px;width:${cw}px;height:${ch}px;background:${cardc};box-shadow:0 10px 0 rgba(0,0,0,.28)"></div>`+img(pic,cx+48,cy+48,pw,ph2)+tb.html(ty)+stack([b_],cy+ch+(S.brand==='hm'?24:48),zb)}
@@ -280,10 +282,10 @@ function build0(i){const s=S.slides[i];CURDUO=s.duo||'';CURLC=s.lc||'';const n=S
   else if(s.type==='explain'&&s.dots>0){const N=Math.min(500,+s.dots),cols=N<=60?10:N<=120?14:20,rows=Math.ceil(N/cols),d=Math.round(960/(cols*1.5-0.5)),gp=Math.round(d*0.5),gh=rows*d+(rows-1)*gp;const t_=T(s.t,240),b_=B(s.c);const y0=ma+t_.h,y1=mb-b_.h;const gy=Math.round(y0+Math.max(48,(y1-y0-gh)/2));let dd='';for(let k=0;k<N;k++){const r=Math.floor(k/cols),c=k%cols;dd+=`<div style="position:absolute;left:${60+c*(d+gp)}px;top:${gy+r*(d+gp)}px;width:${d}px;height:${d}px;border-radius:50%;background:${P.ink}"></div>`}inner=t_.html(ma)+dd+b_.html(mb-b_.h)}
   else if(s.type==='explain'||s.type==='video'){if(s.type==='video')WARN.push('Video slot: the download is a title card only. Post your clip in its place, or use this card as the cover frame.');inner=stack([MT(),T(s.t,300),B(s.c)],ma,mb)}
   else if(s.type==='list'){const t_=T(s.t,200,960,60,al==='justify'?'left':al);const l_=listb(s.c,P,960,60);if(l_.spec)specl.push(l_.spec);inner=stack([MT(),t_,l_],ma,mb)}
-  else if(s.type==='quote')inner=img(pic,0,0,1080,1440)+(CURDUO&&DUOREADY?'':scrim)+stack([MT(),T(s.t,150)],ma,mb);
-  else if(s.type==='photo')inner=img(pic,0,0,1080,1440)+(CURDUO&&DUOREADY?'':scrim)+stack([MT(),T(s.t,200),B(s.c,960,60,ctr)],ma,mb);
+  else if(s.type==='quote')inner=img(pic,0,0,1080,1440)+((CURDUO&&DUOREADY)||!((s.t||'').trim()||(s.c||'').trim())?'':scrim)+stack([MT(),T(s.t,150)],ma,mb);
+  else if(s.type==='photo')inner=img(pic,0,0,1080,1440)+((CURDUO&&DUOREADY)||!((s.t||'').trim()||(s.c||'').trim())?'':scrim)+stack([MT(),T(s.t,200),B(s.c,960,60,ctr)],ma,mb);
   else if(s.type==='news'){const nl=s.nl||'pol',kc=P.bg===BLK?PINK:BLK;
-    if(nl==='full')inner=img(pic,0,0,1080,1440)+(CURDUO&&DUOREADY?'':scrim)+stack([T(s.t,128),B(s.c,960,60,ctr)],ma+Math.round((mb-ma)*.5),mb);
+    if(nl==='full')inner=img(pic,0,0,1080,1440)+((CURDUO&&DUOREADY)||!((s.t||'').trim()||(s.c||'').trim())?'':scrim)+stack([T(s.t,128),B(s.c,960,60,ctr)],ma+Math.round((mb-ma)*.5),mb);
     else if(nl==='tag'){const t_=T(s.t,110,960,60,ctr),b_=B(s.c,960,60,ctr);const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(400,Math.min(860,zb-za-48-tot-24));inner=img(pic,0,0,1080,ph)+`<div style="position:absolute;left:60px;top:${ph-40}px;height:80px;padding:0 24px;background:${PINK};color:${BLK};font:40px/80px F_ag;letter-spacing:.06em;z-index:3">NEWS</div>`+stack([t_,b_],ph+40,zb)}
     else if(nl==='frame'){const t_=T(s.t,110,888,96,'center'),b_=B(s.c,888,96,'center');const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(300,Math.min(760,zb-276-tot));inner=`<div style="position:absolute;inset:24px;border:6px solid ${kc};z-index:3;pointer-events:none"></div>`+img(pic,60,60,960,ph)+stack([t_,b_],60+ph,zb)}
     else{const t_=T(s.t,108),b_=B(s.c);const tot=t_.h+(b_.h?48+b_.h:0);const ph=Math.max(300,Math.min(960,zb-za-48-tot-24));inner=img(pic,60,za,960,ph)+stack([t_,b_],za+ph,zb)}}
@@ -300,9 +302,10 @@ function build0(i){const s=S.slides[i];CURDUO=s.duo||'';CURLC=s.lc||'';const n=S
  inner+=bunt+pillHtml}
  else if(s.type==='bento'){inner=bentoHtml(s,P)}
  else if(s.type==='runin'){const t_=T(s.t,110);const r_=runb(s.c,P,960,60,Math.max(300,(mb-ma)-(t_.h?t_.h+48:0)));inner=stack([t_,r_],ma,mb)}
- else if(s.type==='qcolour'){const f_=FACES[S.face];const strip=x=>(x||'').replace(/^["\u201C\u201D]+|["\u201C\u201D]+$/g,'');const qm={h:144,html:y=>`<div style="position:absolute;left:54px;top:${y-70}px;height:144px;font:400 360px/360px ${f_.css};color:${P.ink};white-space:nowrap">${String.fromCharCode(8220)}</div>`};const t_=T(strip(s.t),170);const b_=bodyb(s.c,P,960,60,'left',36);if(b_.spec)specl.push(b_.spec);const cr={h:b_.h?b_.h+30:0,html:y=>`<div style="position:absolute;left:60px;top:${y}px;width:72px;height:6px;background:${P.ink}"></div>`+b_.html(y+30)};inner=stack([qm,t_,cr],ma,mb)}
+ else if(s.type==='qcolour'){const f_=FACES[S.face];const strip=x=>(x||'').replace(/^["\u201C\u201D]+|["\u201C\u201D]+$/g,'');const qm={h:144,html:y=>`<div style="position:absolute;left:54px;top:${y-70}px;height:144px;font:400 360px/360px ${f_.css};color:${P.ink};white-space:nowrap">${String.fromCharCode(8220)}</div>`};const b_=bodyb(s.c,P,960,60,'left',36);window.__ZB=Math.max(120,(mb-ma)-144-2*GAPS[S.space||'m']-(b_.h?b_.h+30:0));const t_=T(strip(s.t),170);window.__ZB=null;if(b_.spec)specl.push(b_.spec);const cr={h:b_.h?b_.h+30:0,html:y=>`<div style="position:absolute;left:60px;top:${y}px;width:72px;height:6px;background:${P.ink}"></div>`+b_.html(y+30)};inner=stack([qm,t_,cr],ma,mb)}
  else if(s.type==='vsh'){const P2=Object.assign({},P,{bg:P.ink,ink:P.bg,body:P.bg,sh:[P.ink===BLK?PAP:BLK,P.bg]});P2G=P2;const half=720;const t1=title(s.t,P,960,60,150*SZ(),ctr),t2=title(s.c,P2,960,60,150*SZ(),ctr);inner=`<div style="position:absolute;left:0;top:${half}px;width:1080px;height:${1440-half}px;background:${P2.bg}"></div>`+stack([t1],ma,half-24)+stack([t2],half+24,mb)}
- else if(s.type==='splitl'||s.type==='splitr'){const L_=s.type==='splitl';const tx=L_?588:60;const t_=T(s.t,150,432,tx,'left');const b_=bodyb(s.c,P,432,tx,'left',36);if(b_.spec)specl.push(b_.spec);inner=img(pic,L_?0:540,0,540,1440)+stack([t_,b_],ma,mb)}
+ else if(['pict','picb','pic23t','pic23b'].includes(s.type)){const two=s.type.startsWith('pic23');const top=s.type==='pict'||s.type==='pic23t';const fr=({s:two?.56:.4,m:two?.66:.5,l:two?.76:.6})[S.ps||'m'];const ph=Math.round(1440*fr/24)*24;const gp=GAPS[S.space||'m'];const b_=B(s.c);const z0=top?Math.max(ma,ph+48):ma,z1=top?mb:Math.min(mb,1440-ph-48);window.__ZB=Math.max(120,(z1-z0)-(b_.h?b_.h+gp:0));const t_=T(s.t,two?130:150);window.__ZB=null;inner=(top?img(pic,0,0,1080,ph):img(pic,0,1440-ph,1080,ph))+stack([t_,b_],z0,z1)}
+ else if(s.type==='splitl'||s.type==='splitr'){const L_=s.type==='splitl';const pw=({s:432,m:540,l:648})[S.ps||'m'];const tw=1080-pw-108;const tx=L_?pw+48:60;const t_=T(s.t,150,tw,tx,'left');const b_=bodyb(s.c,P,tw,tx,'left',36);if(b_.spec)specl.push(b_.spec);inner=img(pic,L_?0:1080-pw,0,pw,1440)+stack([t_,b_],ma,mb)}
  
 else if(s.type==='text'||s.type==='cols2'){const two=s.type==='cols2';const t_=two?T(s.t,96,960,60,'left'):T(s.t,110);const gp=GAPS[S.space||'m'];const r_=flowb(s.c,P,960,60,Math.max(300,(mb-ma)-(t_.h?t_.h+gp:0)),two?2:1,two?[36,34,32,30,28]:[40,38,36,34,32,30],two||al==='left'?'left':'center');if(r_.spec)specl.push(r_.spec);inner=stack([t_,r_],ma,mb)}
  
@@ -1129,7 +1132,7 @@ function fmtBuild(i,f){curW=f.w;applyBrand();const s=S.slides[i],W=f.w,H=f.h,K=S
   const PW=Object.assign({},PAL.photo,{ink:'#FFFFFF'}),K2=S.brand==='hm'?BLK:'#000000',PK=Object.assign({},PAL.photo,{ink:K2}),PPk=Object.assign({},PAL.photo,{ink:S.brand==='hm'?BLK:PINK});
   const fl=s.flip==='r';const ytFlag=()=>{if(!nl)return'';const hmB=S.brand==='hm';const pad=56,lw=hmB?64:(S.brand==='sn'?286:84),w=lw+2*pad+40,h=150,y=48,hh=hmB?Math.round(64*396/260):(S.brand==='dis'?Math.round(84*127/96):Math.round(lw*42/260));const lx=fl?W-w+40+pad:pad;return`<div style="position:absolute;${fl?'right':'left'}:0;top:${y}px;width:${w}px;height:${h}px;background:${PINK};clip-path:polygon(${fl?'0 0,100% 0,100% 100%,0 100%,40px 50%':'0 0,100% 0,calc(100% - 40px) 50%,100% 100%,0 100%'});z-index:8"></div>`+logoH(lx,y+Math.round((h-hh)/2),hmB?64:84,'black')};const cLogo=()=>K==='yt'?ytFlag():(nl&&S.brand!=='hm'?logoH(fl?M:W-M-84,M,84,'offwhite'):'');
   const flagHtml=(l1,l2)=>{const fh=Math.round(H*.46),fy=H-fh,fw=Math.round(W*.64),tw=Math.round(W*.36);const a1=l1?T(l1,tw,S.brand==='hm'?130:104,'left',2,PW,fh*.4):{h:0},a2=l2?T(l2,tw,S.brand==='hm'?100:68,'left',1,PK,fh*.2):{h:0};const tx=fl?W-tw-M+20:M-20;return`<div style="position:absolute;${fl?'right':'left'}:0;top:${fy}px;width:${fw}px;height:${fh}px;background:${PINK};clip-path:polygon(${fl?'100% 0,0 55%,100% 100%':'0 0,100% 55%,0 100%'});z-index:2"></div><div style="position:absolute;inset:0;z-index:3">`+vmid([a1,a2],tx,fy+fh*.12,H-fh*.1,8)+'</div>'};
-  if(lay==='yt_cover'||lay==='yt_name'||lay==='yt_q'||lay==='yt_quote'||lay==='yt_ep'){const hm=S.brand==='hm',AGf=FACES.ag||fF,ED=s.ys==='e',HF=ED?(FACES.abd||AGf):AGf,ACC=hm?'#5DAEDE':PINK,INK='#121211',WHT='#FFFFFF';
+  if(lay==='yt_cover'||lay==='yt_name'||lay==='yt_q'||lay==='yt_quote'||lay==='yt_ep'){const hm=S.brand==='hm',AGf=FACES.ag||fF,ED=s.ys==='e',RES=(S.brand==='dis'&&!S.faceUser&&!ED&&FACES.res)||null,HF=ED?(FACES.abd||AGf):(RES||AGf),ACC=hm?'#5DAEDE':PINK,INK='#121211',WHT='#FFFFFF';
    const E=t=>String(t||'').replace(/&/g,'&amp;').replace(/</g,'&lt;');
    const right=s.flip==='r',topY=M,botY=H-M,maxW=s.ys==='e'?1040:960;
    const name=(s.t||'').trim(),sub='',nw=name.replace(/\*/g,'').split(/\s+/).filter(Boolean).length;
@@ -1144,12 +1147,12 @@ function fmtBuild(i,f){curW=f.w;applyBrand();const s=S.slides[i],W=f.w,H=f.h,K=S
    const boff=(sz,L,F)=>{const g=GM(sz,F);return (L-(g.fa+g.fd))/2+g.fa};
    const ph=(ls,sz,L,base0,defCol,F,up)=>ls.map((Ln,i)=>`<div style="position:absolute;${right?'right':'left'}:${M}px;top:${Math.round(base0+i*L-boff(sz,L,F||HF))}px;height:${L}px;font-family:${(F||HF).css};font-size:${sz}px;line-height:${L}px;color:${defCol};text-transform:${(up===undefined?!ED:up)?'uppercase':'none'};white-space:nowrap;letter-spacing:${(up===undefined?!ED:up)?'.01em':'-.01em'};text-shadow:0 ${Math.round(sz/30)}px ${Math.round(sz/12)}px rgba(1,2,4,.65);${s.yk?`-webkit-text-stroke:${Math.max(6,Math.round(sz/16))}px ${s.ykc==='a'?ACC:'#010204'};paint-order:stroke fill;`:''}z-index:3">${Ln.map(k=>`<span style="color:${k.a?ACC:defCol};font-size:inherit;line-height:inherit;font-family:inherit;display:inline;margin:0;opacity:1">${E(k.w)}</span>`).join(' ')}</div>`).join('');
    const LB=(t,sz,base)=>ph([[{w:t,a:true}]],sz,sz,base,ACC,AGf,true).replace(/letter-spacing:[^;]+;/,'letter-spacing:.06em;');
-   const q2=lay==='yt_q'||lay==='yt_quote';const sizes=[216,144,96],maxL=3;
+   const q2=lay==='yt_q'||lay==='yt_quote';const sizes=RES?[200,176,152,128,104,88]:[216,144,96],maxL=3;
    const subSz=c=>lay==='yt_cover'?Math.round(c*2/3):(c>=216?96:64);
-   const lead=c=>Math.round(c*(ED?1.02:.86));const gap=c=>Math.max(40,Math.round(2.2*(lead(c)-GM(c).cap)/8)*8);
+   const lead=c=>Math.round(c*(ED?1.02:(RES?.94:.86)));const gap=c=>Math.max(40,Math.round(2.2*(lead(c)-GM(c).cap)/8)*8);
    const reserveTop=lay==='yt_ep'?GM(96,AGf).cap+gap(96):(lay==='yt_quote'?160:0);
-   let pick=null;for(const c of sizes){const ls=wrap(name,c),L=lead(c),g=GM(c);const hh=(ls.length-1)*L+g.cap;const hasSub=sub&&lay!=='yt_ep';const ss=subSz(c),gs=GM(ss,lay==='yt_cover'?HF:AGf);const sub1=lay==='yt_cover'?wrap(sub,ss).slice(0,2):[[{w:sub,a:false}]];const sL=Math.round(ss*.86);const sh=hasSub?(sub1.length-1)*sL+gs.cap:0;const tot=hh+(hasSub?gap(c)+sh:0);pick={ls,c,L,hh,hasSub,ss,sub1,sL,sh,tot};if(ls.length<=maxL&&tot<=botY-topY-reserveTop)break}
-   const fits=pick.ls.length<=maxL&&pick.tot<=botY-topY-reserveTop;
+   let pick=null;for(const c of sizes){const ls=wrap(name,c),L=lead(c),g=GM(c);const hh=(ls.length-1)*L+g.cap;const hasSub=sub&&lay!=='yt_ep';const ss=subSz(c),gs=GM(ss,lay==='yt_cover'?HF:AGf);const sub1=lay==='yt_cover'?wrap(sub,ss).slice(0,2):[[{w:sub,a:false}]];const sL=Math.round(ss*.86);const sh=hasSub?(sub1.length-1)*sL+gs.cap:0;const tot=hh+(hasSub?gap(c)+sh:0);pick={ls,c,L,hh,hasSub,ss,sub1,sL,sh,tot};if(ls.length<=maxL&&tot<=botY-topY-reserveTop&&ls.every(L=>wl(L.map(x=>x.w).join(' '),c)<=maxW))break}
+   const fits=pick.ls.length<=maxL&&pick.tot<=botY-topY-reserveTop&&pick.ls.every(L=>wl(L.map(x=>x.w).join(' '),pick.c)<=maxW);
    window.__ytlast={c:pick.c,cap:GM(pick.c).cap,ss:pick.ss,scap:pick.hasSub?GM(pick.ss,lay==='yt_cover'?HF:AGf).cap:0,lines:pick.ls.length,fits,top:botY-pick.tot};
    const top0=botY-pick.tot;o+=ph(pick.ls,pick.c,pick.L,top0+GM(pick.c).cap,WHT);
    if(pick.hasSub){const sb=top0+pick.hh+gap(pick.c)+GM(pick.ss,lay==='yt_cover'?HF:AGf).cap;if(lay==='yt_cover')o+=ph(pick.sub1,pick.ss,pick.sL,sb,ACC);else o+=LB(sub,pick.ss,sb)}
@@ -1278,7 +1281,7 @@ window.__shelf=api;
 
 (function(){
 const $$=id=>document.getElementById(id);const root=$$('v2');
-const LAB={cover:'Cover',hook:'Big idea',explain:'Title and text',list:'List',quote:'Quote',photo:'Full photo',end:'Closing question',news:'News',cta:'Ending',close:'Closing button',video:'Video',runin:'Bold paragraph',qcolour:'Quote on colour',vsh:'Two halves',splitl:'Picture left',splitr:'Picture right',text:'Long text',cols2:'Two columns',print:'Print',instax:'Instax'};
+const LAB={cover:'Cover',hook:'Big idea',explain:'Title and text',list:'List',quote:'Quote',photo:'Full photo',end:'Closing question',news:'News',cta:'Ending',close:'Closing button',video:'Video',runin:'Bold paragraph',qcolour:'Quote on colour',vsh:'Two halves',splitl:'Picture left',splitr:'Picture right',text:'Long text',cols2:'Two columns',print:'Print',instax:'Instax',pict:'Picture top',picb:'Picture bottom',pic23t:'Big picture top',pic23b:'Big picture bottom'};
 const BR=[['dis','Drowned in Sound'],['sn','SHOWNOTES'],['hm','How Music Can Save the World'],['ta','The Anchoress']];
 const dim=()=>{const cs=getComputedStyle(document.documentElement);return[parseFloat(cs.getPropertyValue('--cw'))||1080,parseFloat(cs.getPropertyValue('--ch'))||1440]};
 const slideHtml=(b,w)=>{const[cw]=dim();return`<div class="c" style="background:${b.bg};transform:scale(${w/cw})">${b.inner}</div>`};
@@ -1350,7 +1353,7 @@ function drawInsp(force){const ins=$$('v2insp');const s=S.slides[S.sel];
  if(!FM&&S.brand!=='ta'&&s.type==='explain'){const dn=s.dots||0;h+='<h3>Dots chart</h3><div class="row">'+[[0,'Off'],[50,'50'],[100,'100'],[200,'200'],[300,'300']].map(([k,n])=>'<button class="b'+(dn===k?' on':'')+'" data-dots="'+k+'">'+n+'</button>').join('')+'</div><p class="note">Draws that many dots between the title and the text. Good for "200 streams" style facts.</p>'}
  if(!FM&&S.brand!=='ta'&&s.type==='hook'){const ax=s.ax||0;h+='<h3>Rotate the title</h3><div class="row">'+[[0,'Off'],[-12,'Slight'],[-35,'Diagonal'],[-55,'Steep']].map(([k,n])=>'<button class="b'+(ax===k?' on':'')+'" data-ax="'+k+'">'+n+'</button>').join('')+'</div><p class="note">Best with one big word, in Druk.</p>'}
  if(!FM&&S.brand!=='ta'&&s.type!=='close'){const ps=S.pos||'m',sz=S.size||'m';h+='<h3>Where the text sits</h3><div class="row">'+[['t','Top'],['m','Middle'],['b','Bottom']].map(([k,n])=>'<button class="b'+(ps===k?' on':'')+'" data-pos2="'+k+'">'+n+'</button>').join('')+'</div><label>Text size</label><div class="row">'+[['s','Small'],['m','Medium'],['l','Large'],['xl','Largest']].map(([k,n])=>'<button class="b'+(sz===k?' on':'')+'" data-size2="'+k+'">'+n+'</button>').join('')+'</div>'}
- if(!FM&&S.brand!=='ta'){const mg=S.mgn||'';h+='<h3>Bottom margin</h3><div class="row">'+[['','Standard'],['t','Tight'],['e','Edge']].map(([k,n])=>'<button class="b'+(mg===k?' on':'')+'" data-mgn="'+k+'">'+n+'</button>').join('')+'</div><p class="note">How close the words can sit to the bottom edge. Shows when the words sit at the bottom. For every slide.</p>';const fr=S.frame||'off';h+='<h3>Page frame</h3><label>Whole carousel</label><div class="row">'+[['off','Off'],['cover','Cover and last'],['all','Every slide']].map(([k,n])=>'<button class="b'+(fr===k?' on':'')+'" data-frm="'+k+'">'+n+'</button>').join('')+'</div><label>This slide only</label><div class="row">'+[['','Follow the setting'],['on','Frame'],['off','No frame']].map(([k,n])=>'<button class="b'+((s.fr||'')===k?' on':'')+'" data-fr1="'+k+'">'+n+'</button>').join('')+'</div><p class="note">A thin border round the page. The first row is for the whole carousel.</p>'}
+ if(!FM&&S.brand!=='ta'){const mg=S.mgn||'';h+='<h3>Bottom margin</h3><div class="row">'+[['','Standard'],['t','Tight'],['e','Edge']].map(([k,n])=>'<button class="b'+(mg===k?' on':'')+'" data-mgn="'+k+'">'+n+'</button>').join('')+'</div><p class="note">How close the words can sit to the bottom edge. Shows when the words sit at the bottom.</p>';const fr=S.frame||'off';h+='<h3>Page frame</h3><label>Whole carousel</label><div class="row">'+[['off','Off'],['cover','Cover and last'],['all','Every slide']].map(([k,n])=>'<button class="b'+(fr===k?' on':'')+'" data-frm="'+k+'">'+n+'</button>').join('')+'</div><label>This slide only</label><div class="row">'+[['','Follow the setting'],['on','Frame'],['off','No frame']].map(([k,n])=>'<button class="b'+((s.fr||'')===k?' on':'')+'" data-fr1="'+k+'">'+n+'</button>').join('')+'</div><p class="note">A thin border round the page. The first row is for the whole carousel.</p>'}
  if(!FM&&S.brand!=='ta'){const tc=s.tc||'';h+='<h3>Text colour</h3><div class="row">'+[['','Automatic'],['cream','Cream'],['black','Black'],['pink','Pink']].map(([k,n])=>'<button class="b'+(tc===k?' on':'')+'" data-tc="'+k+'">'+n+'</button>').join('')+'</div><p class="note">For this slide. Automatic follows the page colour.</p>'}
  if(!FM&&S.brand!=='ta'){const on=S.odisc==='on';h+='<h3>Circle Os</h3><label>Whole carousel</label><div class="row"><button class="b'+(on?'':' on')+'" data-odisc="off">Off</button><button class="b'+(on?' on':'')+'" data-odisc="on">On</button></div>'+(on?'<label>Circle colour</label><div class="row">'+[['','Same as the words'],['cream','Cream'],['pink','Pink'],['black','Black']].map(([k,n])=>'<button class="b'+((S.odcol||'')===k?' on':'')+'" data-odcol="'+k+'">'+n+'</button>').join('')+'</div>':'')+'<label>This slide only</label><div class="row">'+[['','Follow the setting'],['on','On'],['off','Off']].map(([k,n])=>'<button class="b'+((s.od||'')===k?' on':'')+'" data-od1="'+k+'">'+n+'</button>').join('')+'</div><p class="note">Turns every capital O and 0 into a solid circle, and every o too in all-capital typefaces (Alternate Gothic, Druk). The first row is for the whole carousel.</p>'}
  if(S.sel===0&&!FM&&S.brand!=='ta'&&s.type==='cover'){const CV=[['full','Full photo'],['polaroid','Polaroid'],['split','Split'],['type','Type only']],CM=[['circle','Circle'],['half','Photo below'],['cap','Caption bar'],['print','Polaroid print'],['instax','Instax mini']];const ct=([k,n])=>{const keep=S.cover;let th='';try{S.cover=k;const b=build(0);th=`<span class="lt" style="width:${ltw}px;height:${ltw*ch/cw}px">${slideHtml(b,ltw)}</span>`}catch(e){}finally{S.cover=keep;try{build(S.sel)}catch(e){}}return`<button data-cover="${k}" class="${S.cover===k?'on':''}" title="${n}">${th}${n}</button>`};h+='<h3>Cover style</h3><div class="lay">'+CV.map(ct).join('')+'</div>'+`<details style="margin-top:8px"><summary class="note" style="cursor:pointer">More cover styles (${CM.length})</summary><div class="lay" style="margin-top:8px">${CM.map(ct).join('')}</div></details>`; if(S.cover==='polaroid'){const sq=s.psq===1;h+='<label>Photo shape</label><div class="row"><button class="b'+(sq?'':' on')+'" data-psq="0">Landscape</button><button class="b'+(sq?' on':'')+'" data-psq="1">Square (album cover)</button></div>'}}
@@ -1487,17 +1490,17 @@ const ins=$$('v2insp');if(ins){const d=document.createElement('details');d.class
 // Side panel tabs: Words, Design, Picture, Style, More. Sorts the panel's sections into tabs so nothing hides below the fold.
 (function(){
 const ins=document.getElementById('v2insp');if(!ins)return;
-const TABS=[['words','Words'],['design','Design'],['picture','Picture'],['style','Style'],['more','More']];
+const TABS=[['words','Words'],['design','Layout'],['style','Look']];
 const H3={Words:'words',Layout:'design','Circle Os':'style','Text colour':'style','Bottom margin':'style','Page frame':'style','Where the text sits':'design','Cover style':'design','The words':'design','Closing slide':'design','Rotate the title':'design','Dots chart':'design',Picture:'picture','Page colour':'style',Logo:'style'};
-const SUM=[[/^Zoom/,'picture'],[/^Text size/,'style'],[/^Look/,'style'],[/^Page colour/,'style'],[/^This slide/,'more'],[/^Logo, slide counter/,'more']];
+const SUM=[[/^Zoom/,'picture'],[/^Text size/,'design'],[/^Look/,'style'],[/^Page colour/,'style'],[/^This slide/,'more'],[/^Logo, slide counter/,'more']];
 let busy=false;
 function tag(){
  const w=document.getElementById('v2words');if(w)w.dataset.tab='words';
  const r=document.getElementById('v2rest');if(r){let cur='design';[...r.children].forEach(el=>{
    if(el.tagName==='H3'){cur=H3[el.textContent.trim()]||cur}
    else if(el.tagName==='DETAILS'){const s=el.querySelector('summary');const t=s?s.textContent.trim():'';const m=SUM.find(x=>x[0].test(t));if(m)cur=m[1]}
-   el.dataset.tab=cur})}
- const o=document.getElementById('v2objd');if(o)o.dataset.tab='more';
+   el.dataset.tab=({picture:'design',more:'style'})[cur]||cur})}
+ const o=document.getElementById('v2objd');if(o)o.dataset.tab='style';
 }
 function bar(){
  let b=document.getElementById('v2tabs');
@@ -1514,7 +1517,7 @@ function apply(){
  }finally{busy=false}}
 let tm=0;new MutationObserver(rs=>{if(rs.every(r=>r.target.closest&&r.target.closest('#v2tabs')))return;clearTimeout(tm);tm=setTimeout(apply,30)}).observe(ins,{childList:true,subtree:true});
 apply();
-window.__v2tabs={apply,show:t=>{try{localStorage.setItem('v2_tab',t)}catch(_){}apply()}};
+window.__v2tabs={apply,show:t=>{t=({picture:'design',more:'style'})[t]||t;try{localStorage.setItem('v2_tab',t)}catch(_){}apply()}};
 })();
 
 (function(){
@@ -1698,4 +1701,111 @@ $$('v2recbtn').onclick=()=>set(R.hidden);$$('v2recx').onclick=()=>set(false);
 {const pl=$$('v2prolink');if(pl)pl.onclick=()=>$$('v2pro').click()}
 window.__v2rec=draw;set(on);
 })();
-</script></body>
+</script><script>window.addEventListener('load',()=>setTimeout(()=>{try{
+/* Kelly maker rebuild, 9 Dec 2026: this-slide/all-slides switch, per-slide overrides, picture size,
+   **bold** and *colour* in text, three tabs, quieter debug badge. */
+(function(){
+const OVK=['size','pos','space','align','mgn','ps'];
+const SLK=['page','face','cs','nologo','logoOn','lc','duo','fr','od','nosub'];
+if(S.ps==null)S.ps='m';
+let scope='slide',lastSel=-1;
+const ovOf=s=>(s&&s.ov&&typeof s.ov==='object')?s.ov:null;
+// migrate the old patch's overrides (kept in localStorage by slide id)
+try{const old=JSON.parse(localStorage.getItem('kelly_ov')||'{}');let n=0;S.slides.forEach(s=>{const o=old[s.id];if(o&&Object.keys(o).length){s.ov=Object.assign({},o,s.ov||{});n++}});if(n)localStorage.removeItem('kelly_ov')}catch(e){}
+try{localStorage.removeItem('kelly_scope')}catch(e){}
+
+// 1. build applies each slide's own settings, and marks up **bold** and *colour*
+const _b=build;
+build=function(i){const s=S.slides[i];const o=s&&ovOf(s);const keep={};OVK.forEach(k=>{keep[k]=S[k];if(o&&o[k]!=null)S[k]=o[k]});let r;try{r=_b(i)}finally{OVK.forEach(k=>S[k]=keep[k])}
+ try{if(r&&r.inner&&/\*/.test(r.inner))r.inner=kMark(r.inner,r.bg)}catch(e){}return r};
+function kMark(html,bg){const base=(bg===PINK)?BLK:PINK;let B=false,C=false,ink='';
+ const accFor=()=>{const i=(ink||'').toUpperCase();if(i===String(PINK).toUpperCase())return bg===PAP?BLK:PAP;return base};
+ const op=()=>(B?'<b style="font-weight:700">':'')+(C?'<span style="color:'+accFor()+'">':''),cl=()=>(C?'</span>':'')+(B?'</b>':'');
+ return html.split(/(<[^>]*>)/).map(ch=>{if(!ch)return ch;if(ch[0]==='<'){const m=ch.match(/^<div[^>]*[";\s]color:\s*(#[0-9A-Fa-f]{6})/);if(m)ink=m[1];return ch}if(!/\*/.test(ch)&&!B&&!C)return ch;let t=op()+ch.replace(/\*\*|\*/g,m=>{const c=cl();if(m==='**')B=!B;else C=!C;return c+op()});return t+cl()}).join('')}
+window.__kMark=kMark;
+
+// 2. the switch: snapshot before a control is used, then redirect the change
+let snap=null;
+const ins=()=>document.getElementById('v2insp');
+function take(){const s=S.slides[S.sel];snap={sel:S.sel,g:{},sl:{}};OVK.forEach(k=>snap.g[k]=S[k]);SLK.forEach(k=>snap.sl[k]=s?s[k]:undefined)}
+function settle(){if(!snap||snap.sel!==S.sel){snap=null;return}const s=S.slides[S.sel];let changed=false;
+ OVK.forEach(k=>{if(S[k]===snap.g[k])return;changed=true;const v=S[k];
+  if(scope==='slide'){S[k]=snap.g[k];s.ov=Object.assign({},ovOf(s)||{});s.ov[k]=v}
+  else{S.slides.forEach(q=>{const o=ovOf(q);if(o){delete o[k];if(!Object.keys(o).length)delete q.ov}})}});
+ SLK.forEach(k=>{if(s[k]===snap.sl[k])return;changed=true;if(scope==='all')S.slides.forEach((q,j)=>{if(j===S.sel)return;if(s[k]===undefined)delete q[k];else q[k]=s[k]})});
+ snap=null;if(changed){try{render()}catch(e){}}draw()}
+document.addEventListener('pointerdown',e=>{if(e.target.closest&&e.target.closest('#v2insp')&&!e.target.closest('#v2words,#kx'))take()},true);
+document.addEventListener('focusin',e=>{if(e.target.closest&&e.target.closest('#v2insp select'))take()},true);
+document.addEventListener('click',e=>{if(!(e.target.closest&&e.target.closest('#v2insp'))||e.target.closest('#v2words,#kx'))return;
+ const b=e.target.closest('[data-size2],[data-pos2],[data-seg]');let key=null,val=null;
+ if(b&&b.dataset.size2){key='size';val=b.dataset.size2}else if(b&&b.dataset.pos2){key='pos';val=b.dataset.pos2}else if(b&&b.dataset.seg&&OVK.includes(b.dataset.seg)){key=b.dataset.seg;val=b.dataset.v}
+ if(key&&scope==='slide'){e.preventDefault();e.stopImmediatePropagation();snap=null;pushUndo();const s=S.slides[S.sel];s.ov=Object.assign({},ovOf(s)||{});if(val===S[key])delete s.ov[key];else s.ov[key]=val;if(!Object.keys(s.ov).length)delete s.ov;render();setTimeout(draw,60);return}
+ if(!snap)take();setTimeout(settle,0)},true);
+document.addEventListener('change',e=>{if(e.target.closest&&e.target.closest('#v2insp')&&!e.target.closest('#v2words,#kx')){if(!snap)take();setTimeout(settle,0)}},true);
+
+// 3. the panel strip: switch, own-settings note, picture size
+const NAMES={size:'text size',pos:'where the text sits',space:'spacing',align:'alignment',mgn:'bottom margin',ps:'picture size'};
+const PICT=['pict','picb','pic23t','pic23b','splitl','splitr'];
+const hasInset=s=>PICT.includes(s.type);
+function draw(){const I=ins();if(!I)return;const s=S.slides[S.sel];if(!s)return;
+ if(S.sel!==lastSel){lastSel=S.sel;scope='slide'}
+ let k=document.getElementById('kx');if(!k){k=document.createElement('div');k.id='kx';}
+ const tabs=document.getElementById('v2tabs');if(tabs&&k.previousElementSibling!==tabs)tabs.after(k);else if(!tabs&&k.parentNode!==I)I.prepend(k);
+ const o=ovOf(s)||{};const own=Object.keys(o);
+ const html='<div class="kxrow"><span class="kxl">Changes apply to</span><div class="kxseg"><button type="button" data-kx="slide" class="'+(scope==='slide'?'on':'')+'">This slide</button><button type="button" data-kx="all" class="'+(scope==='all'?'on':'')+'">All slides</button></div></div>'
+  +'<p class="kxn">'+(scope==='slide'?'Slide '+(S.sel+1)+' only. Other slides stay as they are.':'Every slide. Use this to set the look for the whole carousel.')+'</p>'
+  +(own.length?'<p class="kxn kxown">This slide has its own '+own.map(x=>NAMES[x]||x).join(', ')+'. <button type="button" data-kxr="1">Match the other slides</button> <button type="button" data-kxa="1">Use these on every slide</button></p>':'');
+ if(k.dataset.h!==html){k.innerHTML=html;k.dataset.h=html}
+ k.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.kx){scope=b.dataset.kx;draw();return}
+  if(b.dataset.kxr){pushUndo();delete s.ov;render();draw();return}
+  if(b.dataset.kxa){pushUndo();Object.keys(o).forEach(key=>{S[key]=o[key]});S.slides.forEach(q=>{delete q.ov});render();draw();return}};
+ // effective values highlighted on the size and position buttons
+ I.querySelectorAll('[data-size2]').forEach(b=>b.classList.toggle('on',(o.size||S.size||'m')===b.dataset.size2));
+ I.querySelectorAll('[data-seg]').forEach(b=>{if(OVK.includes(b.dataset.seg))b.classList.toggle('on',(o[b.dataset.seg]||S[b.dataset.seg])===b.dataset.v)});
+ I.querySelectorAll('[data-pos2]').forEach(b=>b.classList.toggle('on',(o.pos||S.pos||'m')===b.dataset.pos2));
+ // picture size row, in the Layout tab, only where the picture does not fill the slide
+ const R=document.getElementById('v2rest');if(R){let p=document.getElementById('kxps');
+  if(hasInset(s)){const cur=o.ps||S.ps||'m';const ph='<h3>Picture size</h3>';const row='<div class="row">'+[['s','Small'],['m','Medium'],['l','Large']].map(([v,l])=>'<button type="button" class="b'+(cur===v?' on':'')+'" data-kps="'+v+'">'+l+'</button>').join('')+'</div><p class="note">'+(((s.type==='cover'||s.type==='cta')&&S.cover==='polaroid')?'The polaroid stays square. Small, medium and large set how big the square is.':'Sets how much of the slide the picture takes.')+'</p>';
+   if(!p){p=document.createElement('div');p.id='kxps';const at=[...R.children].find(x=>x.tagName==='H3'&&/Where the text sits/.test(x.textContent));if(at)R.insertBefore(p,at);else R.appendChild(p)}
+   if(p.dataset.h!==ph+row){p.innerHTML=ph+row;p.dataset.h=ph+row}
+   p.onclick=e=>{const b=e.target.closest('[data-kps]');if(!b)return;pushUndo();if(scope==='slide'){s.ov=Object.assign({},o);if(b.dataset.kps===(S.ps||'m'))delete s.ov.ps;else s.ov.ps=b.dataset.kps;if(!Object.keys(s.ov).length)delete s.ov}else{S.ps=b.dataset.kps;S.slides.forEach(q=>{const oo=ovOf(q);if(oo){delete oo.ps;if(!Object.keys(oo).length)delete q.ov}})}render();draw()}}
+  else if(p)p.remove()}
+ // dots on thumbnails with their own settings
+ const F=document.getElementById('v2film');if(F){[...F.querySelectorAll('button.t')].forEach((t,j)=>{const q=S.slides[j];t.classList.toggle('kxown',!!(q&&ovOf(q)&&Object.keys(q.ov).length))})}
+ words()}
+
+// 4. bold and colour buttons above the text boxes
+function words(){const W=document.getElementById('v2words');if(!W)return;
+ const n=document.getElementById('v2starnote');if(n&&!n.dataset.kx){n.dataset.kx=1;n.innerHTML='Select words, then press <b>B</b> for bold or <b>Colour</b> for the accent colour. Typing **two stars** each side makes bold; *one star* makes colour.'}
+ ['v2t','v2c'].forEach(id=>{const ta=document.getElementById(id);if(!ta||document.getElementById('kxb_'+id))return;const bar=document.createElement('div');bar.className='kxbar';bar.id='kxb_'+id;
+  bar.innerHTML='<button type="button" data-m="**" title="Bold"><b>B</b></button><button type="button" data-m="*" title="Accent colour"><span style="color:#E95470">Colour</span></button>';
+  bar.onmousedown=e=>e.preventDefault();
+  bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;const m=b.dataset.m;const a=ta.selectionStart,z=ta.selectionEnd;if(a===z){window.__v2toast&&window.__v2toast('Select the words first, then press the button.');return}
+   let sel=ta.value.slice(a,z);const lead=sel.match(/^\s*/)[0],trail=sel.match(/\s*$/)[0];sel=sel.trim();
+   const wrapped=(sel.startsWith(m)&&sel.endsWith(m)&&(m==='*'?!sel.startsWith('**')||sel.startsWith('***'):true))?sel.slice(m.length,sel.length-m.length):m+sel+m;
+   ta.value=ta.value.slice(0,a)+lead+wrapped+trail+ta.value.slice(z);ta.focus();ta.setSelectionRange(a+lead.length,a+lead.length+wrapped.length);ta.dispatchEvent(new Event('input',{bubbles:true}))};
+  ta.before(bar)})}
+
+const st=document.createElement('style');st.textContent=`
+#kx{border:2px solid #121211;border-radius:10px;padding:10px 12px;margin:0 0 12px;background:#F1E8F3}
+#v2insp[data-at="words"] #kx{display:none}
+.kxrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kxl{font:700 14px Georgia,serif}
+.kxseg{display:flex;border:2px solid #121211;border-radius:8px;overflow:hidden}
+.kxseg button{font:700 14px Georgia,serif;padding:8px 12px;border:0;background:#fff;color:#121211;cursor:pointer}
+.kxseg button.on{background:#121211;color:#fff}
+.kxn{margin:8px 0 0;font:14px/1.35 Georgia,serif}.kxown button{font:700 13px Georgia,serif;margin:4px 6px 0 0;padding:4px 8px;border:2px solid #121211;border-radius:6px;background:#fff;cursor:pointer}
+.kxbar{display:flex;gap:6px;margin:2px 0 4px}.kxbar button{font:15px Georgia,serif;padding:4px 10px;border:2px solid #121211;border-radius:6px;background:#fff;cursor:pointer}
+#v2film button.t.kxown::after{content:'';position:absolute;left:6px;bottom:6px;width:12px;height:12px;border-radius:50%;background:#E95470;border:2px solid #fff}
+#v2film button.t{position:relative}
+`;document.head.appendChild(st);
+
+// keep the strip in step with the panel
+let tm=0;const I0=ins();if(I0)new MutationObserver(rs=>{if(rs.every(r=>r.target.closest&&r.target.closest('#kx,#kxps,.kxbar')))return;clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){}},40)}).observe(I0,{childList:true,subtree:true});
+const F0=document.getElementById('v2film');if(F0)new MutationObserver(()=>{clearTimeout(tm);tm=setTimeout(()=>{try{draw()}catch(e){}},40)}).observe(F0,{childList:true});
+setInterval(()=>{try{if(S.sel!==lastSel)draw();document.querySelectorAll('#v2insp details').forEach(d=>{if(!d.open)d.open=true})}catch(e){}},300);
+try{render()}catch(e){}draw();window.__kxOK=1;
+})();
+
+}catch(e){window.__errs.push('kx: '+e.message)}},3200))</script>
+</body>
