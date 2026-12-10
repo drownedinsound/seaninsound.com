@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta name="robots" content="noindex,nofollow"><style>#v2load{position:fixed;inset:0;z-index:2147483647;background:#F3EDE3;display:flex;align-items:center;justify-content:center;font:22px Georgia,serif;color:#121211}</style><script>window.__v2lift=function(){var e=document.getElementById("v2load");if(e)e.remove()};window.addEventListener("load",function(){setTimeout(window.__v2lift,5000)});window.addEventListener("error",function(){setTimeout(window.__v2lift,1500)});window.__v2raw=(function(){try{return localStorage.getItem("make_v2")}catch(e){return null}})();window.__v2hash=location.hash;window.__v2saved=!!(function(){try{return localStorage.getItem("make_v2")||location.hash.length>20}catch(e){return 0}})();window.__v2resume=window.__v2saved&&!/[?&]start\b/.test(location.search)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<html lang="en"><head><meta name="robots" content="noindex,nofollow"><style>#v2load{position:fixed;inset:0;z-index:2147483647;background:#F3EDE3;display:flex;align-items:center;justify-content:center;font:22px Georgia,serif;color:#121211}</style><script>window.__v2key=location.protocol==='file:'?'make_v2:'+location.pathname:'make_v2';try{if(window.__v2key!=='make_v2'&&!localStorage.getItem(window.__v2key)&&localStorage.getItem(window.__v2key))localStorage.setItem(window.__v2key,localStorage.getItem(window.__v2key))}catch(e){}window.__v2lift=function(){var e=document.getElementById("v2load");if(e)e.remove()};window.addEventListener("load",function(){setTimeout(window.__v2lift,5000)});window.addEventListener("error",function(){setTimeout(window.__v2lift,1500)});window.__v2raw=(function(){try{return localStorage.getItem(window.__v2key)}catch(e){return null}})();window.__v2hash=location.hash;window.__v2saved=!!(function(){try{return localStorage.getItem(window.__v2key)||location.hash.length>20}catch(e){return 0}})();window.__v2resume=window.__v2saved&&!/[?&]start\b/.test(location.search)</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Carousel maker</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -602,7 +602,7 @@ $('storycopy').onclick=e=>{copy(S.slides.map((s,k)=>(k+1)+'. '+(s.t||'').replace
 $('suggest').onclick=()=>{const b=$('suggbox'),o=[];const w=x=>(x||'').trim().split(/\s+/).filter(Boolean).length,tx=s=>(s.t||'').replace(/\n+/g,' ').trim();const n=S.slides.length;const c=tx(S.slides[0]);if(w(c)>6)o.push('The cover title is '+w(c)+' words. Six or fewer reads fastest at a glance.');if(n>1&&c&&tx(S.slides[1]).toLowerCase()===c.toLowerCase())o.push('Slide 2 repeats the cover title. Slide 2 should start the evidence.');const last=S.slides[n-1];if(!/\?/.test((last.t||'')+(last.c||'')))o.push('The last slide has no question. A genuine question or one clear ask works best as the ending.');S.slides.forEach((s,k)=>{if(!tx(s))o.push('Slide '+(k+1)+' has no title.');if(/\u2014/.test((s.t||'')+(s.c||'')))o.push('Slide '+(k+1)+' has an em dash. Use a comma or a hyphen.');if(S.case==='asis'&&!s.cs&&w(tx(s))>4&&tx(s)===tx(s).toUpperCase()&&/[A-Z]/.test(tx(s)))o.push('Slide '+(k+1)+' is all capitals. Long lines read more easily in sentence case.')});b.style.display='block';b.innerHTML='<b>Suggestions</b> (only ideas, nothing is blocked)'+(o.length?'<ul>'+o.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="note">No suggestions. This looks good.</p>')};
 function a11y(){let n=0;document.querySelectorAll('label:not(.chk)').forEach(l=>{if(!l.id)l.id='lb'+(n++);const x=l.nextElementSibling;if(!x)return;if(/SELECT|INPUT|TEXTAREA/.test(x.tagName))x.setAttribute('aria-labelledby',l.id);else if(x.classList.contains('seg')){x.setAttribute('role','group');x.setAttribute('aria-labelledby',l.id)}});document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',String(b.classList.contains('on'))));document.querySelectorAll('.pos button').forEach(b=>b.setAttribute('aria-label',b.title+(b.classList.contains('on')?' (chosen)':'')));document.querySelectorAll('.arrow').forEach(b=>b.setAttribute('aria-label',b.title));const AL={pasta:'Paste your copy',spill:'Button text or web address',mt:'Small title above',up:'Upload your own picture',alt:'Alt text for this slide'};Object.keys(AL).forEach(id=>{const e=document.getElementById(id);if(e&&!e.getAttribute('aria-labelledby'))e.setAttribute('aria-label',AL[id])})}
 function hashObj(){return{fmt:S.fmt||'card',wlay:S.wlay||'',case:S.case||'asis',img:(S.img||'').startsWith('data:')?'':S.img,brand:S.brand,cover:S.cover,face:S.face,nface:S.nface||'',size:S.size,pos:S.pos,space:S.space,align:S.align,pages:S.pages,frame:S.frame,pborder:S.pborder,framecol:S.framecol||'auto',odisc:S.odisc||'off',odcol:S.odcol||'',mgn:S.mgn||'',taname:S.taname||'off',taswipe:S.taswipe||'on',talink:S.talink||'thick',tamix:S.tamix===false?false:true,blk:S.blk||'off',wh:S.wh||'logo',pbcol:S.pbcol||'auto',tpl:S.tpl||'',obj:S.obj,sel:S.sel,slides:S.slides.map(s=>({nl:s.nl||'pol',duo:s.duo||'',lc:s.lc||'',cs:s.cs||'',face:s.face||'',mton:!!s.mton,nosub:!!s.nosub,nologo:!!s.nologo,fo:s.fo||'',fz:s.fz||1,lab:s.lab,cr:s.cr||'',lay:s.lay||'',tri:s.tri||'',flat:!!s.flat,wash:s.wash||'',leo:!!s.leo,role:s.role||'',phT:!!s.phT,phC:!!s.phC,cv:s.cv||'',pill:s.pill||'',mt:s.mt||'',mtEdited:!!s.mtEdited,type:s.type,t:s.t,c:s.c,page:s.page,img:(s.img||'').startsWith('data:')?'':s.img,alt:ALT[s.id]!=null?ALT[s.id]:undefined,...Object.fromEntries(['tc','psq','fr','od','ax','dots','pb','logoOn','bl','br','bt','yk','ykc','yfr','yd','ys','lgs','flip','fl','dk'].filter(k=>s[k]!=null).map(k=>[k,s[k]])),...(Array.isArray(s.bi)?{bi:s.bi.map(x=>(x||'').startsWith('data:')?'':x)}:{})}))}}
-function save(){let j;try{j=JSON.stringify(hashObj())}catch(e){return}try{history.replaceState(null,'','#'+btoa(unescape(encodeURIComponent(j))))}catch(e){}try{localStorage.setItem('make_v2',j);window.__saveOk=true}catch(e){window.__saveOk=false}}
+function save(){let j;try{j=JSON.stringify(hashObj())}catch(e){return}try{history.replaceState(null,'','#'+btoa(unescape(encodeURIComponent(j))))}catch(e){}try{localStorage.setItem(window.__v2key,j);window.__saveOk=true}catch(e){window.__saveOk=false}}
 function loadObj(h){if(!h||!h.slides||!h.slides.length)return false;['brand','cover','face','nface','size','pos','space','align','case','frame','pborder','pages','framecol','pbcol','tpl','odisc','odcol','mgn','blk','wh','taname','taswipe','talink','tamix'].forEach(k=>{if(h[k]!=null)S[k]=h[k]});S.fmt=TAFMT[h.fmt]?h.fmt:'card';S.wlay=h.wlay==='A'?'A':'';if(h.obj)S.obj=Object.assign({},JSON.parse(JSON.stringify(DEFOBJ)),h.obj);if(h.img&&IMGS.includes(h.img))S.img=h.img;Object.keys(ALT).forEach(k=>delete ALT[k]);S.slides=h.slides.slice(0,MAXS).map(s=>{const m=mk(s.type,s);if(s.alt!=null)ALT[m.id]=s.alt;return m});S.sel=Math.min(h.sel||0,S.slides.length-1);ensureCTA();return true}
 function syncAll(){drawObjs();syncEditor();render();go(S.sel)}
 
@@ -791,7 +791,7 @@ $('link').onclick=e=>{save();copy(location.href);e.target.textContent=location.h
 const setSample=k=>{pushUndo();S.slides=SAMPLES[k]();ensureCTA();S.sel=0;Object.keys(ALT).forEach(x=>delete ALT[x]);syncAll()};
 
 try{let loaded=false;const __h=window.__v2hash||'';if(__h.length>1)loaded=loadObj(JSON.parse(decodeURIComponent(escape(atob(__h.slice(1))))));if(!loaded){const a=window.__v2raw;if(a)loadObj(JSON.parse(a))}}catch(e){}
-drawObjs();syncEditor();try{if(window.__h0)showStep(2);else{const sv=localStorage.getItem('make_v2');if(sv){let n=0;try{n=(JSON.parse(sv).slides||[]).length}catch(e){}if(!n){const m=sv.match(/slides/);n=m?1:0}const cb=$('contbar');if(cb){cb.style.display='';$('contn').textContent=n>1?(n+' slides'):'your slides';$('contgo').onclick=()=>showStep(2)}}}}catch(e){}
+drawObjs();syncEditor();try{if(window.__h0)showStep(2);else{const sv=localStorage.getItem(window.__v2key);if(sv){let n=0;try{n=(JSON.parse(sv).slides||[]).length}catch(e){}if(!n){const m=sv.match(/slides/);n=m?1:0}const cb=$('contbar');if(cb){cb.style.display='';$('contn').textContent=n>1?(n+' slides'):'your slides';$('contgo').onclick=()=>showStep(2)}}}}catch(e){}
 Promise.all(Object.values(FACES).map(f=>document.fonts.load('100px '+f.css)).concat([document.fonts.load('700 40px AT'),document.fonts.load('700 40px RG')])).then(()=>document.fonts.ready).then(()=>{render();go(S.sel)});
 render();
 </script></body></html>
@@ -1079,7 +1079,7 @@ body.v2on{overflow:hidden}</style><div id="v2" hidden>
 <div class="cards" id="v2cards"></div>
 <div class="alt">
 <div class="box"><h2>Or paste your text</h2><p class="note">Leave a blank line between slides. The first line of each block becomes its title.</p><label for="v2pastelook" class="note" style="display:block;margin:8px 0 4px">Look for these slides</label><select id="v2pastelook" class="b" style="max-width:100%;margin-bottom:8px"></select><textarea id="v2paste" rows="6" placeholder="Why are CDs selling again?&#10;&#10;A line that says why it matters.&#10;&#10;What do you think?"></textarea><button class="b go" id="v2pastego">Make slides from my text</button></div>
-<div class="box"><h2>Or start from a photo</h2><p class="note">Your photo becomes the cover. You choose the rest as you go.</p><label class="b" style="display:inline-block">Choose a photo<input type="file" id="v2startpic" accept="image/*" hidden></label></div>
+<div class="box"><h2>Or start from a photo</h2><p class="note">Your photo becomes the cover. You choose the rest as you go.</p><label class="b" style="display:inline-block">Choose a photo<input type="file" id="v2startpic" accept="image/*" hidden></label></div><div class="box"><h2>Or open a saved one</h2><p class="note">A carousel.json from an earlier download, or anything downloaded here in the last 48 hours.</p><button class="b" id="v2sopen">Open saved carousel</button> <button class="b" id="v2srecent">Recent (48 hours)</button><div id="v2srlist" class="note"></div></div>
 </div>
 <p class="note" style="margin-top:22px">Want ideas first? <a href="../" style="color:#121211;font-weight:700">Browse looks</a>.</p><p class="cont" id="v2cont" hidden><button class="b" id="v2contbtn">Carry on with my last carousel</button></p>
 </div>
@@ -1090,7 +1090,7 @@ body.v2on{overflow:hidden}</style><div id="v2" hidden>
 <div class="xl"><h2>Swipe through it</h2><p class="note">This is how it will look, in order.</p><div class="xsw" id="v2xsw" tabindex="0" aria-label="Your slides, swipe to see each one"></div><p class="note" id="v2xpos"></p></div>
 <div class="xr">
 <h2>Checks</h2><ul id="v2xchecks" class="checks"></ul>
-<h2>Download</h2><button class="b go big" id="v2xzip">Download images (ZIP)</button><p class="note" id="v2xmsg" aria-live="polite"></p>
+<h2>Download</h2><button class="b go big" id="v2xzip">Download images (ZIP)</button><div class="row" style="margin-top:8px"><button class="b" id="v2xopen">Open saved carousel</button><button class="b" id="v2xrecent">Recent (48 hours)</button></div><input type="file" id="v2xfile" accept=".json,application/json" hidden><div id="v2xrlist" class="note"></div><p class="note" id="v2xmsg" aria-live="polite"></p>
 <h2>Caption</h2><textarea id="v2xcap" rows="7" placeholder="Your caption"></textarea><div class="row"><button class="b" id="v2xdraft">Draft one from my slides</button><button class="b" id="v2xcopy">Copy caption</button><button class="b" id="v2xalt">Copy picture descriptions</button></div><p class="note" id="v2xcapmsg" aria-live="polite"></p>
 <h2>Posting it</h2><ol class="how"><li>Send the ZIP to your phone and unzip it, or save the images to your photos.</li><li>In Instagram tap <b>+</b>, then <b>Post</b>.</li><li>Tap the overlapping squares to pick several, then choose the images in order, 1 first.</li><li>Paste your caption and share.</li></ol>
 </div></div></div>
@@ -1531,7 +1531,7 @@ const CARDS=[
  {k:'read',n:'Long read',d:'Turn an article into a swipeable story.',dis:'article',ta:'ta_paid'},
  {k:'blank',n:'Blank',d:'Three slides to build on.',dis:null,ta:null}];
 const CH=[['dis','Drowned in Sound'],['sn','SHOWNOTES'],['hm','How Music Can Save the World'],['ta','The Anchoress']];
-let size='card';let brand=(function(){try{const o=JSON.parse(localStorage.getItem('make_v2')||'{}');return o.brand||'dis'}catch(e){return'dis'}})();
+let size='card';let brand=(function(){try{const o=JSON.parse(localStorage.getItem(window.__v2key)||'{}');return o.brand||'dis'}catch(e){return'dis'}})();
 const hadWork=!!window.__v2resume;
 function thumbOf(t,b){const o=window.__T2&&window.__T2[b];if(o&&o[t.id])return o[t.id];return b==='hm'?(t.thumb_hm||t.thumb):b==='sn'?(t.thumb_sn||t.thumb):b==='ta'?(t.thumb_ta||t.thumb):t.thumb}
 const TANAME={card:'Carousel',square:'Square post'};const SIZES=b=>b==='ta'?Object.keys(TAFMT).filter(k=>k!=='yt').map(k=>[k,TANAME[k]||TAFMT[k].n]):[['card','Carousel'],['story','Story or Reel cover'],['square','Square post'],['yt','YouTube thumbnail']];
@@ -1666,6 +1666,7 @@ function fixIt(k){pushUndo();const last=S.slides.length-1;
 function back(){X.hidden=true;$$('v2').hidden=false;document.body.classList.add('v2on');window.__v2.refresh()}
 $$('v2export').onclick=open_;$$('v2xback').onclick=back;
 $$('v2xzip').onclick=async()=>{const m=$$('v2xmsg'),b=$$('v2xzip');b.disabled=true;const n=S.slides.length,files=[];try{for(let i=0;i<n;i++){m.textContent='Making image '+(i+1)+' of '+n+'...';let blob=await exportOne(i,true);const yt=window.__v2fmt&&window.__v2fmt.vf()&&S.fmt==='yt';let nm='slide-'+String(i+1).padStart(2,'0')+'.png';if(yt){blob=await toJpg(blob,1280,720);nm='thumbnail-'+String(i+1).padStart(2,'0')+'.jpg'}files.push({name:nm,data:new Uint8Array(await blob.arrayBuffer())})}
+  try{const j=window.__v2full();files.push({name:'carousel.json',data:new TextEncoder().encode(j)});window.__v2rec&&window.__v2rec.save(j)}catch(e){}
   const z=zip(files);const a=document.createElement('a');a.href=URL.createObjectURL(z);a.download=slug()+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);m.textContent='Done. '+n+' images are in your Downloads folder as '+slug()+'.zip.'}catch(e){m.textContent='Slide '+(files.length+1)+' could not be made. Go back and check it, then try again.'}b.disabled=false};
 $$('v2xdraft').onclick=()=>{$$('capgen').click();$$('v2xcap').value=$$('capbox').value;$$('v2xcapmsg').textContent='A starting point. Rewrite it in your own words.'};
 $$('v2xcap').oninput=()=>{$$('capbox').value=$$('v2xcap').value};
@@ -1808,4 +1809,39 @@ try{render()}catch(e){}draw();window.__kxOK=1;
 })();
 
 }catch(e){window.__errs.push('kx: '+e.message)}},3200))</script>
-</body>
+<script>/* save fixes (Sean, 10 Dec 2026) */
+(function(){
+const HOURS=48, DBN='v2recent', ST='c';
+function full(){const o=hashObj();o.images={};o.savedAt=new Date().toISOString();
+  S.slides.forEach((s,i)=>{const x=o.slides[i];if(!x)return;
+    const keep=k=>{if(!k)return k;if(k.startsWith('data:')){const id='inline:'+i+':'+Object.keys(o.images).length;o.images[id]=k;return id}
+      if(typeof IMGDATA!=='undefined'&&IMGDATA[k])o.images[k]=IMGDATA[k];return k};
+    x.img=keep(s.img||'');if(Array.isArray(s.bi))x.bi=s.bi.map(keep)});
+  return JSON.stringify(o)}
+window.__v2full=full;window.__v2open=o=>openObj(o);
+function title(o){const t=((o.slides&&o.slides[0]&&o.slides[0].t)||'Carousel').replace(/\*/g,'').replace(/\s+/g,' ').trim();return t.slice(0,60)}
+function openObj(o){if(!o||!o.slides)throw new Error('not a carousel file');const im=o.images||{};
+  Object.keys(im).forEach(k=>{if(!k.startsWith('inline:')&&typeof IMGDATA!=='undefined')IMGDATA[k]=im[k]});
+  o.slides.forEach(x=>{if(x.img&&x.img.startsWith('inline:'))x.img=im[x.img]||'';if(Array.isArray(x.bi))x.bi=x.bi.map(b=>b&&b.startsWith('inline:')?(im[b]||''):b)});
+  try{pushUndo()}catch(e){}
+  if(!loadObj(o))throw new Error('no slides in that file');
+  o.slides.forEach((x,i)=>{if(S.slides[i]&&x.img&&x.img.startsWith('data:'))S.slides[i].img=x.img;if(S.slides[i]&&Array.isArray(x.bi))S.slides[i].bi=x.bi});
+  try{syncAll()}catch(e){try{render()}catch(e2){}}try{save()}catch(e){}}
+const db=()=>new Promise(ok=>{try{const r=indexedDB.open(DBN,1);r.onupgradeneeded=()=>r.result.createObjectStore(ST,{keyPath:'at'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ok(null)}catch(e){ok(null)}});
+async function all(){const d=await db();if(!d)return[];return new Promise(ok=>{const q=d.transaction(ST).objectStore(ST).getAll();q.onsuccess=()=>ok(q.result||[]);q.onerror=()=>ok([])})}
+async function prune(){const d=await db();if(!d)return;const cut=Date.now()-HOURS*3600e3;(await all()).forEach(r=>{if(r.at<cut)d.transaction(ST,'readwrite').objectStore(ST).delete(r.at)})}
+window.__v2rec={async save(j){const d=await db();if(!d)return;const o=JSON.parse(j);d.transaction(ST,'readwrite').objectStore(ST).put({at:Date.now(),name:title(o),n:o.slides.length,page:location.pathname,j});prune()}};
+const $=id=>document.getElementById(id);
+const onStart=()=>{const v=$('v2');return v&&v.hidden};
+function msg(t){const m=onStart()?$('v2srlist'):$('v2xmsg');if(m)m.textContent=t}
+function after(){if(onStart()){const b=$('v2contbtn');if(b)b.click()}}
+document.addEventListener('click',async e=>{
+  if(e.target.id==='v2xopen'||e.target.id==='v2sopen'){$('v2xfile').click()}
+  if(e.target.id==='v2xrecent'||e.target.id==='v2srecent'){await prune();const L=$(e.target.id==='v2srecent'?'v2srlist':'v2xrlist'),rs=(await all()).sort((a,b)=>b.at-a.at);
+    L.innerHTML=rs.length?rs.map(r=>'<div style="margin:6px 0"><button class="b" data-at="'+r.at+'">Open</button> '+r.name.replace(/</g,'&lt;')+' ('+r.n+' slides, '+new Date(r.at).toLocaleString('en-GB',{weekday:'short',hour:'2-digit',minute:'2-digit'})+')</div>').join(''):'Nothing downloaded in the last 48 hours.'}
+  const at=e.target.getAttribute&&e.target.getAttribute('data-at');
+  if(at){const r=(await all()).find(x=>String(x.at)===at);if(r&&confirm('Replace your current slides with "'+r.name+'"?')){try{openObj(JSON.parse(r.j));msg('Opened "'+r.name+'". Go back to edit it.');after()}catch(err){msg('Could not open that one: '+err.message)}}}
+},true);
+document.addEventListener('change',e=>{if(e.target.id!=='v2xfile'||!e.target.files[0])return;const f=e.target.files[0];f.text().then(t=>{const o=JSON.parse(t);if(confirm('Replace your current slides with "'+title(o)+'"?')){openObj(o);msg('Opened "'+title(o)+'". Go back to edit it.');after()}}).catch(err=>msg('That file did not open: '+err.message));e.target.value=''});
+})();
+</script></body>
